@@ -1,0 +1,57 @@
+.app-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 30px 50px 15px;
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+  color: #1f2937;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: right;
+}
+
+.footer-text {
+  flex: 1;
+  min-width: 150px;
+}
+
+.footer-text h3 {
+  color: #003366;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.footer-text p {
+  color: #6b7280;
+  margin: 0;
+}
+
+.footer-qr {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.footer-qr img {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.footer-qr p {
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  margin-top: 25px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 10px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}

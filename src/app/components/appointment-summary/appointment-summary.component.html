@@ -1,0 +1,40 @@
+<h2 class="page-title text-end mb-4">ملخص الحجز</h2>
+
+<!-- ✅ Alert تأكيد الحجز -->
+<div *ngIf="isConfirmed" class="alert alert-success alert-custom" role="alert">
+  <div class="d-flex flex-row-reverse align-items-start text-end w-100">
+    <i class="bi bi-check-circle-fill fs-4 ms-2"></i>
+    <div>
+      <strong>تم تأكيد الحجز بنجاح</strong>
+      <p class="mb-0">سيتم إرسال تأكيد الحجز إلى رقم هاتف</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ بطاقة المحتوى -->
+<div class="content-card">
+    <h5>ملخص الحجز</h5><br>
+
+  <div class="summary-grid">
+    
+    <div *ngIf="bookingNumber" class="grid-label">رقم الحجز:</div>
+    <div *ngIf="bookingNumber" class="grid-value">{{ bookingNumber }}</div>
+    
+    <div class="grid-label">التخصص:</div>
+    <div class="grid-value">{{ specialityName }}</div>
+
+    <div class="grid-label">الطبيب:</div>
+    <div class="grid-value">{{ doctorName }}</div>
+
+  </div>
+
+  <!-- ✅ الأزرار -->
+  <div *ngIf="!isConfirmed" class="button-group mt-4">
+    <button class="btn custom-primary-btn" (click)="confirmBooking()">تأكيد الحجز</button>
+    <button class="btn btn-secondary"   (click)="goToMainMenu()">إلغاء</button>
+  </div>
+
+  <div *ngIf="isConfirmed" class="button-group mt-4">
+    <button class="btn btn-dark" (click)="goToMainMenu()">العودة إلى القائمة الرئيسية</button>
+  </div>
+</div>

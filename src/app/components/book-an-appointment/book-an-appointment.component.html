@@ -1,0 +1,54 @@
+<div class="content-card">
+
+  <div class="d-flex justify-content-between align-items-center mt-2">
+    <button class="btn fw-bold d-flex align-items-center btn-outline-secondary" (click)="goBack()">
+      العودة
+      <i class="bi bi-arrow-left me-1"></i>
+    </button>
+  </div>
+
+  <div class="text-end mt-4">
+    <h2 class="fw-bold mb-2">حجز موعد</h2>
+    <p class="text-muted mb-4">اختر التخصص والطبيب</p>
+  </div>
+
+  <form #bookingForm="ngForm" (ngSubmit)="onSubmit(bookingForm)" dir="rtl" class="medium-form">
+
+<!-- 🟦 التخصص -->
+<div class="mb-4">
+  <label class="form-label fw-semibold text-end w-100">التخصص</label>
+  <select 
+    class="form-select"
+    name="specialityId"
+    [(ngModel)]="model.specialityId"
+    (change)="onSpecialityChange()"
+    required
+  >
+    <option [ngValue]="null" disabled selected>-- اختر التخصص --</option>
+    <option *ngFor="let s of specialities" [ngValue]="s.id">{{ s.name }}</option>
+  </select>
+</div>
+
+<!-- 🟦 الطبيب -->
+<div class="mb-4" *ngIf="doctors.length > 0">
+  <label class="form-label fw-semibold text-end w-100">الطبيب</label>
+  <select 
+    class="form-select"
+    name="doctorId"
+    [(ngModel)]="model.doctorId"
+    required
+  >
+    <option [ngValue]="null" disabled selected>-- اختر الطبيب --</option>
+    <option *ngFor="let d of doctors" [ngValue]="d.id">{{ d.name }}</option>
+  </select>
+</div>
+
+    <!-- زرار التالي -->
+    <div class="d-flex justify-content-between gap-2">
+      <button type="submit" class="btn custom-primary-btn flex-fill">
+        التالي
+      </button>
+    </div>
+
+  </form>
+</div>

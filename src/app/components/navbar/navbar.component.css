@@ -1,0 +1,69 @@
+.navbar {
+  background-color: #0f3360;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  border-radius: 0 0 12px 12px;
+  direction: rtl;
+}
+
+/* ---------- Logo ---------- */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 45px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: white;
+}
+
+.logo-text h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.logo-text p {
+  margin: 0;
+  font-size: 12px;
+  color: #cfd8e3;
+}
+
+/* ---------- Language Buttons ---------- */
+.lang-buttons {
+  display: flex;
+  gap: 8px;
+  direction: ltr;
+}
+
+.btn {
+  background-color: transparent;
+  border: 1px solid #fff;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #fff;
+  color: #0f3360;
+}
+
+.btn.active {
+  background-color: #fff;
+  color: #0f3360;
+  font-weight: bold;
+}

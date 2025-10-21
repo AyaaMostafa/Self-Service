@@ -1,0 +1,80 @@
+.dashboard-container {
+  text-align: right;
+  direction: rtl;
+  padding: 2rem;
+  font-family: "Cairo", sans-serif;
+}
+
+.welcome-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #003366;
+  margin-bottom: 0.5rem;
+}
+
+.sub-text {
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  justify-content: start;
+  justify-items: end;
+  margin-bottom: 2rem;
+}
+
+.service-card {
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  width: 220px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.service-card .icon {
+  font-size: 2.5rem;
+  color: #003366;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+
+.service-card h3 {
+  font-size: 1.1rem;
+  color: #003366;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.service-card:hover {
+  background-color: #e8f2ff;
+  border-color: #003366;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logout-btn {
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #0055aa;
+}

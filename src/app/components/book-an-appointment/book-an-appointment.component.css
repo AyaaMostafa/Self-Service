@@ -1,0 +1,41 @@
+.content-card {
+  background: #fff;
+  width: 50%;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: right;
+  direction: rtl;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 0.75rem;
+  column-gap: 1rem;
+}
+
+.grid-item.label {
+  text-align: right;
+  font-weight: bold;
+}
+
+.grid-item.value {
+  text-align: left;
+}
+
+.custom-primary-btn {
+  background-color: #0f3360;
+  border-color: #0f3360;
+  color: #fff;
+}
+
+.custom-primary-btn:hover {
+  background-color: #0d2b50 !important;
+  border-color: #0d2b50 !important;
+}
+
+.alert-custom {
+  direction: rtl;
+}

@@ -1,0 +1,70 @@
+<div class="form-container" dir="rtl">
+  <button class="back-btn" (click)="goBack()">
+    العودة
+    <i class="bi bi-arrow-left me-1"></i>
+  </button>
+
+  <h2 class="form-title">تسجيل ملف طبي جديد</h2>
+  <p class="form-subtitle">يرجى إدخال معلوماتك لإنشاء ملف طبي جديد</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- نوع الهوية -->
+    <div class="form-group">
+      <label>نوع الهوية</label>
+      <select formControlName="idType">
+        <option value="">اختر نوع الهوية</option>
+        <option *ngFor="let type of idTypes">{{ type }}</option>
+      </select>
+      <small class="error" *ngIf="registerForm.get('idType')?.touched && registerForm.get('idType')?.hasError('required')">
+        يرجى اختيار نوع الهوية
+      </small>
+    </div>
+
+    <!-- رقم الهوية -->
+    <div class="form-group">
+      <label>رقم الهوية</label>
+      <input type="text" placeholder="ادخل رقم الهوية" formControlName="idNumber" />
+      <small class="error" *ngIf="registerForm.get('idNumber')?.touched && registerForm.get('idNumber')?.hasError('required')">
+        رقم الهوية مطلوب
+      </small>
+      <small class="error" *ngIf="registerForm.get('idNumber')?.touched && registerForm.get('idNumber')?.hasError('minlength')">
+        رقم الهوية يجب أن لا يقل عن 10 أرقام
+      </small>
+    </div>
+
+    <!-- الاسم الكامل -->
+    <div class="form-group">
+      <label>الاسم الكامل</label>
+      <input type="text" placeholder="ادخل اسمك الكامل" formControlName="fullName" />
+      <small class="error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.hasError('required')">
+        الاسم الكامل مطلوب
+      </small>
+    </div>
+
+    <!-- النوع -->
+    <div class="form-group">
+      <label>النوع</label>
+      <select formControlName="gender">
+        <option value="">اختر النوع</option>
+        <option *ngFor="let g of genders">{{ g }}</option>
+      </select>
+      <small class="error" *ngIf="registerForm.get('gender')?.touched && registerForm.get('gender')?.hasError('required')">
+        يرجى اختيار النوع
+      </small>
+    </div>
+
+    <!-- رقم الهاتف -->
+    <div class="form-group">
+      <label>رقم الهاتف</label>
+      <input type="text" placeholder="00966XXXXXXXX" formControlName="phone" />
+      <small class="error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.hasError('required')">
+        رقم الهاتف مطلوب
+      </small>
+      <small class="error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.hasError('pattern')">
+        رقم الهاتف يجب أن يبدأ بـ 00966 متبوعًا بـ 8 أرقام
+      </small>
+    </div>
+
+    <button type="submit" class="submit-btn">تسجيل</button>
+  </form>
+</div>

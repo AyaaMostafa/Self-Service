@@ -1,0 +1,43 @@
+<div class="invoice-container">
+  <div class="header">
+    <div>
+        <button class="back-btn" (click)="goBack()">
+             العودة
+             <i class="bi bi-arrow-left me-1"></i>
+            </button>
+    </div>
+    <h2>الموافقات الطبيه</h2>
+    <p>التحقق من حالة الموافقات علي الخدمات الطبيه</p>
+  </div>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+          <th>ملاحظات</th>
+          <th>الحالة</th>
+          <th>تاريخ الطلب</th>
+          <th>الخدمه المطلوبه</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td>الموافقه ساريه لمدة 30 يوم</td>
+          <td><span class="status paid">موافق عليها </span></td>
+          <td>10 اكتوبر 2025</td>
+          <td>عمليه جراحيه (الزائده الدوديه)</td>
+      </tr>
+      <tr>
+          <td>سيتم الرد خلال 3 ايام عمل</td>
+          <td><span class="status pending">قيد المراجعه</span></td>
+          <td>01 اكتوبر 2025</td>
+          <td>علاج طبيعي (10 جلسات)</td>
+      </tr>
+      <tr>
+          <td>يرجي مراجعة الطبيب المعالج</td>
+          <td><span class="status late">مرفوضه</span></td>
+          <td> 25 ديسمبر 2025</td>
+          <td>اشعة الرنين المغناطيسي</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
