@@ -1,0 +1,29 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="login-title">تسجيل الدخول</h2>
+    <p class="login-subtitle">أدخل بيانات حسابك للوصول إلى خدماتك الطبية</p>
+
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="رقم الهوية الوطنية أو رقم الملف الطبي"
+          name="nationalId"
+          [(ngModel)]="nationalId"
+          #nationalIdModel="ngModel"
+          required
+          pattern="^[0-9]{10}$"
+        />
+      </div>
+
+      <!-- Validation Message -->
+      <div *ngIf="nationalIdModel.invalid && nationalIdModel.touched" class="error-message">
+        <small *ngIf="nationalIdModel.errors?.['required']">الرجاء إدخال رقم الهوية أو الملف الطبي</small>
+        <small *ngIf="nationalIdModel.errors?.['pattern']">يجب أن يتكون رقم الهوية من 10 أرقام</small>
+      </div>
+
+      <button type="submit" class="btn primary">تسجيل الدخول</button>
+      <button type="button" class="btn secondary" (click)="Register()">تسجيل ملف طبي جديد</button>
+    </form>
+  </div>
+</div>

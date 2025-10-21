@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  direction: rtl;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* الكارد الأساسي */
+.content-card {
+  background-color: #fff;
+  width: 50%;                     /* ✅ نصف الصفحة */
+  margin: 2rem auto;              /* ✅ في المنتصف */
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: right;              /* ✅ كل المحتوى لليمين */
+}
+
+/* الفورم */
+.medium-form {
+  max-width: 100%;
+  text-align: right;
+}
+
+textarea {
+  resize: none;
+}
+
+.text-danger {
+  text-align: right;
+}
+
+/* للموبايل */
+@media (max-width: 768px) {
+  .content-card {
+    width: 95%;
+    margin: 1rem auto;
+    padding: 1rem;
+  }
+}
+
+.custom-primary-btn {
+  background-color: #0f3360 !important;  /* اللون المطلوب */
+  border-color: #0f3360 !important;
+  color: #fff !important;
+}
+
+.custom-primary-btn:hover {
+  background-color: #0d2b50 !important; /* درجة أغمق عند الـ hover */
+  border-color: #0d2b50 !important;
+}
+
+

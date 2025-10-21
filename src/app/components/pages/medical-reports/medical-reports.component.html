@@ -1,0 +1,52 @@
+<div class="invoice-container" dir="rtl">
+  <div class="header" dir="ltr">
+    <div>
+      <button class="back-btn" (click)="goBack()">
+        العودة
+        <i class="bi bi-arrow-left me-1"></i>
+      </button>
+    </div>
+    <h2>التقارير الطبية</h2>
+    <p>عرض وإدارة جميع تقاريرك الطبية</p>
+  </div>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>نوع التقرير</th>
+        <th>التاريخ</th>
+        <th>الطبيب</th>
+        <th>الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>تقرير المختبر - فحص الدم الشامل</td>
+        <td>15 يناير 2025</td>
+        <td>د. أحمد محمد</td>
+        <td>
+          <button class="print-btn">طباعة</button>
+          <button class="pay-btn">تحميل</button>
+        </td>
+      </tr>
+      <tr>
+        <td>تقرير الأشعة - صورة الصدر</td>
+        <td>10 يناير 2025</td>
+        <td>د. فاطمة علي</td>
+        <td>
+          <button class="print-btn">طباعة</button>
+          <button class="pay-btn">تحميل</button>
+        </td>
+      </tr>
+      <tr>
+        <td>تقرير المختبر - تحليل البول</td>
+        <td>5 يناير 2025</td>
+        <td>د. محمود حسن</td>
+        <td>
+          <button class="print-btn">طباعة</button>
+          <button class="pay-btn">تحميل</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

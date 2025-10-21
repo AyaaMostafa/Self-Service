@@ -1,0 +1,97 @@
+
+<div class="content-card">
+
+
+  <div class="d-flex justify-content-between align-items-center mt-2">
+    <button class="btn  fw-bold d-flex align-items-center btn-outline-secondary " (click)="goBack()">
+      العودة
+      <i class="bi bi-arrow-left me-1"></i>
+    </button>
+  </div>
+
+
+  <div class="text-end mt-4">
+    <h2 class="fw-bold mb-2">الإجازات المرضية</h2>
+    <p class="text-muted mb-4">طلب إجازة مرضية جديدة</p>
+  </div>
+
+  <form 
+    #sickLeaveForm="ngForm" 
+    (ngSubmit)="onSubmit(sickLeaveForm)" 
+    dir="rtl" 
+    class="medium-form"
+  >
+
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold text-end w-100">تاريخ البداية</label>
+      <input 
+        type="date" 
+        class="form-control text-center" 
+        name="startDate" 
+        [(ngModel)]="model.startDate" 
+        required>
+      <div class="text-danger small" *ngIf="sickLeaveForm.submitted && !model.startDate">
+        هذا الحقل مطلوب
+      </div>
+    </div>
+
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold text-end w-100">تاريخ النهاية</label>
+      <input 
+        type="date" 
+        class="form-control text-center" 
+        name="endDate" 
+        [(ngModel)]="model.endDate" 
+        required>
+      <div class="text-danger small" *ngIf="sickLeaveForm.submitted && !model.endDate">
+        هذا الحقل مطلوب
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold text-end w-100">سبب الإجازة المرضية</label>
+      <textarea 
+        class="form-control" 
+        rows="3" 
+        name="reason" 
+        [(ngModel)]="model.reason" 
+        placeholder="أدخل تفاصيل الحالة الصحية"
+        required></textarea>
+      <div class="text-danger small" *ngIf="sickLeaveForm.submitted && !model.reason">
+        هذا الحقل مطلوب
+      </div>
+    </div>
+
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold text-end w-100">الطبيب المعالج</label>
+      <select 
+        class="form-select" 
+        name="doctor" 
+        [(ngModel)]="model.doctor" 
+        required>
+        <option value="" disabled selected>-- اختر الطبيب --</option>
+        <option value="ahmed">د. أحمد</option>
+        <option value="ali">د. علي</option>
+      </select>
+      <div class="text-danger small" *ngIf="sickLeaveForm.submitted && !model.doctor">
+        هذا الحقل مطلوب
+      </div>
+    </div>
+
+
+
+<div class="d-flex justify-content-between gap-2">
+  <button type="submit" class="btn custom-primary-btn flex-fill">
+    إرسال إلى منصة صحة
+  </button>
+  <button type="button" class="btn btn-outline-secondary flex-fill">
+    تحميل كـ PDF
+  </button>
+</div>
+
+  </form>
+
+</div>
