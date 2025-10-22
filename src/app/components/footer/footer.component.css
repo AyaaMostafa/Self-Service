@@ -1,7 +1,7 @@
 .app-footer {
-  background-color: #f8f9fa;
-  border-top: 1px solid #dee2e6;
-  padding: 30px 50px 15px;
+  background-color: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  padding: 15px 30px 10px;
   text-align: center;
   font-family: 'Tajawal', sans-serif;
   color: #1f2937;
@@ -13,21 +13,24 @@
   align-items: center;
   flex-wrap: wrap;
   text-align: right;
+  margin-bottom: 8px;
 }
 
 .footer-text {
   flex: 1;
-  min-width: 150px;
+  min-width: 220px;
 }
 
 .footer-text h3 {
   color: #003366;
-  margin-bottom: 10px;
-  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+  font-weight: 700;
 }
 
 .footer-text p {
   color: #6b7280;
+  font-size: 0.9rem;
   margin: 0;
 }
 
@@ -37,21 +40,21 @@
 }
 
 .footer-qr img {
-  width: 120px;
-  height: 120px;
-  border-radius: 8px;
-  margin-bottom: 10px;
+  width: 90px;
+  height: 90px;
+  border-radius: 6px;
+  margin-bottom: 5px;
 }
 
 .footer-qr p {
   color: #374151;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  margin: 0;
 }
 
 .footer-bottom {
-  margin-top: 25px;
   border-top: 1px solid #e5e7eb;
-  padding-top: 10px;
-  font-size: 0.9rem;
+  padding-top: 6px;
+  font-size: 0.8rem;
   color: #6b7280;
 }
