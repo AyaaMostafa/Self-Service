@@ -1,11 +1,9 @@
 :host {
   display: block;
   direction: rtl;
-  background-color: #f8f9fa;
 }
 
 .content-card {
-  background-color: #fff;
   width: 50%;                    
   margin: 2rem auto;              
   padding: 2rem;
