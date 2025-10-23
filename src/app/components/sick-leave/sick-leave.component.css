@@ -2,21 +2,18 @@
   display: block;
   direction: rtl;
   background-color: #f8f9fa;
-  min-height: 100vh;
 }
 
-/* الكارد الأساسي */
 .content-card {
   background-color: #fff;
-  width: 50%;                     /* ✅ نصف الصفحة */
-  margin: 2rem auto;              /* ✅ في المنتصف */
+  width: 50%;                    
+  margin: 2rem auto;              
   padding: 2rem;
   border-radius: 0.75rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  text-align: right;              /* ✅ كل المحتوى لليمين */
+  text-align: right;
 }
 
-/* الفورم */
 .medium-form {
   max-width: 100%;
   text-align: right;
@@ -30,7 +27,6 @@ textarea {
   text-align: right;
 }
 
-/* للموبايل */
 @media (max-width: 768px) {
   .content-card {
     width: 95%;
@@ -40,13 +36,14 @@ textarea {
 }
 
 .custom-primary-btn {
-  background-color: #0f3360 !important;  /* اللون المطلوب */
+  background-color: #0f3360 !important;
   border-color: #0f3360 !important;
   color: #fff !important;
+  height: 80px;
 }
 
 .custom-primary-btn:hover {
-  background-color: #0d2b50 !important; /* درجة أغمق عند الـ hover */
+  background-color: #0d2b50 !important;
   border-color: #0d2b50 !important;
 }
 
