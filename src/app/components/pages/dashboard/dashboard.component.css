@@ -1,67 +1,81 @@
 .dashboard-container {
-  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   direction: rtl;
   padding: 2rem;
+  background: #f8f9fa;
   font-family: "Cairo", sans-serif;
+  position: relative;
 }
 
 .welcome-text {
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 700;
   color: #003366;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
+  text-align: right;
+  width: 100%;
+  max-width: 900px;
 }
 
 .sub-text {
   color: #555;
   margin-bottom: 2rem;
+  text-align: right;
+  width: 100%;
+  max-width: 900px;
 }
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  justify-content: start;
-  justify-items: end;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
+  justify-content: center;
+  justify-items: center;
+  margin-bottom: 4rem;
 }
 
 .service-card {
   background: #fff;
   border: 2px solid #e0e0e0;
-  border-radius: 12px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-  width: 220px;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  height: 200px;
   padding: 1.5rem;
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .service-card .icon {
-  font-size: 2.5rem;
-  color: #003366;
+  font-size: 3rem;
   margin-bottom: 1rem;
-  display: block;
 }
 
-
 .service-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   color: #003366;
   margin-bottom: 0.5rem;
 }
 
 .service-card p {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: #666;
 }
 
 .service-card:hover {
   background-color: #e8f2ff;
   border-color: #003366;
-  transform: translateY(-5px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 .logout-btn {
@@ -69,10 +83,12 @@
   color: white;
   border: none;
   border-radius: 8px;
-  padding: 0.6rem 1.5rem;
-  font-size: 1rem;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
   cursor: pointer;
   transition: background 0.3s;
+  align-self: flex-start; 
+  margin-right: calc((100% - 900px) / 2);
 }
 
 .logout-btn:hover {
