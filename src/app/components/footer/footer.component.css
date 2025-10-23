@@ -1,10 +1,15 @@
 .app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   background-color: #f9fafb;
   border-top: 1px solid #e5e7eb;
-  padding: 15px 30px 10px;
+  padding: 10px 30px 6px;
   text-align: center;
   font-family: 'Tajawal', sans-serif;
   color: #1f2937;
+  z-index: 1000; /* يضمن أنه يظهر فوق أي محتوى آخر */
 }
 
 .footer-content {
@@ -13,7 +18,7 @@
   align-items: center;
   flex-wrap: wrap;
   text-align: right;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .footer-text {
@@ -23,14 +28,14 @@
 
 .footer-text h3 {
   color: #003366;
-  font-size: 1.1rem;
+  font-size: 1rem;
   margin: 0 0 4px;
   font-weight: 700;
 }
 
 .footer-text p {
   color: #6b7280;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   margin: 0;
 }
 
@@ -40,10 +45,10 @@
 }
 
 .footer-qr img {
-  width: 90px;
-  height: 90px;
+  width: 80px;
+  height: 80px;
   border-radius: 6px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .footer-qr p {
@@ -54,7 +59,7 @@
 
 .footer-bottom {
   border-top: 1px solid #e5e7eb;
-  padding-top: 6px;
-  font-size: 0.8rem;
+  padding-top: 4px;
+  font-size: 0.75rem;
   color: #6b7280;
 }

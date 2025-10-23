@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 90vh;
   background: #f8f9fa;
 }
 
@@ -75,4 +75,10 @@
   margin-top: 8px;
   color: #dc3545;
   font-size: 14px;
+}
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    padding: 25px;
+  }
 }
