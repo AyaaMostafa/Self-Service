@@ -36,13 +36,6 @@ export class MedicalReportsComponent {
   }
 
   downloadReport() {
-    Swal.fire({
-      icon: 'success',
-      title: 'تم الإرسال بنجاح',
-      text: 'تم إرسال التقرير إلى رقم الهاتف المسجل لدينا.',
-      confirmButtonText: 'حسناً',
-      confirmButtonColor: '#198754',
-      timer: 2500
-    });
+;
   }
 }
