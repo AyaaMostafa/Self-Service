@@ -30,4 +30,19 @@ export class MedicalReportsComponent {
   goBack() {
     this.location.back();
   }
+  printReport(fileName: string) {
+    const pdfUrl = `assets/reports/${fileName}`;
+    window.open(pdfUrl, '_blank'); 
+  }
+
+  downloadReport() {
+    Swal.fire({
+      icon: 'success',
+      title: 'تم الإرسال بنجاح',
+      text: 'تم إرسال التقرير إلى رقم الهاتف المسجل لدينا.',
+      confirmButtonText: 'حسناً',
+      confirmButtonColor: '#198754',
+      timer: 2500
+    });
+  }
 }

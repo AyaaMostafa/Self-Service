@@ -1,7 +1,25 @@
+/* الصفحة العامة */
+.invoice-page {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* الكارد الرئيسي */
 /* -------------------- Invoice Container -------------------- */
 .invoice-container {
   background: #fff;
   border-radius: 15px;
+  padding: 40px;
+  max-width: 1100px;
+  width: 100%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  font-family: "Cairo", sans-serif;
+  transition: 0.3s ease;
   padding: 30px;
   max-width: 900px;
   margin: 40px auto;
@@ -11,10 +29,13 @@
   direction: inherit;
 }
 
+/* العنوان */
 /* -------------------- Header Section -------------------- */
 .header {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 25px;
   margin-bottom: 20px;
 
   /* default LTR */
@@ -22,16 +43,19 @@
   text-align:left;
 }
 
-/* Back button */
+/* الزر */
 .back-btn {
   background: #e5e7eb;
   border: none;
   border-radius: 8px;
-  padding: 6px 12px;
+  padding: 8px 14px;
   cursor: pointer;
+  font-size: 15px;
+  margin-bottom: 10px;
   font-size: 14px;
   margin-bottom: 10px;
   transition: background 0.3s;
+  align-self: flex-end;
 
   /* default LTR */
   align-self: flex-end;
@@ -41,70 +65,124 @@
   background: #d1d5db;
 }
 
+/* العناوين */
+.header h2 {
+  color: #000;
 /* Header text */
 .header h2 {
   color: #000000;
   margin: 0;
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 800;
 }
 
+.header p {
 .header p {
   color: #555;
   margin: 5px 0 0 0;
   font-size: 15px;
 }
 
+/* الجدول */
 /* -------------------- Invoice Table -------------------- */
 .invoice-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.invoice-table th, .invoice-table td {
+.invoice-table th,
+.invoice-table td {
   text-align: center;
-  padding: 10px;
+  padding: 12px 10px;
   border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+/* حالات الفاتورة */
+.status {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 500;
 }
 
 /* -------------------- Status Styles -------------------- */
 .status.paid {
   background: #c6f6d5;
   color: #2f855a;
-  padding: 5px 10px;
-  border-radius: 5px;
 }
 
 .status.late {
   background: #fed7d7;
   color: #c53030;
-  padding: 5px 10px;
-  border-radius: 5px;
 }
 
 .status.pending {
   background: #fefcbf;
   color: #744210;
-  padding: 5px 10px;
-  border-radius: 5px;
 }
 
+/* الأزرار */
+.pay-btn,
+.print-btn {
 /* -------------------- Action Buttons -------------------- */
 .pay-btn, .print-btn {
   border: none;
   border-radius: 8px;
-  padding: 6px 12px;
+  padding: 6px 14px;
   cursor: pointer;
+  color: white;
+  font-size: 14px;
+  margin: 0 3px;
+  transition: 0.3s;
 }
 
 .pay-btn {
-  background-color: #2b6cb0;
-  color: white;
+  background-color: #20c997;
+}
+
+.pay-btn:hover {
+  background-color: #17a589;
 }
 
 .print-btn {
-  background-color: #38a169;
-  color: white;
+  background-color: #0d6efd;
+}
+
+.print-btn:hover {
+  background-color: #0b5ed7;
+}
+
+/* تجاوب */
+@media (max-width: 992px) {
+  .invoice-container {
+    padding: 25px;
+    max-width: 95%;
+  }
+
+  .header h2 {
+    font-size: 26px;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 576px) {
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    font-size: 12px;
+  }
 }
 
 /* -------------------- RTL / LTR Support -------------------- */
