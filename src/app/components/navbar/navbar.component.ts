@@ -1,20 +1,24 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+   import { Component } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.css'
+  styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent {
- constructor(private router: Router) {}
+  currentLang: string;
 
-  logout() {
-    this.router.navigate(['/login']);
-  }
-  isLoginPage(): boolean {
-    return this.router.url === '/login';
+  constructor(private translationService: TranslationService) {
+    this.currentLang = this.translationService.getCurrentLang();
+    // الاشتراك لتحديث الـ UI عند تغيير اللغة
+    this.translationService.currentLang$.subscribe(lang => this.currentLang = lang);
+  } 
+
+  switchLang(lang: string) {
+    this.translationService.setLang(lang); // ✅ تصحيح هنا
   }
 }

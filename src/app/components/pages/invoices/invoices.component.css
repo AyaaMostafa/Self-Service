@@ -1,3 +1,4 @@
+/* -------------------- Invoice Container -------------------- */
 .invoice-container {
   background: #fff;
   border-radius: 15px;
@@ -5,15 +6,20 @@
   max-width: 900px;
   margin: 40px auto;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+  text-align: inherit;
+  direction: inherit;
 }
 
-/* Header styling */
+/* -------------------- Header Section -------------------- */
 .header {
-  text-align: right;
   display: flex;
   flex-direction: column;
-  align-items: flex-end; /* everything moves to the right */
   margin-bottom: 20px;
+
+  /* default LTR */
+  align-items: flex-start;
+  text-align:left;
 }
 
 /* Back button */
@@ -24,9 +30,11 @@
   padding: 6px 12px;
   cursor: pointer;
   font-size: 14px;
-  margin-bottom: 10px; /* space between button and title */
-  align-self: flex-end; /* keep it on the right edge */
+  margin-bottom: 10px;
   transition: background 0.3s;
+
+  /* default LTR */
+  align-self: flex-end;
 }
 
 .back-btn:hover {
@@ -34,27 +42,20 @@
 }
 
 /* Header text */
-.header-text h2 {
+.header h2 {
   color: #000000;
   margin: 0;
   font-size: 36px;
   font-weight: 800;
 }
 
-.header-text p {
+.header p {
   color: #555;
   margin: 5px 0 0 0;
   font-size: 15px;
 }
 
-.back-btn {
-  float: left;
-  background: #eee;
-  border: none;
-  border-radius: 8px;
-  padding: 5px 10px;
-}
-
+/* -------------------- Invoice Table -------------------- */
 .invoice-table {
   width: 100%;
   border-collapse: collapse;
@@ -66,6 +67,7 @@
   border-bottom: 1px solid #ddd;
 }
 
+/* -------------------- Status Styles -------------------- */
 .status.paid {
   background: #c6f6d5;
   color: #2f855a;
@@ -87,6 +89,7 @@
   border-radius: 5px;
 }
 
+/* -------------------- Action Buttons -------------------- */
 .pay-btn, .print-btn {
   border: none;
   border-radius: 8px;
@@ -102,4 +105,27 @@
 .print-btn {
   background-color: #38a169;
   color: white;
+}
+
+/* -------------------- RTL / LTR Support -------------------- */
+:host-context([dir='rtl']) .header {
+  align-items: flex-end;  /* تحريك كل العناصر لليمين */
+  text-align: right;
+}
+
+:host-context([dir='rtl']) .header > div,
+:host-context([dir='rtl']) .header h2,
+:host-context([dir='rtl']) .header p {
+  align-self: flex-end;   /* كل العناصر داخل header تتحرك لليمين */
+}
+
+:host-context([dir='ltr']) .header {
+  align-items: flex-start; /* تحريك كل العناصر للشمال */
+  text-align: left;
+}
+
+:host-context([dir='ltr']) .header > div,
+:host-context([dir='ltr']) .header h2,
+:host-context([dir='ltr']) .header p {
+  align-self: flex-start; /* كل العناصر داخل header تتحرك للشمال */
 }

@@ -6,7 +6,7 @@
   align-items: center;
   padding: 10px 30px;
   border-radius: 0 0 12px 12px;
-  direction: rtl;
+  transition: all 0.3s ease;
 }
 
 /* ---------- Logo ---------- */
@@ -43,7 +43,6 @@
 .lang-buttons {
   display: flex;
   gap: 8px;
-  direction: ltr;
 }
 
 .btn {
@@ -66,4 +65,21 @@
   background-color: #fff;
   color: #0f3360;
   font-weight: bold;
+}
+
+/* ---------- RTL & LTR Dynamic Support ---------- */
+:host-context([dir='rtl']) .navbar {
+  flex-direction: row;
+}
+
+:host-context([dir='ltr']) .navbar {
+  flex-direction: row-reverse;
+}
+
+:host-context([dir='rtl']) .logo-text {
+  text-align: right;
+}
+
+:host-context([dir='ltr']) .logo-text {
+  text-align: left;
 }

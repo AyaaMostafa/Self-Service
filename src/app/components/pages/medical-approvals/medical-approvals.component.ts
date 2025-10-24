@@ -1,15 +1,31 @@
 import { Location } from '@angular/common';
 import { Component } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { TranslationService } from '../../../services/translation.service';
 
 @Component({
   selector: 'app-medical-approvals',
   standalone: true,
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './medical-approvals.component.html',
-  styleUrl: './medical-approvals.component.css'
+  styleUrls: ['./medical-approvals.component.css']
 })
 export class MedicalApprovalsComponent {
-constructor(private location: Location) {}
+  currentLang = 'ar';
+
+  constructor(
+    private location: Location,
+    private translationService: TranslationService
+  ) {
+    // ضبط اللغة الحالية حسب ما هو محدد في Navbar
+    this.currentLang = this.translationService.getCurrentLang();
+
+    // الاشتراك لتحديث اللغة ديناميكيًا عند تغييرها من Navbar
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    });
+  }
 
   goBack() {
     this.location.back();

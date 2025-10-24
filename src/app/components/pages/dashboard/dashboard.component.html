@@ -1,39 +1,48 @@
 <div class="dashboard-container">
-  <app-carousel></app-carousel><br/><br/>
-  <h2 class="welcome-text">أهلاً وسهلاً بك علاء حسين</h2>
-  <p class="sub-text">اختر الخدمة التي تريد الوصول إليها!</p>
+  
+  <app-carousel></app-carousel>
+  <br /><br />
 
-  <div class="cards-grid" dir="rtl">
-    <!-- كروت الخدمة (كما هي) -->
+  <h2 class="welcome-text">
+    {{ 'WELCOME' | translate:{ name: 'علاء حسين' } }}
+  </h2>
+  <p class="sub-text">{{ 'CHOOSE_SERVICE' | translate }}</p>
+
+  <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
     <div class="service-card" (click)="goToMedicalApprovals()">
       <i class="bi bi-check-circle icon" style="color: green"></i>
-      <h3>الموافقات الطبيه</h3>
-      <p>عرض ودفع جميع فواتيرك الطبية بأمان</p>
+      <h3>{{ 'SERVICES.APPROVALS.TITLE' | translate }}</h3>
+      <p>{{ 'SERVICES.APPROVALS.DESC' | translate }}</p>
     </div>
+
     <div class="service-card" (click)="goToSickLeave()">
       <i class="bi bi-hospital icon" style="color: gray"></i>
-      <h3>الإجازات المرضية</h3>
-      <p>طلب إجازة مرضية وإرسالها للجهات المختصة</p>
+      <h3>{{ 'SERVICES.SICK_LEAVE.TITLE' | translate }}</h3>
+      <p>{{ 'SERVICES.SICK_LEAVE.DESC' | translate }}</p>
     </div>
+
     <div class="service-card" (click)="goToMedicalReports()">
       <i class="bi bi-file-medical icon" style="color: brown"></i>
-      <h3>التقارير الطبية</h3>
-      <p>عرض وطباعة جميع تقاريرك الطبية</p>
+      <h3>{{ 'SERVICES.REPORTS.TITLE' | translate }}</h3>
+      <p>{{ 'SERVICES.REPORTS.DESC' | translate }}</p>
     </div>
+
     <div class="service-card" (click)="goToInvoices()">
       <i class="bi bi-credit-card-2-front icon" style="color: orange"></i>
-      <h3>دفع الفواتير</h3>
-      <p>عرض ودفع جميع فواتيرك الطبية بأمان</p>
+      <h3>{{ 'SERVICES.INVOICES.TITLE' | translate }}</h3>
+      <p>{{ 'SERVICES.INVOICES.DESC' | translate }}</p>
     </div>
+
     <div class="service-card" (click)="goToSelectApproch()">
       <i class="bi bi-calendar2-check icon"></i>
-      <h3>حجز المواعيد</h3>
-      <p>احجز موعدك بسهولة وسرعة</p>
+      <h3>{{ 'SERVICES.APPOINTMENTS.TITLE' | translate }}</h3>
+      <p>{{ 'SERVICES.APPOINTMENTS.DESC' | translate }}</p>
     </div>
   </div>
 
-  <!-- wrapper موجود هنا -->
   <div class="logout-btn-wrapper">
-    <button class="logout-btn" (click)="logout()">تسجيل الخروج</button>
+    <button class="logout-btn" (click)="logout()">
+      {{ 'LOGOUT' | translate }}
+    </button>
   </div>
 </div>

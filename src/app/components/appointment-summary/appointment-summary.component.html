@@ -1,40 +1,47 @@
-<h2 class="page-title text-end mb-4">ملخص الحجز</h2>
+<h2 class="page-title mb-4" 
+    [class.text-end]="currentLang==='ar'" 
+    [class.text-start]="currentLang==='en'">
+  {{ 'APPOINTMENT_SUMMARY.TITLE' | translate }}
+</h2>
 
-<!-- ✅ Alert تأكيد الحجز -->
-<div *ngIf="isConfirmed" class="alert alert-success alert-custom" role="alert">
-  <div class="d-flex flex-row-reverse align-items-start text-end w-100">
-    <i class="bi bi-check-circle-fill fs-4 ms-2"></i>
-    <div>
-      <strong>تم تأكيد الحجز بنجاح</strong>
-      <p class="mb-0">سيتم إرسال تأكيد الحجز إلى رقم هاتف</p>
+<div *ngIf="isConfirmed" 
+     class="alert alert-success alert-custom"
+     [ngClass]="{'rtl': currentLang==='ar', 'ltr': currentLang==='en'}"
+     role="alert">
+  <div class="d-flex align-items-start w-100"
+       [ngClass]="{'flex-row-reverse': currentLang==='ar', 'flex-row': currentLang==='en'}">
+    <i class="bi bi-check-circle-fill fs-4 me-2"></i>
+    <div class="alert-text flex-grow-1 text-end" [ngClass]="{'text-end': currentLang==='ar', 'text-start': currentLang==='en'}">
+      <strong>{{ 'APPOINTMENT_SUMMARY.CONFIRMED' | translate }}</strong>
+      <p class="mb-0">{{ 'APPOINTMENT_SUMMARY.SENT_TO_PHONE' | translate }}</p>
+      <p class="mb-0">{{ 'APPOINTMENT_SUMMARY.YOUR_QUEUE_NUMBER' | translate }}: {{ bookingNumber }}</p>
     </div>
   </div>
 </div>
 
-<!-- ✅ بطاقة المحتوى -->
-<div class="content-card">
-    <h5>ملخص الحجز</h5><br>
 
-  <div class="summary-grid">
-    
-    <div *ngIf="bookingNumber" class="grid-label">رقم الحجز:</div>
+<!-- بطاقة المحتوى -->
+<div class="content-card" [class.rtl]="currentLang==='ar'" [class.ltr]="currentLang==='en'">
+  <h5>{{ 'APPOINTMENT_SUMMARY.SUMMARY' | translate }}</h5><br>
+
+  <div class="summary-grid" [class.rtl]="currentLang==='ar'" [class.ltr]="currentLang==='en'">
+    <div *ngIf="bookingNumber" class="grid-label">{{ 'APPOINTMENT_SUMMARY.BOOKING_NUMBER' | translate }}</div>
     <div *ngIf="bookingNumber" class="grid-value">{{ bookingNumber }}</div>
-    
-    <div class="grid-label">التخصص:</div>
+
+    <div class="grid-label">{{ 'APPOINTMENT_SUMMARY.SPECIALITY' | translate }}</div>
     <div class="grid-value">{{ specialityName }}</div>
 
-    <div class="grid-label">الطبيب:</div>
+    <div class="grid-label">{{ 'APPOINTMENT_SUMMARY.DOCTOR' | translate }}</div>
     <div class="grid-value">{{ doctorName }}</div>
-
   </div>
 
-  <!-- ✅ الأزرار -->
-  <div *ngIf="!isConfirmed" class="button-group mt-4">
-    <button class="btn custom-primary-btn" (click)="confirmBooking()">تأكيد الحجز</button>
-    <button class="btn btn-secondary"   (click)="goToMainMenu()">إلغاء</button>
+  <!-- الأزرار -->
+  <div class="button-group mt-4" *ngIf="!isConfirmed" [class.rtl]="currentLang==='ar'" [class.ltr]="currentLang==='en'">
+    <button class="btn custom-primary-btn" (click)="confirmBooking()">{{ 'APPOINTMENT_SUMMARY.CONFIRM' | translate }}</button>
+    <button class="btn btn-secondary" (click)="goToMainMenu()">{{ 'APPOINTMENT_SUMMARY.CANCEL' | translate }}</button>
   </div>
 
-  <div *ngIf="isConfirmed" class="button-group mt-4">
-    <button class="btn btn-dark" (click)="goToMainMenu()">العودة إلى القائمة الرئيسية</button>
+  <div class="button-group mt-4" *ngIf="isConfirmed" [class.rtl]="currentLang==='ar'" [class.ltr]="currentLang==='en'">
+    <button class="btn btn-dark" (click)="goToMainMenu()">{{ 'APPOINTMENT_SUMMARY.BACK_TO_MENU' | translate }}</button>
   </div>
 </div>

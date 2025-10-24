@@ -6,25 +6,22 @@
   margin: auto;
 }
 
-
 .carousel-inner,
 .carousel-item,
 .carousel img {
   width: 100%;
-  height: 450px;
+  height: 380px; /* تم تصغير الارتفاع من 450px */
   object-fit: cover;
   border-radius: 20px;
   transition: transform 0.5s ease-in-out;
 }
-
-
 
 /* phone */
 @media (max-width: 576px) {
   .carousel-inner,
   .carousel-item,
   .carousel img {
-    height: 145px; 
+    height: 140px; /* تقليل الارتفاع للموبايل */
     object-fit: contain;
     background-color: #000;
   }

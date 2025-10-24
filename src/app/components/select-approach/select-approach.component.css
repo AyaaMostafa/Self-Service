@@ -8,7 +8,9 @@
   margin: 50px auto;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   font-family: "Cairo", sans-serif;
-  text-align: right;
+
+  text-align: left;
+  direction: ltr;
 }
 
 /* Back button */
@@ -22,7 +24,9 @@
   cursor: pointer;
   transition: all 0.3s ease;
   margin-bottom: 15px;
+  align-self: flex-start;
 }
+
 .back-btn:hover {
   background-color: #dee2e6;
 }
@@ -75,6 +79,7 @@
   color: #0d6efd;
   transition: color 0.3s;
 }
+
 .service-card:hover .icon {
   color: #084298;
 }
@@ -97,4 +102,23 @@
 .service-card div {
   display: flex;
   flex-direction: column;
+}
+
+/* -------------------- RTL / LTR Support -------------------- */
+:host-context([dir='rtl']) .dashboard-container {
+  text-align: right;
+  direction: rtl;
+}
+
+:host-context([dir='rtl']) .back-btn {
+  align-self: flex-end;
+}
+
+:host-context([dir='ltr']) .dashboard-container {
+  text-align: left;
+  direction: ltr;
+}
+
+:host-context([dir='ltr']) .back-btn {
+  align-self: flex-start;
 }

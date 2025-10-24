@@ -1,3 +1,7 @@
+:host {
+  display: block;
+}
+
 .content-card {
   background: #fff;
   width: 50%;
@@ -5,8 +9,16 @@
   padding: 2rem;
   border-radius: 0.75rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: start;
+}
+
+/* تغيير النصوص حسب اللغة */
+:host-context([dir='rtl']) .content-card {
   text-align: right;
-  direction: rtl;
+}
+
+:host-context([dir='ltr']) .content-card {
+  text-align: left;
 }
 
 .grid-container {
@@ -17,12 +29,24 @@
 }
 
 .grid-item.label {
-  text-align: right;
   font-weight: bold;
+  text-align: start;
 }
 
 .grid-item.value {
+  text-align: start;
+}
+
+:host-context([dir='rtl']) .grid-item.label {
+  text-align: right;
+}
+
+:host-context([dir='rtl']) .grid-item.value {
   text-align: left;
+}
+
+textarea {
+  resize: none;
 }
 
 .custom-primary-btn {

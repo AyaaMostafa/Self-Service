@@ -1,26 +1,52 @@
 .page-title {
   width: 50%;
   margin: 1rem auto 0;
-  direction: rtl;
 }
 
 .alert {
   width: 50%;
   margin: 1rem auto;
-  direction: ltr;
-  text-align: right;
 }
 
 .alert-custom {
   display: flex;
-  justify-content: flex-end;
   align-items: flex-start;
+  width: 50%;
+  margin: 1rem auto;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+/* عكس اتجاه alert حسب اللغة */
+.alert-custom.rtl {
+  justify-content: flex-end; /* محتوى عربي على اليمين */
+}
+
+.alert-custom.ltr {
+  justify-content: flex-start; /* محتوى إنجليزي على اليسار */
 }
 
 .alert-custom i {
   margin-left: 0.5rem;
 }
 
+.alert-custom.ltr i {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* نص الـ alert يمتد بالكامل حسب اللغة */
+.alert-text {
+  flex: 1;
+}
+
+.alert-custom.rtl .alert-text {
+  text-align: right;
+}
+
+.alert-custom.ltr .alert-text {
+  text-align: left;
+}
 
 .content-card {
   background: #fff;
@@ -29,10 +55,7 @@
   padding: 2rem;
   border-radius: 0.75rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  text-align: right;
-  direction: rtl;
 }
-
 
 .summary-grid {
   display: grid;
@@ -44,12 +67,10 @@
 
 .grid-label {
   font-weight: bold;
-  text-align: right;
 }
 
 .grid-value {
-  text-align: left;
-  direction: ltr; 
+  direction: ltr;
 }
 
 .custom-primary-btn {
@@ -62,9 +83,37 @@
   background-color: #0d2b50 !important;
   border-color: #0d2b50 !important;
 }
+
 .button-group {
   display: flex;
-  justify-content: flex-start;
-  gap: 0.5rem; 
+  gap: 0.5rem;
+}
+
+/* ديناميكية RTL / LTR */
+.content-card.rtl,
+.summary-grid.rtl,
+.grid-label.rtl,
+.grid-value.rtl,
+.button-group.rtl {
   direction: rtl;
+  text-align: right;
+}
+
+.content-card.ltr,
+.summary-grid.ltr,
+.grid-label.ltr,
+.grid-value.ltr,
+.button-group.ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-title,
+  .alert,
+  .content-card {
+    width: 95%;
+    margin: 1rem auto;
+  }
 }

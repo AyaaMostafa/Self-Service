@@ -7,7 +7,8 @@ import { RegisterPatientComponent } from './components/pages/register-patient/re
 import { MedicalReportsComponent } from './components/pages/medical-reports/medical-reports.component';
 
 import { AppointmentSummaryComponent } from './components/appointment-summary/appointment-summary.component';
-import { BookAnAppointmentComponent } from './components/book-an-appointment/book-an-appointment.component.spec';
+import { BookAnAppointmentComponent } from './components/book-an-appointment/book-an-appointment.component';
+
 import { SickLeaveComponent } from './components/sick-leave/sick-leave.component';
 import { SelectApproachComponent } from './components/select-approach/select-approach.component';
 
