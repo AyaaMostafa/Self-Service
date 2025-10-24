@@ -1,51 +1,52 @@
-<div class="invoice-container">
-  <div class="header">
-    <div>
-      <button class="back-btn" (click)="goBack()">{{ 'REPORTS.BACK' | translate }}
-        <i class="bi bi-arrow-left me-1"></i>
+<div class="invoice-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="invoice-container">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i>
+        {{ 'REPORTS.BACK' | translate }}
       </button>
+      <h2>{{ 'REPORTS.TITLE' | translate }}</h2>
+      <p>{{ 'REPORTS.SUBTITLE' | translate }}</p>
     </div>
-    <h2>{{ 'REPORTS.TITLE' | translate }}</h2>
-    <p>{{ 'REPORTS.SUBTITLE' | translate }}</p>
-  </div>
 
-  <table class="invoice-table">
-    <thead>
-      <tr>
-        <th>{{ 'REPORTS.TYPE' | translate }}</th>
-        <th>{{ 'REPORTS.DATE' | translate }}</th>
-        <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
-        <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>{{ 'REPORTS.LAB_BLOOD' | translate }}</td>
-        <td>15 Jan 2025</td>
-        <td>Dr. Ahmed Mohamed</td>
-        <td>
-          <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
-          <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
-        </td>
-      </tr>
-      <tr>
-        <td>{{ 'REPORTS.XRAY_CHEST' | translate }}</td>
-        <td>10 Jan 2025</td>
-        <td>Dr. Fatima Ali</td>
-        <td>
-          <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
-          <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
-        </td>
-      </tr>
-      <tr>
-        <td>{{ 'REPORTS.LAB_URINE' | translate }}</td>
-        <td>5 Jan 2025</td>
-        <td>Dr. Mahmoud Hassan</td>
-        <td>
-          <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
-          <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>{{ 'REPORTS.TYPE' | translate }}</th>
+          <th>{{ 'REPORTS.DATE' | translate }}</th>
+          <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
+          <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ 'REPORTS.LAB_BLOOD' | translate }}</td>
+          <td>15 Jan 2025</td>
+          <td>Dr. Ahmed Mohamed</td>
+          <td>
+            <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
+            <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
+          </td>
+        </tr>
+        <tr>
+          <td>{{ 'REPORTS.XRAY_CHEST' | translate }}</td>
+          <td>10 Jan 2025</td>
+          <td>Dr. Fatima Ali</td>
+          <td>
+            <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
+            <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
+          </td>
+        </tr>
+        <tr>
+          <td>{{ 'REPORTS.LAB_URINE' | translate }}</td>
+          <td>5 Jan 2025</td>
+          <td>Dr. Mahmoud Hassan</td>
+          <td>
+            <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
+            <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

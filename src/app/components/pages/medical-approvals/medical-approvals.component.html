@@ -1,43 +1,45 @@
-<div class="invoice-container">
-  <div class="header">
-    <div>
-      <button class="back-btn" (click)="goBack()">
-        {{ 'MedicalApprovals.BACK' | translate }}
-        <i class="bi bi-arrow-left me-1"></i>
-      </button>
+<div class="approval-page">
+  <div class="invoice-container">
+    <div class="header">
+      <div>
+        <button class="back-btn" (click)="goBack()">
+          {{ 'MedicalApprovals.BACK' | translate }}
+          <i class="bi bi-arrow-left me-1"></i>
+        </button>
+      </div>
+      <h2>{{ 'MedicalApprovals.TITLE' | translate }}</h2>
+      <p>{{ 'MedicalApprovals.SUBTITLE' | translate }}</p>
     </div>
-    <h2>{{ 'MedicalApprovals.TITLE' | translate }}</h2>
-    <p>{{ 'MedicalApprovals.SUBTITLE' | translate }}</p>
-  </div>
 
-  <table class="invoice-table">
-    <thead>
-      <tr>
-        <th>{{ 'MedicalApprovals.NOTES' | translate }}</th>
-        <th>{{ 'MedicalApprovals.STATUS' | translate }}</th>
-        <th>{{ 'MedicalApprovals.DATE' | translate }}</th>
-        <th>{{ 'MedicalApprovals.SERVICE' | translate }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>{{ 'MedicalApprovals.APPROVAL_NOTE_1' | translate }}</td>
-        <td><span class="status paid">{{ 'MedicalApprovals.APPROVED' | translate }}</span></td>
-        <td>{{ 'MedicalApprovals.DATE_1' | translate }}</td>
-        <td>{{ 'MedicalApprovals.SERVICE_1' | translate }}</td>
-      </tr>
-      <tr>
-        <td>{{ 'MedicalApprovals.APPROVAL_NOTE_2' | translate }}</td>
-        <td><span class="status pending">{{ 'MedicalApprovals.PENDING' | translate }}</span></td>
-        <td>{{ 'MedicalApprovals.DATE_2' | translate }}</td>
-        <td>{{ 'MedicalApprovals.SERVICE_2' | translate }}</td>
-      </tr>
-      <tr>
-        <td>{{ 'MedicalApprovals.APPROVAL_NOTE_3' | translate }}</td>
-        <td><span class="status late">{{ 'MedicalApprovals.REJECTED' | translate }}</span></td>
-        <td>{{ 'MedicalApprovals.DATE_3' | translate }}</td>
-        <td>{{ 'MedicalApprovals.SERVICE_3' | translate }}</td>
-      </tr>
-    </tbody>
-  </table>
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>{{ 'MedicalApprovals.NOTES' | translate }}</th>
+          <th>{{ 'MedicalApprovals.STATUS' | translate }}</th>
+          <th>{{ 'MedicalApprovals.DATE' | translate }}</th>
+          <th>{{ 'MedicalApprovals.SERVICE' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ 'MedicalApprovals.APPROVAL_NOTE_1' | translate }}</td>
+          <td><span class="status paid">{{ 'MedicalApprovals.APPROVED' | translate }}</span></td>
+          <td>{{ 'MedicalApprovals.DATE_1' | translate }}</td>
+          <td>{{ 'MedicalApprovals.SERVICE_1' | translate }}</td>
+        </tr>
+        <tr>
+          <td>{{ 'MedicalApprovals.APPROVAL_NOTE_2' | translate }}</td>
+          <td><span class="status pending">{{ 'MedicalApprovals.PENDING' | translate }}</span></td>
+          <td>{{ 'MedicalApprovals.DATE_2' | translate }}</td>
+          <td>{{ 'MedicalApprovals.SERVICE_2' | translate }}</td>
+        </tr>
+        <tr>
+          <td>{{ 'MedicalApprovals.APPROVAL_NOTE_3' | translate }}</td>
+          <td><span class="status late">{{ 'MedicalApprovals.REJECTED' | translate }}</span></td>
+          <td>{{ 'MedicalApprovals.DATE_3' | translate }}</td>
+          <td>{{ 'MedicalApprovals.SERVICE_3' | translate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

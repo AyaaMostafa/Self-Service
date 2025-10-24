@@ -1,14 +1,26 @@
-/* Main page wrapper for centering */
+/* Main page wrapper */
 .approval-page {
   display: flex;
   justify-content: center;
-  align-items: center;
-  min-height: 90vh;
+  align-items: flex-start; /* خلي المحتوى قريب من الأعلى */
+  min-height: 100vh;
   background: #f8f9fa;
   box-sizing: border-box;
+  padding: 40px 20px; /* مسافة صغيرة من الأعلى والجانبين */
 }
 
-/* Existing invoice container styling */
+/* RTL & LTR auto direction */
+.approval-page[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.approval-page[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Container styling */
 .invoice-container {
   background: #fff;
   border-radius: 15px;
@@ -19,13 +31,24 @@
   font-family: "Cairo", sans-serif;
 }
 
-/* Header styling */
+/* Header */
 .header {
-  text-align: right;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   margin-bottom: 20px;
+}
+
+.header h2 {
+  color: #000;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.header p {
+  color: #555;
+  margin: 5px 0 0 0;
+  font-size: 15px;
 }
 
 /* Back button */
@@ -39,24 +62,18 @@
   margin-bottom: 10px;
   align-self: flex-end;
   transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* لو الاتجاه عربي قلب السهم */
+.approval-page[dir="rtl"] .back-btn i {
+  transform: rotate(180deg);
 }
 
 .back-btn:hover {
   background: #d1d5db;
-}
-
-/* Header text */
-.header h2 {
-  color: #000;
-  margin: 0;
-  font-size: 32px;
-  font-weight: 800;
-}
-
-.header p {
-  color: #555;
-  margin: 5px 0 0 0;
-  font-size: 15px;
 }
 
 /* Table */
@@ -94,7 +111,7 @@
   border-radius: 5px;
 }
 
-/* Buttons inside table (if needed) */
+/* Buttons (optional) */
 .pay-btn, .print-btn {
   border: none;
   border-radius: 8px;
@@ -103,7 +120,7 @@
   font-size: 14px;
 }
 
-/* Responsive tweaks */
+/* Responsive */
 @media (max-width: 768px) {
   .invoice-container {
     padding: 20px;

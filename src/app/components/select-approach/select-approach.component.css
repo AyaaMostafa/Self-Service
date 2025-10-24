@@ -1,9 +1,9 @@
 .dashboard-page {
-  min-height: 90vh;
-  background-color: #f8f9fa;
+  min-height: 100vh; /* ياخد كامل ارتفاع الصفحة */
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: center; /* يوسّط أفقياً */
+  align-items: center;    /* يوسّط رأسياً */
+  background-color: #f8f9fa;
 }
 
 .dashboard-container {
@@ -108,7 +108,7 @@
   flex-direction: column;
 }
 
-/* -------------------- RTL / LTR Support -------------------- */
+/* RTL / LTR Support */
 :host-context([dir='rtl']) .dashboard-container {
   text-align: right;
   direction: rtl;
