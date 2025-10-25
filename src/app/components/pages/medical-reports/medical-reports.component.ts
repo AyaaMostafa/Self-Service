@@ -35,7 +35,28 @@ export class MedicalReportsComponent {
     window.open(pdfUrl, '_blank'); 
   }
 
-  downloadReport() {
-;
-  }
+downloadReport() {
+  const alertBox = document.createElement('div');
+  alertBox.innerText = '📱 سيتم إرسال التقرير إلى رقم الواتس الخاص بك';
+  alertBox.style.position = 'fixed';
+  alertBox.style.top = '50%';
+  alertBox.style.left = '50%';
+  alertBox.style.transform = 'translate(-50%, -50%)';
+  alertBox.style.background = '#4caf50';
+  alertBox.style.color = '#fff';
+  alertBox.style.padding = '20px 30px';
+  alertBox.style.borderRadius = '10px';
+  alertBox.style.fontSize = '16px';
+  alertBox.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+  alertBox.style.zIndex = '9999';
+  alertBox.style.transition = 'opacity 0.3s';
+
+  document.body.appendChild(alertBox);
+
+  setTimeout(() => {
+    alertBox.style.opacity = '0';
+    setTimeout(() => document.body.removeChild(alertBox), 300);
+  }, 2000);
+}
+
 }

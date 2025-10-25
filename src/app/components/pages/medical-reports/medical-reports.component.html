@@ -2,7 +2,7 @@
   <div class="invoice-container">
     <div class="header">
       <button class="back-btn" (click)="goBack()">
-        <i class="bi bi-arrow-left"></i>
+        <i class="bi bi-arrow-left me-1"></i>
         {{ 'REPORTS.BACK' | translate }}
       </button>
       <h2>{{ 'REPORTS.TITLE' | translate }}</h2>
@@ -24,26 +24,40 @@
           <td>15 Jan 2025</td>
           <td>Dr. Ahmed Mohamed</td>
           <td>
-            <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
-            <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
+            <button class="print-btn" (click)="printReport('report_1.pdf')">
+              {{ 'REPORTS.PRINT' | translate }}
+            </button>
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
           </td>
         </tr>
+
         <tr>
           <td>{{ 'REPORTS.XRAY_CHEST' | translate }}</td>
           <td>10 Jan 2025</td>
           <td>Dr. Fatima Ali</td>
           <td>
-            <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
-            <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
+            <button class="print-btn" (click)="printReport('report_2.pdf')">
+              {{ 'REPORTS.PRINT' | translate }}
+            </button>
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
           </td>
         </tr>
+
         <tr>
           <td>{{ 'REPORTS.LAB_URINE' | translate }}</td>
           <td>5 Jan 2025</td>
           <td>Dr. Mahmoud Hassan</td>
           <td>
-            <button class="print-btn">{{ 'REPORTS.PRINT' | translate }}</button>
-            <button class="pay-btn">{{ 'REPORTS.DOWNLOAD' | translate }}</button>
+            <button class="print-btn" (click)="printReport('report_3.pdf')">
+              {{ 'REPORTS.PRINT' | translate }}
+            </button>
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
           </td>
         </tr>
       </tbody>

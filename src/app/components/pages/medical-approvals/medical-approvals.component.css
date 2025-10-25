@@ -82,8 +82,24 @@
   border-collapse: collapse;
 }
 
+/* نحول الصفوف إلى flex للتحكم في الاتجاه */
+.invoice-table thead tr,
+.invoice-table tbody tr {
+  display: flex;
+  flex-direction: row; /* الوضع الطبيعي */
+}
+
+/* نخلي الأعمدة بالعكس لما اللغة إنجليزية */
+.approval-page[dir="ltr"] .invoice-table thead tr,
+.approval-page[dir="ltr"] .invoice-table tbody tr {
+  flex-direction: row-reverse;
+}
+
+
+/* الأعمدة */
 .invoice-table th,
 .invoice-table td {
+  flex: 1;
   text-align: center;
   padding: 10px;
   border-bottom: 1px solid #ddd;

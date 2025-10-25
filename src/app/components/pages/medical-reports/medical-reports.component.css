@@ -3,9 +3,9 @@
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: flex-start; /* يكون فوق بدل ما يكون في نص الصفحة */
+  align-items: center; /* ✅ تم تعديلها لتوسيط الصفحة عموديًا */
   background: #f8f9fa;
-  padding: 10px 20px; /* تقليل المسافة من الأعلى */
+  padding: 10px 20px;
   box-sizing: border-box;
 }
 
@@ -27,7 +27,6 @@
   padding: 25px;
   max-width: 900px;
   width: 100%;
-  margin-top: 15px; /* تقليل المسافة أكثر من الأعلى */
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
   font-family: "Cairo", sans-serif;
 }
@@ -58,10 +57,10 @@
   background: #e5e7eb;
   border: none;
   border-radius: 6px;
-  padding: 4px 10px; /* أصغر في الارتفاع والعرض */
+  padding: 4px 10px;
   cursor: pointer;
   font-size: 13px;
-  width: fit-content; /* عرضه يكون على قد المحتوى */
+  width: fit-content;
   margin-bottom: 8px;
   transition: background 0.3s;
   display: flex;

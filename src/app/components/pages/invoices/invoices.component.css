@@ -1,13 +1,15 @@
 /* الصفحة العامة */
+/* الصفحة العامة */
 .invoice-page {
-  min-height: 90vh;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: flex-start; /* علشان يكون فوق شوية مش في النص العمودي */
+  justify-content: center;   /* توسيط أفقي */
+  align-items: center;       /* توسيط عمودي */
   background: #f8f9fa;
-  padding: 40px 20px 20px;
+  padding: 20px;
   box-sizing: border-box;
 }
+
 
 /* الكارد الرئيسي */
 .invoice-container {
@@ -142,7 +144,7 @@
 
 /* -------------------- RTL / LTR Support -------------------- */
 :host-context([dir='rtl']) .header {
-  align-items: flex-end;
+  align-items: flex-start;
   text-align: right;
 }
 
@@ -151,10 +153,10 @@
   text-align: left;
 }
 
-:host-context([dir='rtl']) .back-btn {
-  align-self: flex-end;
-}
-
 :host-context([dir='ltr']) .back-btn {
   align-self: flex-start;
+}
+
+:host-context([dir='rtl']) .back-btn {
+  align-self: flex-end;
 }
