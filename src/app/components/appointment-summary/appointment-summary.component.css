@@ -1,11 +1,11 @@
 .page-title {
-  width: 50%;
+  width: 70%;
   margin: 1rem auto 0;
   direction: rtl;
 }
 
 .alert {
-  width: 50%;
+  width: 70%;
   margin: 1rem auto;
   direction: ltr;
   text-align: right;
@@ -24,9 +24,9 @@
 
 .content-card {
   background: #fff;
-  width: 50%;
+  width: 70%;
   margin: 1rem auto;
-  padding: 2rem;
+  padding: 3rem;
   border-radius: 0.75rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: right;

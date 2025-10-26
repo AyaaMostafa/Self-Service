@@ -45,7 +45,8 @@
   max-width: 900px;
   justify-content: center;
   justify-items: center;
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
 }
 
 .service-card {
@@ -54,7 +55,7 @@
   border-radius: 14px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   width: 100%;
-  height: 200px;
+  height: 300px;
   padding: 1.5rem;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -89,9 +90,9 @@
   color: white;
   border: none;
   border-radius: 8px;
-  padding: 0.8rem 1.6rem;
   font-size: 1rem;
-  width: 100px;
+  width: 120px;
+  height: 60px;
   cursor: pointer;
   transition: background 0.3s, transform 0.12s;
 }
