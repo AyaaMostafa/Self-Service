@@ -30,8 +30,7 @@ export class DashboardComponent {
   }
 
   logout() {
-    // Logout logic
-  }
+    this.router.navigate(['/login']);  }
 
   goToMedicalApprovals() {
     this.router.navigate(['/medicalapprovals']);
