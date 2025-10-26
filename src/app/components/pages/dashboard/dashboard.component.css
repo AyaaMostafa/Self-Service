@@ -79,8 +79,8 @@
   width: 100%;
   max-width: 900px;
   display: flex;
+  padding: 10px;
   justify-content: flex-start;
-  margin-bottom: 1rem;
   box-sizing: border-box;
 }
 

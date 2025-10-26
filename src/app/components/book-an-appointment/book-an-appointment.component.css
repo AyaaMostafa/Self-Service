@@ -6,13 +6,12 @@
   background: #fff;
   width: 70%;
   margin: 3rem auto;
-  padding: 3rem;
+  padding: 2rem;
   border-radius: 0.75rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: start;
 }
 
-/* تغيير النصوص حسب اللغة */
 :host-context([dir='rtl']) .content-card {
   text-align: right;
 }

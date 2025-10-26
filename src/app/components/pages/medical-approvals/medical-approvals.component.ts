@@ -12,6 +12,7 @@ import { TranslationService } from '../../../services/translation.service';
 })
 export class MedicalApprovalsComponent {
   currentLang = 'ar';
+isRTL: any;
 
   constructor(
     private location: Location,
