@@ -9,7 +9,6 @@
   min-height: 100%;
   box-sizing: border-box;
 }
-/* Add this new wrapper for welcome and logout */
 .header-row {
   display: flex;
   justify-content: space-between;
