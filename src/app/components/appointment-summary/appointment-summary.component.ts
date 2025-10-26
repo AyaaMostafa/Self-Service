@@ -1,33 +1,48 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-appointment-summary',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './appointment-summary.component.html',
   styleUrls: ['./appointment-summary.component.css']
 })
 export class AppointmentSummaryComponent {
   specialityName: string = '';
   doctorName: string = '';
-  bookingNumber: string | null = null;
   isConfirmed = false;
+  bookingNumber: number | null = null;
 
-  constructor(private router: Router) {
+  currentLang: string;
+
+  // رقم الدور المتسلسل لكل زيارة (مؤقت)
+  private static queueCounter: number = 0;
+
+  constructor(private router: Router, private translationService: TranslationService) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras.state as { specialityName?: string; doctorName?: string };
     this.specialityName = state?.specialityName ?? '';
     this.doctorName = state?.doctorName ?? '';
+
+    this.currentLang = this.translationService.getCurrentLang();
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    });
   }
 
   confirmBooking() {
-    this.bookingNumber = Math.floor(100000 + Math.random() * 900000).toString(); 
+    AppointmentSummaryComponent.queueCounter++; // زيادة الرقم تلقائيًا
+    this.bookingNumber = AppointmentSummaryComponent.queueCounter;
     this.isConfirmed = true;
   }
 
   goToMainMenu() {
-    this.router.navigate(['/dashboard']); 
+    this.isConfirmed = false;
+    this.router.navigate(['/dashboard']);
   }
 }

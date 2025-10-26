@@ -2,21 +2,22 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Location } from '@angular/common';
-
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+
 import { Speciality } from '../../interfaces/speciality';
 import { Doctor } from '../../interfaces/doctor';
 import { BookingService } from '../../services/booking.service';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-book-an-appointment',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './book-an-appointment.component.html',
   styleUrls: ['./book-an-appointment.component.css']
 })
 export class BookAnAppointmentComponent {
-
   specialities: Speciality[] = [];
   doctors: Doctor[] = [];
 
@@ -25,11 +26,22 @@ export class BookAnAppointmentComponent {
     doctorId: null as number | null
   };
 
+  currentLang: string = 'ar'; // تعريف صريح
+
   constructor(
     private location: Location,
     private bookingService: BookingService,
-    private router: Router
-  ) {}
+    private router: Router,
+    private translationService: TranslationService
+  ) {
+    this.currentLang = this.translationService.getCurrentLang();
+
+    // الاشتراك لتحديث اللغة ديناميكيًا
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    });
+  }
 
   ngOnInit() {
     this.specialities = this.bookingService.getSpecialities();
@@ -38,7 +50,7 @@ export class BookAnAppointmentComponent {
   onSpecialityChange() {
     if (this.model.specialityId) {
       this.doctors = this.bookingService.getDoctorsWithSpecialityId(this.model.specialityId);
-      this.model.doctorId = null; // reset doctor
+      this.model.doctorId = null;
     } else {
       this.doctors = [];
     }
@@ -53,12 +65,16 @@ export class BookAnAppointmentComponent {
       const speciality = this.specialities.find(s => s.id === this.model.specialityId);
       const doctor = this.doctors.find(d => d.id === this.model.doctorId);
 
-      
       this.router.navigate(['/appointment-summary'], {
-        state: { specialityName: speciality?.name, doctorName: doctor?.name }
+        state: { 
+          specialityName: speciality?.name, 
+          doctorName: doctor?.name 
+        }
       });
-    } else {
-      console.log('Form invalid ❌');
     }
+  }
+
+  switchLang(lang: string) {
+    this.translationService.setLang(lang);
   }
 }

@@ -1,55 +1,61 @@
-<div class="invoice-page" dir="rtl">
-  <div class="invoice-container" dir="ltr">
-    <div class="header" dir="ltr">
-      <button class="back-btn" (click)="goBack()">
-        العودة
-        <i class="bi bi-arrow-left me-1"></i>
-      </button>
-      <h2>الفواتير المستحقة</h2>
-      <p>إدارة وسداد فواتيرك الطبية</p>
-    </div>
+<div class="invoice-page">
+  <div class="invoice-center">
+    <div class="invoice-container">
 
-    <table class="invoice-table">
-      <thead>
-        <tr>
-          <th>الإجراءات</th>
-          <th>الحالة</th>
-          <th>المبلغ</th>
-          <th>الخدمات</th>
-          <th>الطبيب</th>
-          <th>التخصص</th>
-          <th>رقم الفاتورة</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><button class="pay-btn">دفع</button></td>
-          <td><span class="status pending">قيد الانتظار</span></td>
-          <td>500 ريال</td>
-          <td>فحص القلب + تخطيط</td>
-          <td>د. أحمد محمد</td>
-          <td>أمراض القلب</td>
-          <td>INV-001</td>
-        </tr>
-        <tr>
-          <td><button class="pay-btn">دفع</button></td>
-          <td><span class="status late">متأخر</span></td>
-          <td>350 ريال</td>
-          <td>فحص وتصوير الركبة</td>
-          <td>د. سارة علي</td>
-          <td>جراحة العظام</td>
-          <td>INV-002</td>
-        </tr>
-        <tr>
-          <td><button class="print-btn">طباعة</button></td>
-          <td><span class="status paid">مدفوع</span></td>
-          <td>200 ريال</td>
-          <td>استشارة طبية</td>
-          <td>د. محمود حسن</td>
-          <td>الطب العام</td>
-          <td>INV-003</td>
-        </tr>
-      </tbody>
-    </table>
+      <div class="header">
+        <div>
+          <button class="back-btn" (click)="goBack()">
+            {{ 'INVOICES.BACK' | translate }}
+            <i class="bi bi-arrow-left me-1"></i>
+          </button>
+        </div>
+        <h2>{{ 'INVOICES.TITLE' | translate }}</h2>
+        <p>{{ 'INVOICES.SUBTITLE' | translate }}</p>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>{{ 'INVOICES.NUMBER' | translate }}</th>
+            <th>{{ 'INVOICES.SPECIALITY' | translate }}</th>
+            <th>{{ 'INVOICES.DOCTOR' | translate }}</th>
+            <th>{{ 'INVOICES.SERVICES' | translate }}</th>
+            <th>{{ 'INVOICES.AMOUNT' | translate }}</th>
+            <th>{{ 'INVOICES.STATUS' | translate }}</th>
+            <th>{{ 'INVOICES.ACTIONS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>INV-001</td>
+            <td>أمراض القلب</td>
+            <td>د. أحمد محمد</td>
+            <td>فحص القلب + تخطيط</td>
+            <td>500 {{ 'INVOICES.CURRENCY' | translate }}</td>
+            <td><span class="status pending">{{ 'INVOICES.PENDING' | translate }}</span></td>
+            <td><button class="pay-btn">{{ 'INVOICES.PAY' | translate }}</button></td>
+          </tr>
+          <tr>
+            <td>INV-002</td>
+            <td>جراحة العظام</td>
+            <td>د. سارة علي</td>
+            <td>فحص وتصوير الركبة</td>
+            <td>350 {{ 'INVOICES.CURRENCY' | translate }}</td>
+            <td><span class="status late">{{ 'INVOICES.LATE' | translate }}</span></td>
+            <td><button class="pay-btn">{{ 'INVOICES.PAY' | translate }}</button></td>
+          </tr>
+          <tr>
+            <td>INV-003</td>
+            <td>الطب العام</td>
+            <td>د. محمود حسن</td>
+            <td>استشارة طبية</td>
+            <td>200 {{ 'INVOICES.CURRENCY' | translate }}</td>
+            <td><span class="status paid">{{ 'INVOICES.PAID' | translate }}</span></td>
+            <td><button class="print-btn">{{ 'INVOICES.PRINT' | translate }}</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
   </div>
 </div>

@@ -1,43 +1,43 @@
-<div class="approval-page" dir="ltr">
+<div class="approval-page">
   <div class="invoice-container">
-    <div class="header" dir="ltr">
+    <div class="header">
       <div>
         <button class="back-btn" (click)="goBack()">
-          العودة
+          {{ 'MedicalApprovals.BACK' | translate }}
           <i class="bi bi-arrow-left me-1"></i>
         </button>
       </div>
-      <h2>الموافقات الطبية</h2>
-      <p>التحقق من حالة الموافقات على الخدمات الطبية</p>
+      <h2>{{ 'MedicalApprovals.TITLE' | translate }}</h2>
+      <p>{{ 'MedicalApprovals.SUBTITLE' | translate }}</p>
     </div>
 
     <table class="invoice-table">
       <thead>
         <tr>
-          <th>ملاحظات</th>
-          <th>الحالة</th>
-          <th>تاريخ الطلب</th>
-          <th>الخدمة المطلوبة</th>
+          <th>{{ 'MedicalApprovals.NOTES' | translate }}</th>
+          <th>{{ 'MedicalApprovals.STATUS' | translate }}</th>
+          <th>{{ 'MedicalApprovals.DATE' | translate }}</th>
+          <th>{{ 'MedicalApprovals.SERVICE' | translate }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>الموافقة سارية لمدة 30 يوم</td>
-          <td><span class="status paid">موافق عليها</span></td>
-          <td>10 أكتوبر 2025</td>
-          <td>عملية جراحية (الزائدة الدودية)</td>
+          <td>{{ 'MedicalApprovals.APPROVAL_NOTE_1' | translate }}</td>
+          <td><span class="status paid">{{ 'MedicalApprovals.APPROVED' | translate }}</span></td>
+          <td>{{ 'MedicalApprovals.DATE_1' | translate }}</td>
+          <td>{{ 'MedicalApprovals.SERVICE_1' | translate }}</td>
         </tr>
         <tr>
-          <td>سيتم الرد خلال 3 أيام عمل</td>
-          <td><span class="status pending">قيد المراجعة</span></td>
-          <td>01 أكتوبر 2025</td>
-          <td>علاج طبيعي (10 جلسات)</td>
+          <td>{{ 'MedicalApprovals.APPROVAL_NOTE_2' | translate }}</td>
+          <td><span class="status pending">{{ 'MedicalApprovals.PENDING' | translate }}</span></td>
+          <td>{{ 'MedicalApprovals.DATE_2' | translate }}</td>
+          <td>{{ 'MedicalApprovals.SERVICE_2' | translate }}</td>
         </tr>
         <tr>
-          <td>يرجى مراجعة الطبيب المعالج</td>
-          <td><span class="status late">مرفوضة</span></td>
-          <td>25 ديسمبر 2025</td>
-          <td>أشعة الرنين المغناطيسي</td>
+          <td>{{ 'MedicalApprovals.APPROVAL_NOTE_3' | translate }}</td>
+          <td><span class="status late">{{ 'MedicalApprovals.REJECTED' | translate }}</span></td>
+          <td>{{ 'MedicalApprovals.DATE_3' | translate }}</td>
+          <td>{{ 'MedicalApprovals.SERVICE_3' | translate }}</td>
         </tr>
       </tbody>
     </table>

@@ -1,8 +1,8 @@
 .invoice-page {
-  min-height: 90vh;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: center;  
+  align-items: center;    
   background: #f8f9fa;
   padding: 20px;
   box-sizing: border-box;
@@ -13,17 +13,16 @@
   border-radius: 15px;
   padding: 40px;
   width: 100%;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
   font-family: "Cairo", sans-serif;
   transition: 0.3s ease;
 }
 
 .header {
-  text-align: right;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 .back-btn {
@@ -32,10 +31,9 @@
   border-radius: 8px;
   padding: 8px 14px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 14px;
   margin-bottom: 10px;
   transition: background 0.3s;
-  align-self: flex-end;
 }
 
 .back-btn:hover {
@@ -45,13 +43,13 @@
 .header h2 {
   color: #000;
   margin: 0;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 800;
 }
 
 .header p {
   color: #555;
-  margin: 5px 0 0 0;
+  margin: 5px 0 0;
   font-size: 15px;
 }
 
@@ -63,7 +61,7 @@
 .invoice-table th,
 .invoice-table td {
   text-align: center;
-  padding: 12px 10px;
+  padding: 10px;
   border-bottom: 1px solid #ddd;
   font-size: 15px;
 }
@@ -95,7 +93,7 @@
   border-radius: 8px;
   padding: 6px 14px;
   cursor: pointer;
-  color: white;
+  color: #fff;
   font-size: 14px;
   margin: 0 3px;
   transition: 0.3s;
@@ -119,32 +117,35 @@
 
 @media (max-width: 992px) {
   .invoice-container {
-    padding: 25px;
-    max-width: 95%;
+    padding: 20px;
   }
 
-  .header h2 {
-    font-size: 26px;
-  }
-
-  .invoice-table th,
-  .invoice-table td {
-    font-size: 14px;
-    padding: 8px;
-  }
-}
-
-@media (max-width: 576px) {
   .header h2 {
     font-size: 22px;
   }
 
-  .header p {
-    font-size: 13px;
-  }
-
   .invoice-table th,
   .invoice-table td {
-    font-size: 12px;
+    font-size: 13px;
+    padding: 8px;
   }
+}
+
+/* -------------------- RTL / LTR Support -------------------- */
+:host-context([dir='rtl']) .header {
+  align-items: flex-start;
+  text-align: right;
+}
+
+:host-context([dir='ltr']) .header {
+  align-items: flex-start;
+  text-align: left;
+}
+
+:host-context([dir='ltr']) .back-btn {
+  align-self: flex-start;
+}
+
+:host-context([dir='rtl']) .back-btn {
+  align-self: flex-end;
 }

@@ -1,23 +1,31 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Location } from '@angular/common';
+import { Component } from '@angular/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-import { InvoicesComponent } from './invoices.component';
+@Component({
+  selector: 'app-invoices',
+  standalone: true,
+  imports: [TranslateModule],
+  templateUrl: './invoices.component.html',
+  styleUrls: ['./invoices.component.css']
+})
+export class InvoicesComponent {
+  currentLang = 'ar';
 
-describe('InvoicesComponent', () => {
-  let component: InvoicesComponent;
-  let fixture: ComponentFixture<InvoicesComponent>;
+  constructor(private location: Location, private translate: TranslateService) {
+    // استخدام اللغة الافتراضية
+    this.translate.setDefaultLang('ar');
+    this.translate.use('ar');
+  }
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [InvoicesComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(InvoicesComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+  goBack() {
+    this.location.back();
+  }
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  // دالة لتغيير اللغة بناء على الزرار
+  switchLang(lang: string) {
+    this.currentLang = lang;
+    this.translate.use(lang);
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  }
+}
