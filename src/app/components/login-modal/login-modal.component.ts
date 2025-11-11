@@ -14,33 +14,25 @@ export class LoginModalComponent {
   @Output() close = new EventEmitter<void>();
   @Output() loggedIn = new EventEmitter<void>();
 
-  identifier = '';           // الرقم القومي أو الموبايل
-  loginType: 'national' | 'phone' = 'national';  // النوع الحالي
+  nationalId = '';
+  phone = '';
 
   constructor(private router: Router) {}
+get isFormValid(): boolean {
+  if (!this.nationalId || !this.phone) return false;
 
-  get isValidIdentifier(): boolean {
-    if (this.loginType === 'national') {
-      return /^\d{10}$/.test(this.identifier);
-    } else {
-      return /^\d{11}$/.test(this.identifier);
-    }
-  }
+  const nationalValid = this.nationalId.length >= 10 && this.nationalId.length <= 14;
+  const phoneValid = /^01[0125][0-9]{8}$/.test(this.phone.trim());
 
+  return nationalValid && phoneValid;
+}
   login(): void {
-    if (this.isValidIdentifier) {
+    if (this.isFormValid) {
       localStorage.setItem('isLoggedIn', 'true');
       localStorage.setItem('userName', 'علاء حسين');
-      localStorage.setItem('loginMethod', this.loginType);
-      localStorage.setItem('identifier', this.identifier);
-
+      localStorage.setItem('nationalId', this.nationalId);
+      localStorage.setItem('phone', this.phone);
       this.loggedIn.emit();
-    } else {
-      alert(
-        this.loginType === 'national'
-          ? 'الرقم القومي يجب أن يكون 10 أرقام'
-          : 'رقم الموبايل يجب أن يكون 11 رقم'
-      );
     }
   }
 
