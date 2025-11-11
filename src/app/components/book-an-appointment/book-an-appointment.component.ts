@@ -66,9 +66,9 @@ export class BookAnAppointmentComponent {
       const doctor = this.doctors.find(d => d.id === this.model.doctorId);
 
       this.router.navigate(['/appointment-summary'], {
-        state: { 
-          specialityName: speciality?.name, 
-          doctorName: doctor?.name 
+        state: {
+          specialityName: speciality?.name,
+          doctorName: doctor?.name
         }
       });
     }

@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
 import { FooterComponent } from './components/footer/footer.component';
 import { TranslateService } from '@ngx-translate/core';
 
-@Component({
+  @Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, CommonModule, NavbarComponent, FooterComponent],

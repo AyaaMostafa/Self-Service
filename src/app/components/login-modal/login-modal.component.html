@@ -1,0 +1,58 @@
+<div class="modal-backdrop" (click)="close.emit()"></div>
+
+<div class="modal-content mini">
+  <div class="modal-header mini">
+    <h3>تسجيل الدخول</h3>
+  </div>
+
+  <div class="modal-body mini">
+
+    <p class="msg">ادخل الرقم القومي أو رقم الموبايل</p>
+
+    <!-- تبويب اختيار نوع الدخول -->
+    <div class="login-tabs">
+      <button
+        class="tab-btn"
+        [class.active]="loginType === 'national'"
+        (click)="loginType = 'national'">
+        الرقم القومي
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="loginType === 'phone'"
+        (click)="loginType = 'phone'">
+        رقم الموبايل
+      </button>
+    </div>
+
+    <input
+      type="text"
+      class="id-input"
+      [(ngModel)]="identifier"
+      [placeholder]="loginType === 'national' ? 'الرقم القومي (10 أرقام)' : 'رقم الموبايل (11 رقم)'"
+      [maxlength]="loginType === 'national' ? 10 : 11"
+      [pattern]="loginType === 'national' ? '[0-9]{10}' : '[0-9]{11}'"
+      required
+      autofocus
+      (keyup.enter)="login()"
+    />
+
+    <div class="btns">
+      <button
+        class="btn-login"
+        (click)="login()"
+        [disabled]="!isValidIdentifier">
+        تسجيل الدخول
+      </button>
+
+      <button class="btn-reg" (click)="goToRegister()">
+        تسجيل مريض جديد
+      </button>
+    </div>
+
+    <!-- رسالة توضيحية صغيرة -->
+    <p class="hint" *ngIf="loginType === 'phone'">
+      سيتم إرسال كود التفعيل على جوالك
+    </p>
+  </div>
+</div>

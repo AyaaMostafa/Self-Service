@@ -1,54 +1,70 @@
-import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CarouselComponent } from '../../../components/carousel/carousel/carousel.component';
+import { TranslateModule } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { TranslationService } from '../../../services/translation.service';
+import { LoginModalComponent } from '../../login-modal/login-modal.component';
+import { CarouselComponent } from '../../../components/carousel/carousel/carousel.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, TranslateModule, CarouselComponent],
+  imports: [CommonModule, TranslateModule, CarouselComponent, LoginModalComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
   currentLang = 'ar';
+  showLoginModal = false;
+  userName = 'الزائر';
+  isLoggedIn = false;
 
   constructor(
     private translationService: TranslationService,
     private router: Router
   ) {
-    // ضبط اللغة الحالية حسب ما تم اختياره في Navbar
     this.currentLang = this.translationService.getCurrentLang();
-
-    // الاشتراك لتحديث اللغة ديناميكيًا
     this.translationService.currentLang$.subscribe(lang => {
       this.currentLang = lang;
-      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     });
   }
 
-  logout() {
-    this.router.navigate(['/login']);  }
-
-  goToMedicalApprovals() {
-    this.router.navigate(['/medicalapprovals']);
+  ngOnInit(): void {
+    this.checkLoginStatus();
   }
 
-  goToSickLeave() {
-    this.router.navigate(['/SickLeave']);
+  checkLoginStatus(): void {
+    this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    this.userName = localStorage.getItem('userName') || 'الزائر';
+    if (!this.isLoggedIn) this.showLoginModal = true;
   }
 
-  goToMedicalReports() {
-    this.router.navigate(['/medicalreports']);
+  navigateWithAuth(route: string): void {
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+      this.router.navigate([route]);
+    } else {
+      this.router.navigate(['/dashboard'], { state: { redirectTo: route } });
+      this.showLoginModal = true;
+    }
   }
 
-  goToInvoices() {
-    this.router.navigate(['/invoices']);
+  onLoginSuccess(): void {
+    this.checkLoginStatus();
+    this.showLoginModal = false;
+    const redirectTo = history.state.redirectTo || '/dashboard';
+    if (redirectTo !== '/dashboard') this.router.navigate([redirectTo]);
   }
 
-  goToSelectApproch() {
-    this.router.navigate(['/SelectApproach']);
+  goToMedicalApprovals() { this.navigateWithAuth('/medicalapprovals'); }
+  goToSickLeave()         { this.navigateWithAuth('/SickLeave'); }
+  goToMedicalReports()    { this.navigateWithAuth('/medicalreports'); }
+  goToInvoices()          { this.navigateWithAuth('/invoices'); }
+  goToSelectApproch()     { this.navigateWithAuth('/SelectApproach'); }
+
+  logout(): void {
+    localStorage.clear();
+    this.checkLoginStatus();
+    this.showLoginModal = true;
   }
 }

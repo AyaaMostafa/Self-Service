@@ -21,17 +21,27 @@ export class LoginComponent {
     private translationService: TranslationService
   ) {
     this.currentLang = this.translationService.getCurrentLang();
-
-    // الاشتراك لتحديث اللغة والاتجاه ديناميكيًا
     this.translationService.currentLang$.subscribe(lang => {
       this.currentLang = lang;
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     });
+
+
+
+    // Redirect to dashboard if already logged in
+    if (localStorage.getItem('isLoggedIn')) {
+      this.router.navigate(['/dashboard']);
+    }
   }
 
   login(form: NgForm) {
     if (form.valid) {
       console.log('تم تسجيل الدخول بنجاح:', this.nationalId);
+
+      // Save login state
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('userName', 'علاء حسين'); // You can use real name later
+
       this.router.navigateByUrl('/dashboard');
     } else {
       form.control.markAllAsTouched();
