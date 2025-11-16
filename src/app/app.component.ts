@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './components/navbar/navbar.component';
+import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
-import { FooterComponent } from './components/footer/footer.component';
-import { TranslationService } from './services/translation.service';
+import { FooterComponent } from './shared/components/footer/footer.component';
+import { TranslationService } from './core/services/translation.service';
+
 
 @Component({
   selector: 'app-root',

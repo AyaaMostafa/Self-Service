@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { TranslationService } from '../../services/translation.service';
+import { TranslationService } from '../../core/services/translation.service';
 
 @Component({
   selector: 'app-select-approach',

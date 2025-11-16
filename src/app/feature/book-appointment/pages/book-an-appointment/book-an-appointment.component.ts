@@ -5,10 +5,10 @@ import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
-import { Speciality } from '../../interfaces/speciality';
-import { Doctor } from '../../interfaces/doctor';
+import { Speciality } from '../../../../interfaces/speciality';
+import { Doctor } from '../../../doctor/model/doctor';
 import { BookingService } from '../../services/booking.service';
-import { TranslationService } from '../../services/translation.service';
+import { TranslationService } from '../../../../core/services/translation.service';
 
 @Component({
   selector: 'app-book-an-appointment',

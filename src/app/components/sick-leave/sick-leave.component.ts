@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Location } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { TranslationService } from '../../services/translation.service'; // الخدمة الموحدة
+import { TranslationService } from '../../core/services/translation.service'; // الخدمة الموحدة
 
 @Component({
   selector: 'app-sick-leave',

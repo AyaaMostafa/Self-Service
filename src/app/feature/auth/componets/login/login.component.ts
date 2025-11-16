@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { TranslationService } from '../../../services/translation.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { TranslationService } from '../../../../core/services/translation.service';
 
 @Component({
   selector: 'app-login',

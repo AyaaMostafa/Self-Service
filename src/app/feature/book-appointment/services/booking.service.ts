@@ -1,7 +1,7 @@
 // services/booking.service.ts
 import { Injectable } from '@angular/core';
-import { Speciality } from '../interfaces/speciality';
-import { Doctor } from '../interfaces/doctor';
+import { Speciality } from '../../../interfaces/speciality';
+import { Doctor } from '../../doctor/model/doctor';
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {

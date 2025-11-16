@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-import { TranslationService } from '../../../services/translation.service';
-import { LoginModalComponent } from '../../login-modal/login-modal.component';
-import { CarouselComponent } from '../../../components/carousel/carousel/carousel.component';
+import { TranslationService } from '../../../core/services/translation.service';
+import { CarouselComponent } from '../../../core/components/carousel/carousel.component';
+import { LoginModalComponent } from '../../auth/componets/login-modal/login-modal.component';
 
 @Component({
   selector: 'app-dashboard',
