@@ -12,7 +12,7 @@
   z-index: 1000;
 }
 
-.footer-content {
+.footer-content { 
   display: flex;
   justify-content: space-between;
   align-items: center;

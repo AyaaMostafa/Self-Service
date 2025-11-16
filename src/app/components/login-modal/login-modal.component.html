@@ -3,12 +3,13 @@
 <div class="modal-container">
   <div class="modal-card">
 
-    <h2 class="title">تسجيل الدخول</h2>
-    <p class="subtitle">برجاء إدخال البيانات التالية</p>
+<h2 class="title">{{ 'LOGIN.TITLE' | translate }}</h2>
+<p class="subtitle">{{ 'LOGIN.SUBTITLE' | translate }}</p>
 
     <div class="input-group">
-      <label class="input-label">رقم الهوية الوطنية أو رقم الملف الطبي</label>
-      <input
+<label class="input-label">
+  {{ 'LOGIN.ID_OR_FILE' | translate }}
+</label>      <input
         type="text"
         class="input-field"
         [(ngModel)]="nationalId"
@@ -19,30 +20,32 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label">رقم الموبايل</label>
-      <input
+<label class="input-label">
+  {{ 'LOGIN.MOBILE' | translate }}
+</label>      <input
         type="text"
         class="input-field"
         [(ngModel)]="phone"
         maxlength="11"
         required
       />
-      <p class="phone-hint">سيتم إرسال كود التفعيل على هذا الرقم</p>
     </div>
+<button
+  class="login-btn"
+  (click)="login()"
+  [disabled]="!isFormValid">
+  {{ 'LOGIN.BTN_LOGIN' | translate }}
+</button>
 
-    <button
-      class="login-btn"
-      (click)="login()"
-      [disabled]="!isFormValid">
-      تسجيل الدخول
-    </button>
 
-    <p class="register-text">
-      ليس لديك حساب؟
-      <a href="javascript:void(0)" (click)="goToRegister()" class="register-link">
-        اضغط هنا لتسجيل مريض جديد
-      </a>
-    </p>
+
+  <p class="register-text">
+  {{ 'LOGIN.NO_ACCOUNT' | translate }}
+  <a href="javascript:void(0)" (click)="goToRegister()" class="register-link">
+    {{ 'LOGIN.REGISTER_LINK' | translate }}
+  </a>
+</p>
+
 
   </div>
 </div>

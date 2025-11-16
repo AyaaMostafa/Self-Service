@@ -2,39 +2,40 @@
   <app-carousel></app-carousel>
   <br><br>
 
-  <h2 class="welcome-text">مرحباً بعودتك، {{ userName }}</h2>
-  <p class="sub-text">اختر الخدمة المطلوبة</p>
+  <h2 class="welcome-text">{{ 'HOME.WELCOME' | translate:{ name: userName } }}</h2>
+<p class="sub-text">{{ 'HOME.CHOOSE_SERVICE' | translate }}</p>
 
   <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
     <div class="service-card" (click)="goToMedicalApprovals()">
       <i class="bi bi-check-circle icon" style="color: green"></i>
-      <h3>الموافقات الطبية</h3>
-      <p>طلب موافقة علاج على نفقة الدولة</p>
+<h3>{{ 'HOME.APPROVALS.TITLE' | translate }}</h3>
+<p>{{ 'HOME.APPROVALS.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToSickLeave()">
       <i class="bi bi-hospital icon" style="color: gray"></i>
-      <h3>الإجازات المرضية</h3>
-      <p>استخراج إجازة مرضية رسمية</p>
+      <h3>{{ 'HOME.SICK_LEAVE.TITLE' | translate }}</h3>
+<p>{{ 'HOME.SICK_LEAVE.DESC' | translate }}</p>
+
     </div>
     <div class="service-card" (click)="goToMedicalReports()">
       <i class="bi bi-file-medical icon" style="color: brown"></i>
-      <h3>التقارير الطبية</h3>
-      <p>طباعة التقارير والتحاليل</p>
+      <h3>{{ 'HOME.REPORTS.TITLE' | translate }}</h3>
+<p>{{ 'HOME.REPORTS.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToInvoices()">
       <i class="bi bi-credit-card-2-front icon" style="color: orange"></i>
-      <h3>الفواتير</h3>
-      <p>سداد الفواتير والمستحقات</p>
+      <h3>{{ 'HOME.INVOICES.TITLE' | translate }}</h3>
+<p>{{ 'HOME.INVOICES.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToSelectApproch()">
       <i class="bi bi-calendar2-check icon"></i>
-      <h3>حجز موعد</h3>
-      <p>حجز موعد كشف أو عملية</p>
+<h3>{{ 'HOME.APPOINTMENTS.TITLE' | translate }}</h3>
+<p>{{ 'HOME.APPOINTMENTS.DESC' | translate }}</p>
     </div>
   </div>
 
   <div class="logout-btn-wrapper">
-    <button class="logout-btn" (click)="logout()">تسجيل الخروج</button>
+<button class="logout-btn" (click)="logout()">{{ 'LOGOUT' | translate }}</button>
   </div>
 </div>
 

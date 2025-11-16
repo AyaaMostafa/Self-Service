@@ -3,9 +3,9 @@ import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { CommonModule } from '@angular/common';
 import { FooterComponent } from './components/footer/footer.component';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslationService } from './services/translation.service';
 
-  @Component({
+@Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, CommonModule, NavbarComponent, FooterComponent],
@@ -13,9 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  constructor(private translate: TranslateService) {
-    // إعداد اللغة الافتراضية
-    this.translate.setDefaultLang('en');
-    this.translate.use('en'); // أو 'ar' للتجربة
+  constructor(private translationService: TranslationService) {
+    // Initialize translation service which sets the language and direction
   }
 }

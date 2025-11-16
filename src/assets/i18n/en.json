@@ -1,38 +1,39 @@
 {
+
   "WELCOME": "Welcome, {{name}}",
   "CHOOSE_SERVICE": "Choose the service you want to access!",
   "SERVICES": {
-    "APPROVALS": {
-      "TITLE": "Medical Approvals",
-      "DESC": "View and pay all your medical bills securely"
-    },
-    "SICK_LEAVE": {
-      "TITLE": "Sick Leave",
-      "DESC": "Request a sick leave and send it to the authorities"
-    },
-    "REPORTS": {
-      "TITLE": "Medical Reports",
-      "DESC": "View and print all your medical reports"
-    },
-    "INVOICES": {
-      "TITLE": "Pay Invoices",
-      "DESC": "View and pay all your medical invoices securely"
-    },
-    "APPOINTMENTS": {
-      "TITLE": "Book Appointments",
-      "DESC": "Book your appointment easily and quickly"
-    }
+    "APPROVALS": { "TITLE": "Medical Approvals", "DESC": "View and pay all your medical bills securely" },
+    "SICK_LEAVE": { "TITLE": "Sick Leave", "DESC": "Request a sick leave and send it to the authorities" },
+    "REPORTS": { "TITLE": "Medical Reports", "DESC": "View and print all your medical reports" },
+    "INVOICES": { "TITLE": "Pay Invoices", "DESC": "View and pay all your medical invoices securely" },
+    "APPOINTMENTS": { "TITLE": "Book Appointments", "DESC": "Book your appointment easily and quickly" }
   },
-      "LOGIN": {
-    "TITLE": "Login",
-    "SUBTITLE": "Enter your account details to access your medical services",
-    "NATIONAL_ID_PLACEHOLDER": "National ID or Medical File Number",
-    "ERROR_REQUIRED": "Please enter your ID or medical file number",
-    "ERROR_PATTERN": "ID must be 10 digits",
-    "LOGIN_BTN": "Login",
-    "REGISTER_BTN": "Register New Medical File",
-    "ALERT_INVALID_ID": "Please enter a valid ID before proceeding"
+  "HOME": {
+    "WELCOME": "Welcome back, {{name}}",
+    "CHOOSE_SERVICE": "Choose the required service",
+    "APPROVALS": { "TITLE": "Medical Approvals", "DESC": "Request treatment approval at government expense" },
+    "SICK_LEAVE": { "TITLE": "Sick Leave", "DESC": "Issue an official sick leave certificate" },
+    "REPORTS": { "TITLE": "Medical Reports", "DESC": "Print reports and lab tests" },
+    "INVOICES": { "TITLE": "Invoices", "DESC": "Pay invoices and dues" },
+    "APPOINTMENTS": { "TITLE": "Book Appointment", "DESC": "Book a check-up or surgery appointment" }
   },
+ "LOGIN": {
+  "TITLE": "Login",
+  "SUBTITLE": "Enter your account details to access your medical services",
+  "ID_OR_FILE": "National ID or Medical File Number",
+  "MOBILE": "Mobile Number",
+  "EMAIL": "Email",
+  "PASSWORD": "Password",
+  "REMEMBER_ME": "Remember me",
+  "BTN_LOGIN": "Sign In",
+  "NO_ACCOUNT": "Don't have an account?",
+  "REGISTER_LINK": "Click here to register a new patient",
+  "ERROR_REQUIRED": "This field is required",
+  "ERROR_PATTERN": "Invalid format",
+  "ALERT_INVALID_ID": "Please enter a valid ID before proceeding"
+},
+
   "LOGOUT": "Logout",
   "INVOICES": {
     "BACK": "Back",
@@ -57,16 +58,6 @@
     "ORTHO": "Orthopedic Surgery",
     "GENERAL": "General Medicine",
     "CURRENCY": "SAR"
-  },
-  "SelectApproche": {
-    "BACK": "Back",
-    "WELCOME": "Welcome",
-    "SELECT_SERVICE": "Choose the service you want to access!",
-    "FACE_ANALYSIS": "Face Analysis",
-    "TELEMEDICINE": "Telemedicine",
-    "BOOK_APPOINTMENT": "Book Appointment",
-    "BOOK_EASILY": "Book your appointment easily and quickly",
-    "DERMATOLOGY": "Dermatology"
   },
   "REPORTS": {
     "BACK": "Back",
@@ -97,7 +88,7 @@
     "REQUIRED": "This field is required",
     "SUCCESS_MSG": "Form submitted successfully ✅"
   },
-    "MedicalApprovals": {
+  "MedicalApprovals": {
     "BACK": "Back",
     "TITLE": "Medical Approvals",
     "SUBTITLE": "Check the status of approvals for medical services",
@@ -140,7 +131,15 @@
     "SUBMIT": "Submit",
     "ARABIC": "Arabic",
     "ENGLISH": "English"
+  },
+  "NAVBAR": {
+    "TITLE": "Remain Medical Group",
+    "SUBTITLE": "Comprehensive Medical Services"
+  },
+  "FOOTER": {
+    "TITLE": "Remain Medical Group",
+    "SUBTITLE": "We are committed to providing the best comprehensive medical services for your comfort and health.",
+    "SCAN_CODE": "Scan the code to access our app easily",
+    "COPYRIGHT": "© 2025 Remain Medical Group - All rights reserved"
   }
-  
-
 }
