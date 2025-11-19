@@ -1,8 +1,10 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+// src/app/components/login-modal/login-modal.component.ts
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login-modal',
@@ -15,31 +17,78 @@ export class LoginModalComponent {
   @Output() close = new EventEmitter<void>();
   @Output() loggedIn = new EventEmitter<void>();
 
+  private auth = inject(AuthService);
+  private router = inject(Router);
+
   nationalId = '';
   phone = '';
+  otp = '';
+  otpSent = false;
+  errorMsg = '';
+  receivedOtp = '';
 
-  constructor(private router: Router) {}
+  onPhoneInput() {
+    let value = this.phone.replace(/[^0-9+]/g, '');
+    if (value.indexOf('+') > 0) value = value.replace(/\+/g, '');
 
-  get isFormValid(): boolean {
-    if (!this.nationalId || !this.phone) return false;
+    if (value.startsWith('+966') && value.length > 13) value = value.slice(0, 13);
+    if (value.startsWith('+201') && value.length > 13) value = value.slice(0, 13);
+    if (value.startsWith('00966') && value.length > 14) value = value.slice(0, 14);
+    if (value.startsWith('00201') && value.length > 14) value = value.slice(0, 14);
+    if (value.startsWith('05') && value.length > 10) value = value.slice(0, 10);
+    if (value.startsWith('01') && value.length > 11) value = value.slice(0, 11);
 
-    const nationalValid = this.nationalId.length >= 10 && this.nationalId.length <= 14;
-    const phoneValid = /^01[0125][0-9]{8}$/.test(this.phone.trim());
-
-    return nationalValid && phoneValid;
+    this.phone = value;
   }
 
-  login(): void {
-    if (this.isFormValid) {
-      localStorage.setItem('isLoggedIn', 'true');
-      localStorage.setItem('userName', 'علاء حسين'); // يمكن ترجمتها يدويًا فقط
-      localStorage.setItem('nationalId', this.nationalId);
-      localStorage.setItem('phone', this.phone);
-      this.loggedIn.emit();
-    }
+  get step1Valid(): boolean {
+    const idValid = this.nationalId.trim().length >= 10 && this.nationalId.trim().length <= 14;
+    if (!this.phone.trim()) return false;
+    const clean = this.phone.replace(/[^0-9+]/g, '');
+    const egypt = /^(?:01\d{9}|\+201\d{9}|00201\d{9})$/;
+    const saudi = /^(?:05\d{8}|\+9665\d{8}|009665\d{8})$/;
+    return idValid && (egypt.test(clean) || saudi.test(clean));
   }
 
-  goToRegister(): void {
+  sendOtp() {
+    this.errorMsg = '';
+    const cleanId = this.nationalId.trim();
+    const phoneWithPlus = this.phone.trim();
+
+    this.auth.requestOtp(cleanId, phoneWithPlus).subscribe({
+      next: (res) => {
+        this.otpSent = true;
+        const otpFromServer = res?.data?.data?.otP_Ref;
+        if (otpFromServer) {
+          this.receivedOtp = otpFromServer;
+          this.otp = otpFromServer;
+          setTimeout(() => this.verifyOtp(), 1000);
+        }
+      },
+      error: (err: any) => {
+        this.errorMsg = err.message || err.error?.messageAr || err.error?.messageEn || 'رقم الجوال غير مسجل';
+      }
+    });
+  }
+
+  verifyOtp() {
+    this.errorMsg = '';
+    const cleanId = this.nationalId.trim();
+    const phoneWithPlus = this.phone.trim();
+    const cleanOtp = this.otp.trim();
+
+    this.auth.verifyOtp(cleanId, phoneWithPlus, cleanOtp).subscribe({
+      next: () => {
+        this.loggedIn.emit();
+        this.close.emit();
+      },
+      error: (err: any) => {
+        this.errorMsg = err.message || err.error?.messageAr || err.error?.messageEn || 'رمز التحقق غير صحيح';
+      }
+    });
+  }
+
+  goToRegister() {
     this.close.emit();
     this.router.navigate(['/registerpatient']);
   }
