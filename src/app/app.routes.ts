@@ -21,6 +21,10 @@ export const routes: Routes = [
     path: 'SickLeave', 
     loadChildren: () => import('./feature/sick-leave/sick-leave.module').then(m => m.SickLeaveModule)
   },
+  { 
+    path: 'Prescriptions',
+    loadChildren: () => import('./feature/prescriptions/prescriptions.module').then(m => m.PrescriptionsModule)
+  },
   { path: 'appointment-summary', component: AppointmentSummaryComponent },
   { path: '**', redirectTo: 'dashboard' }
 ];

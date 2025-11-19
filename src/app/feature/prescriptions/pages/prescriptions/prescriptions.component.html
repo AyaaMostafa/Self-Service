@@ -1,0 +1,51 @@
+<div class="prescriptions-page">
+  <h2>Prescriptions / Pharmacy Orders</h2>
+
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <div>
+      <label>Patient ID</label>
+      <input name="patientId" [(ngModel)]="model.patientId" required />
+    </div>
+
+    <div>
+      <label>From Date</label>
+      <input type="date" name="fromDate" [(ngModel)]="model.fromDate" required />
+    </div>
+
+    <div>
+      <label>To Date</label>
+      <input type="date" name="toDate" [(ngModel)]="model.toDate" required />
+    </div>
+
+    <div>
+      <button type="submit" [disabled]="isLoading">Search</button>
+    </div>
+  </form>
+
+  <div *ngIf="isLoading">Loading...</div>
+
+  <table *ngIf="items?.length">
+    <thead>
+      <tr>
+        <th>Request #</th>
+        <th>Trans Date</th>
+        <th>Patient</th>
+        <th>Doctor (ENG)</th>
+        <th>Doctor (ARB)</th>
+        <th>Report</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let it of items">
+        <td>{{ it.requestNum }}</td>
+        <td>{{ it.transDate | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ it.patientName }}</td>
+        <td>{{ it.doctorEngName }}</td>
+        <td>{{ it.doctorArbName }}</td>
+        <td *ngIf="it.rptId">{{ it.rptId }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && items?.length === 0">No results</div>
+</div>
