@@ -1,8 +1,8 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  backdrop-filter: blur(8px);
   z-index: 9998;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .input-label {
-  font-size: 1.22rem;
+  font-size: 18px;
   font-weight: bold;
   color: #0f3360;
   margin-bottom: 8px;
@@ -61,7 +61,6 @@
   border-radius: 16px !important;
   font-size: 1.68rem;
   text-align: center;
-  font-weight: bold;
   color: #0f3360;
   outline: none;
   letter-spacing: 1.5px;

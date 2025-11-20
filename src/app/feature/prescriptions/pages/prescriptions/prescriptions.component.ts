@@ -4,6 +4,8 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { PrescriptionsService } from '../../services/prescriptions.service';
 import { PrescriptionsRequest, PrescriptionItem } from '../../model/prescriptions.model';
+import { Router } from '@angular/router';
+import { TranslationService } from '../../../../core/services/translation.service';
 
 @Component({
   selector: 'app-prescriptions',
@@ -15,6 +17,7 @@ import { PrescriptionsRequest, PrescriptionItem } from '../../model/prescription
 export class PrescriptionsComponent {
   isLoading = false;
   items: PrescriptionItem[] = [];
+  currentLang = 'ar';
 
   model: PrescriptionsRequest = {
     patientId: '',
@@ -23,7 +26,17 @@ export class PrescriptionsComponent {
     toDate: ''
   };
 
-  constructor(private service: PrescriptionsService) {}
+  constructor(
+    private service: PrescriptionsService,
+    private router: Router,
+    private translationService: TranslationService
+  ) {
+    this.currentLang = this.translationService.getCurrentLang();
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    });
+  }
 
   onSubmit(form: NgForm) {
     if (!form.valid) {
@@ -52,5 +65,9 @@ export class PrescriptionsComponent {
         this.isLoading = false;
       }
     });
+  }
+
+  goBack() {
+    this.router.navigate(['/dashboard']);
   }
 }

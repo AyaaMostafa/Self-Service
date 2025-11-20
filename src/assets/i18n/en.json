@@ -18,6 +18,26 @@
     "INVOICES": { "TITLE": "Invoices", "DESC": "Pay invoices and dues" },
     "APPOINTMENTS": { "TITLE": "Book Appointment", "DESC": "Book a check-up or surgery appointment" }
   },
+  "PRESCRIPTIONS": {
+    "TITLE": "Prescriptions",
+    "DESC": "View pharmacy orders and prescription reports",
+    "TABLE": {
+      "REQUEST_NUM": "Request #",
+      "TRANS_DATE": "Trans Date",
+      "PATIENT": "Patient",
+      "DOCTOR_ENG": "Doctor (ENG)",
+      "DOCTOR_ARB": "Doctor (ARB)",
+      "REPORT": "Report"
+    }
+  },
+  "PRESCRIPTIONS_FORM": {
+    "PATIENT_ID": "Patient ID",
+    "FROM_DATE": "From Date",
+    "TO_DATE": "To Date",
+    "SEARCH": "Search",
+    "LOADING": "Loading...",
+    "NO_RESULTS": "No results"
+  },
  "LOGIN": {
   "TITLE": "Login",
   "SUBTITLE": "Enter your account details to access your medical services",

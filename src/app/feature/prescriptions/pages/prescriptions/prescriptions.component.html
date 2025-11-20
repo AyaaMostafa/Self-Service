@@ -1,51 +1,65 @@
 <div class="prescriptions-page">
-  <h2>Prescriptions / Pharmacy Orders</h2>
-
-  <form #f="ngForm" (ngSubmit)="onSubmit(f)">
-    <div>
-      <label>Patient ID</label>
-      <input name="patientId" [(ngModel)]="model.patientId" required />
+  <div class="invoice-container">
+    <div class="header">
+      <div class="header-top">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-arrow-left"></i>
+          <span>{{ 'MedicalApprovals.BACK' | translate }}</span>
+        </button>
+      </div>
+      <div class="header-content">
+        <h2>{{ 'PRESCRIPTIONS.TITLE' | translate }}</h2>
+        <p>{{ 'PRESCRIPTIONS.DESC' | translate }}</p>
+      </div>
     </div>
 
-    <div>
-      <label>From Date</label>
-      <input type="date" name="fromDate" [(ngModel)]="model.fromDate" required />
-    </div>
+    <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;">
+        <div style="flex:1;min-width:160px;">
+          <label>{{ 'PRESCRIPTIONS_FORM.PATIENT_ID' | translate }}</label>
+          <input name="patientId" [(ngModel)]="model.patientId" required class="form-control" />
+        </div>
+        <div style="min-width:160px;">
+          <label>{{ 'PRESCRIPTIONS_FORM.FROM_DATE' | translate }}</label>
+          <input type="date" name="fromDate" [(ngModel)]="model.fromDate" required class="form-control" />
+        </div>
+        <div style="min-width:160px;">
+          <label>{{ 'PRESCRIPTIONS_FORM.TO_DATE' | translate }}</label>
+          <input type="date" name="toDate" [(ngModel)]="model.toDate" required class="form-control" />
+        </div>
+        <div style="min-width:120px;">
+          <button type="submit" [disabled]="isLoading" class="back-btn" style="background:#2563eb;color:#fff;border:none;">
+            {{ 'PRESCRIPTIONS_FORM.SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
 
-    <div>
-      <label>To Date</label>
-      <input type="date" name="toDate" [(ngModel)]="model.toDate" required />
-    </div>
+    <div *ngIf="isLoading" style="margin-top:12px">{{ 'PRESCRIPTIONS_FORM.LOADING' | translate }}</div>
 
-    <div>
-      <button type="submit" [disabled]="isLoading">Search</button>
-    </div>
-  </form>
+    <table class="invoice-table" *ngIf="items.length">
+      <thead>
+        <tr>
+          <th>{{ 'PRESCRIPTIONS.TABLE.REQUEST_NUM' | translate }}</th>
+          <th>{{ 'PRESCRIPTIONS.TABLE.TRANS_DATE' | translate }}</th>
+          <th>{{ 'PRESCRIPTIONS.TABLE.PATIENT' | translate }}</th>
+          <th>{{ 'PRESCRIPTIONS.TABLE.DOCTOR_ENG' | translate }}</th>
+          <th>{{ 'PRESCRIPTIONS.TABLE.DOCTOR_ARB' | translate }}</th>
+          <th>{{ 'PRESCRIPTIONS.TABLE.REPORT' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let it of items">
+          <td>{{ it.requestNum }}</td>
+          <td>{{ it.transDate | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ it.patientName }}</td>
+          <td>{{ it.doctorEngName }}</td>
+          <td>{{ it.doctorArbName }}</td>
+          <td *ngIf="it.rptId">{{ it.rptId }}</td>
+        </tr>
+      </tbody>
+    </table>
 
-  <div *ngIf="isLoading">Loading...</div>
-
-  <table *ngIf="items?.length">
-    <thead>
-      <tr>
-        <th>Request #</th>
-        <th>Trans Date</th>
-        <th>Patient</th>
-        <th>Doctor (ENG)</th>
-        <th>Doctor (ARB)</th>
-        <th>Report</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let it of items">
-        <td>{{ it.requestNum }}</td>
-        <td>{{ it.transDate | date: 'yyyy-MM-dd' }}</td>
-        <td>{{ it.patientName }}</td>
-        <td>{{ it.doctorEngName }}</td>
-        <td>{{ it.doctorArbName }}</td>
-        <td *ngIf="it.rptId">{{ it.rptId }}</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div *ngIf="!isLoading && items?.length === 0">No results</div>
+    <div *ngIf="!isLoading && items.length === 0" style="margin-top:12px">{{ 'PRESCRIPTIONS_FORM.NO_RESULTS' | translate }}</div>
+  </div>
 </div>
