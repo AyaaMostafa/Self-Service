@@ -14,28 +14,28 @@
     </div>
 
     <form #f="ngForm" (ngSubmit)="onSubmit(f)">
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;">
-        <div style="flex:1;min-width:160px;">
+      <div class="form-row">
+        <div class="form-field grow">
           <label>{{ 'PRESCRIPTIONS_FORM.PATIENT_ID' | translate }}</label>
           <input name="patientId" [(ngModel)]="model.patientId" required class="form-control" />
         </div>
-        <div style="min-width:160px;">
+        <div class="form-field">
           <label>{{ 'PRESCRIPTIONS_FORM.FROM_DATE' | translate }}</label>
           <input type="date" name="fromDate" [(ngModel)]="model.fromDate" required class="form-control" />
         </div>
-        <div style="min-width:160px;">
+        <div class="form-field">
           <label>{{ 'PRESCRIPTIONS_FORM.TO_DATE' | translate }}</label>
           <input type="date" name="toDate" [(ngModel)]="model.toDate" required class="form-control" />
         </div>
-        <div style="min-width:120px;">
-          <button type="submit" [disabled]="isLoading" class="back-btn" style="background:#2563eb;color:#fff;border:none;">
+        <div class="form-field">
+          <button type="submit" [disabled]="isLoading" class="submit-btn back-btn">
             {{ 'PRESCRIPTIONS_FORM.SEARCH' | translate }}
           </button>
         </div>
       </div>
     </form>
 
-    <div *ngIf="isLoading" style="margin-top:12px">{{ 'PRESCRIPTIONS_FORM.LOADING' | translate }}</div>
+    <div *ngIf="isLoading" class="loading-text">{{ 'PRESCRIPTIONS_FORM.LOADING' | translate }}</div>
 
     <table class="invoice-table" *ngIf="items.length">
       <thead>
@@ -60,6 +60,6 @@
       </tbody>
     </table>
 
-    <div *ngIf="!isLoading && items.length === 0" style="margin-top:12px">{{ 'PRESCRIPTIONS_FORM.NO_RESULTS' | translate }}</div>
+    <div *ngIf="!isLoading && items.length === 0" class="no-results">{{ 'PRESCRIPTIONS_FORM.NO_RESULTS' | translate }}</div>
   </div>
 </div>

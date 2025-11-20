@@ -147,3 +147,48 @@
     padding: 8px;
   }
 }
+
+/* Form layout moved from inline styles */
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-top: 8px;
+}
+.form-field {
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+}
+.form-field.grow {
+  flex: 1;
+  min-width: 160px;
+}
+.form-field label {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 1000;
+  color: #333;
+  padding-bottom: 6px;
+}
+.submit-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.submit-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.loading-text,
+.no-results {
+  margin-top: 12px;
+  color: #555;
+}
