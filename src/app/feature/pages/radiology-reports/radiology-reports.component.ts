@@ -1,22 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslationService } from '../../../core/services/translation.service';
+import { ReportsService } from '../../../core/services/reports.service';
+import { format } from 'date-fns';
 
 @Component({
   selector: 'app-radiology-reports',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [CommonModule, DatePipe, TranslateModule],
   templateUrl: './radiology-reports.component.html',
-  styleUrls: ['../medical-reports/medical-reports.component.css']
-
+  styleUrls: ['./radiology-reports.component.css']
 })
-export class RadiologyReportsComponent {
+export class RadiologyReportsComponent implements OnInit {
   currentLang = 'ar';
+  reports: any[] = [];
+  today = format(new Date(), 'yyyy-MM-dd');
 
   constructor(
     private location: Location,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private reportsService: ReportsService
   ) {
     this.currentLang = this.translationService.getCurrentLang();
     this.translationService.currentLang$.subscribe(lang => {
@@ -25,11 +30,56 @@ export class RadiologyReportsComponent {
     });
   }
 
-  goBack() { this.location.back(); }
-
-  printReport(fileName: string) {
-    window.open(`assets/reports/${fileName}`, '_blank');
+  ngOnInit(): void {
+    console.log('Radiology Reports Page Loaded');
+    this.loadTodayReports();
   }
+
+  loadTodayReports() {
+    this.fetchReports(this.today, this.today);
+    const input = document.querySelector('input[type="date"]') as HTMLInputElement;
+    if (input) input.value = '';
+  }
+
+  onDateChange(event: any) {
+    const date = event.target.value;
+    if (date) {
+      console.log('تم اختيار تاريخ للأشعة:', date);
+      this.fetchReports(date, date);
+    }
+  }
+
+  clearDate() {
+    console.log('تم الرجوع إلى اليوم في الأشعة');
+    this.loadTodayReports();
+  }
+
+  private fetchReports(fromDate: string, toDate: string) {
+    console.log('جاري جلب تقارير الأشعة...');
+    this.reportsService.getReports('R', fromDate, toDate).subscribe({
+      next: (res: any) => {
+        console.log('نجح طلب الأشعة!', res);
+        if (res.code === 200 && res.data && res.data.length > 0) {
+          this.reports = res.data;
+          console.log('تم تحميل', this.reports.length, 'تقرير أشعة');
+          console.table(this.reports.map(r => ({
+            التاريخ: r.transDate?.split('T')[0],
+            الدكتور: r.doctorArbName,
+            نوع_الأشعة: r.transDtl[0]?.serviceArbName || 'غير محدد'
+          })));
+        } else {
+          this.reports = [];
+          console.log('لا توجد تقارير أشعة في هذا التاريخ');
+        }
+      },
+      error: (err) => {
+        console.error('خطأ في جلب تقارير الأشعة:', err);
+        this.reports = [];
+      }
+    });
+  }
+
+  goBack() { this.location.back(); }
 
   downloadReport() {
     const alertBox = document.createElement('div');

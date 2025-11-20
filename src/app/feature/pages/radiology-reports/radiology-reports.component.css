@@ -1,0 +1,65 @@
+/* الصفحة العامة */
+.invoice-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f8f9fa;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.invoice-page[dir="rtl"] { direction: rtl; text-align: right; }
+.invoice-page[dir="ltr"] { direction: ltr; text-align: left; }
+
+.invoice-container {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.08);
+  font-family: "Cairo", sans-serif;
+}
+
+.header h2 {
+  color: #000;
+  margin: 0 0 15px 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  text-align: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.pay-btn {
+  background-color: #20c997;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.pay-btn:hover {
+  background-color: #17a589;
+}
+
+@media (max-width: 768px) {
+  .invoice-container { padding: 20px; }
+  .header h2 { font-size: 22px; }
+  .invoice-table th,
+  .invoice-table td { font-size: 13px; padding: 8px 6px; }
+}

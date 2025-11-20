@@ -1,11 +1,21 @@
 <div class="invoice-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
   <div class="invoice-container">
     <div class="header">
-
       <h2>{{ 'REPORTS.RADIOLOGY.TITLE' | translate }}</h2>
+
+      <div style="margin: 20px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <input
+          type="date"
+          (change)="onDateChange($event)"
+          style="padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px;"
+        />
+        <button class="pay-btn" (click)="clearDate()">
+          اليوم
+        </button>
+      </div>
     </div>
 
-    <table class="invoice-table">
+    <table class="invoice-table" *ngIf="reports.length > 0">
       <thead>
         <tr>
           <th>{{ 'REPORTS.TYPE' | translate }}</th>
@@ -15,23 +25,11 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>أشعة على الصدر</td>
-          <td>12 يناير 2025</td>
-          <td>د. سارة أحمد</td>
+        <tr *ngFor="let r of reports">
+          <td>{{ currentLang === 'ar' ? (r.transDtl[0]?.serviceArbName || 'أشعة') : (r.transDtl[0]?.serviceEngName || 'Radiology') }}</td>
+          <td>{{ r.transDate.split('T')[0] | date:'dd MMMM yyyy' }}</td>
+          <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
           <td>
-
-            <button class="pay-btn" (click)="downloadReport()">
-              {{ 'REPORTS.DOWNLOAD' | translate }}
-            </button>
-          </td>
-        </tr>
-        <tr>
-          <td>موجات صوتية على البطن</td>
-          <td>8 يناير 2025</td>
-          <td>د. خالد محمود</td>
-          <td>
-
             <button class="pay-btn" (click)="downloadReport()">
               {{ 'REPORTS.DOWNLOAD' | translate }}
             </button>
@@ -39,5 +37,9 @@
         </tr>
       </tbody>
     </table>
+
+    <div *ngIf="reports.length === 0" style="text-align:center; padding:50px 20px; color:#666; font-size:15px;">
+      لا توجد تقارير أشعة في هذا التاريخ
+    </div>
   </div>
 </div>
