@@ -31,8 +31,18 @@ export class RadiologyReportsComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    this.loadTodayReports();
+    ngOnInit(): void {
+    //this.loadTodayReports();
+    this.reports = [
+  {
+    transDtl: [
+      { serviceArbName: 'تحليل دم', serviceEngName: 'Blood Test' }
+    ],
+    transDate: '2025-11-20T08:00:00',
+    doctorArbName: 'د. علي',
+    doctorEngName: 'Dr. Ali'
+  }
+];
   }
 
   loadTodayReports() {

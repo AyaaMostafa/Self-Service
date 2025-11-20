@@ -30,7 +30,17 @@ export class LabReportsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadTodayReports();
+    //this.loadTodayReports();
+    this.reports = [
+  {
+    transDtl: [
+      { serviceArbName: 'تحليل دم', serviceEngName: 'Blood Test' }
+    ],
+    transDate: '2025-11-20T08:00:00',
+    doctorArbName: 'د. علي',
+    doctorEngName: 'Dr. Ali'
+  }
+];
   }
 
   loadTodayReports() {
