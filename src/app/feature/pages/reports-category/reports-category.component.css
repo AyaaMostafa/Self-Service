@@ -1,0 +1,110 @@
+.reports-category-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* align to top so page scrolls normally */
+  background: #f8f9fa;
+  padding: 24px;
+  font-family: "Cairo", sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 56px 64px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.back-btn {
+  background: #e5e7eb;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #d1d5db;
+}
+
+.header h2 {
+  font-size: 32px;
+  color: #003366;
+  font-weight: 800;
+  margin: 0;
+}
+
+.header p {
+  color: #666;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 350px)); /* max width 300px */
+  justify-content: center; /* center cards if there's extra space */
+  gap: 50px;
+    margin-top: 80px;
+}
+
+.category-card {
+  background: #fff;
+  border: 1.5px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 18px 14px; /* reduced padding for compact cards */
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-top: 40px;
+            margin-bottom: 20px;
+
+
+}
+
+.category-card .icon {
+  font-size: 2.6rem; /* smaller icon */
+  margin-bottom: 10px;
+  color: #003366;
+}
+
+.category-card h3 {
+  font-size: 1.05rem; /* smaller heading */
+  color: #003366;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.category-card p {
+  color: #666;
+  font-size: 0.95rem; /* slightly smaller body text */
+  line-height: 1.4;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: #003366;
+  background: #f8fbff;
+  box-shadow: 0 10px 20px rgba(0,50,100,0.08);
+}
+
+@media (max-width: 600px) {
+  .container { padding: 20px; }
+  .header h2 { font-size: 26px; }
+  .cards-grid { grid-template-columns: 1fr; }
+}

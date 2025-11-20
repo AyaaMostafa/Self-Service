@@ -12,7 +12,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 94%;
-  max-width: 400px;     
+  max-width: 400px;
   z-index: 9999;
   font-family: "Cairo", sans-serif;
 }
@@ -127,4 +127,78 @@
 
 .register-link:hover {
   color: #0a2540;
+}
+
+.modal-container {
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-card {
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .modal-container {
+    width: 96%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50%;
+    max-width: 420px;
+  }
+
+  .modal-card {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .input-label {
+    font-size: 1rem;
+  }
+
+  .input-field {
+    height: 56px;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+  }
+
+  .login-btn {
+    height: 56px;
+    font-size: 1.35rem;
+    margin: 14px 0 12px 0;
+    border-radius: 14px !important;
+  }
+
+  .register-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .modal-card {
+    padding: 14px 12px;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .input-field {
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  .login-btn {
+    height: 50px;
+    font-size: 1.15rem;
+  }
 }

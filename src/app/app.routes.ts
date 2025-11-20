@@ -7,21 +7,27 @@ import { AppointmentSummaryComponent } from './components/appointment-summary/ap
 import { SelectApproachComponent } from './components/select-approach/select-approach.component';
 import { DashboardComponent } from './feature/pages/dashboard/dashboard.component';
 import { BookAnAppointmentComponent } from './feature/book-appointment/pages/book-an-appointment/book-an-appointment.component';
+import { ReportsCategoryComponent } from './feature/pages/reports-category/reports-category.component';
+import { LabReportsComponent } from './feature/pages/lab-reports/lab-reports.component';
+import { RadiologyReportsComponent } from './feature/pages/radiology-reports/radiology-reports.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'registerpatient', component: RegisterPatientComponent },
   { path: 'invoices', component: InvoicesComponent },
+   { path: 'medicalreports', component: ReportsCategoryComponent },
+  { path: 'medicalreports/lab', component: LabReportsComponent },
+  { path: 'medicalreports/radiology', component: RadiologyReportsComponent },
   { path: 'medicalapprovals', component: MedicalApprovalsComponent },
   { path: 'medicalreports', component: MedicalReportsComponent },
   { path: 'BookAppointment', component: BookAnAppointmentComponent },
   { path: 'SelectApproach', component: SelectApproachComponent },
-  { 
-    path: 'SickLeave', 
+  {
+    path: 'SickLeave',
     loadChildren: () => import('./feature/sick-leave/sick-leave.module').then(m => m.SickLeaveModule)
   },
-  { 
+  {
     path: 'Prescriptions',
     loadChildren: () => import('./feature/prescriptions/prescriptions.module').then(m => m.PrescriptionsModule)
   },

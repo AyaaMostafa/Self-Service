@@ -1,0 +1,43 @@
+<div class="invoice-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="invoice-container">
+    <div class="header">
+
+      <h2>{{ 'REPORTS.RADIOLOGY.TITLE' | translate }}</h2>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>{{ 'REPORTS.TYPE' | translate }}</th>
+          <th>{{ 'REPORTS.DATE' | translate }}</th>
+          <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
+          <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>أشعة على الصدر</td>
+          <td>12 يناير 2025</td>
+          <td>د. سارة أحمد</td>
+          <td>
+
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>موجات صوتية على البطن</td>
+          <td>8 يناير 2025</td>
+          <td>د. خالد محمود</td>
+          <td>
+
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
