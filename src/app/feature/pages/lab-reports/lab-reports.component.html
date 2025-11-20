@@ -1,0 +1,43 @@
+<div class="invoice-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="invoice-container">
+    <div class="header">
+
+      <h2>{{ 'REPORTS.LAB.TITLE' | translate }}</h2>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>{{ 'REPORTS.TYPE' | translate }}</th>
+          <th>{{ 'REPORTS.DATE' | translate }}</th>
+          <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
+          <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>تحليل دم شامل</td>
+          <td>15 يناير 2025</td>
+          <td>د. أحمد محمد</td>
+          <td>
+
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>تحليل بول</td>
+          <td>10 يناير 2025</td>
+          <td>د. فاطمة علي</td>
+          <td>
+
+            <button class="pay-btn" (click)="downloadReport()">
+              {{ 'REPORTS.DOWNLOAD' | translate }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

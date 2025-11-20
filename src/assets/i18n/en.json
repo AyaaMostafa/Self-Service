@@ -1,5 +1,4 @@
 {
-
   "WELCOME": "Welcome, {{name}}",
   "CHOOSE_SERVICE": "Choose the service you want to access!",
   "SERVICES": {
@@ -18,124 +17,152 @@
     "INVOICES": { "TITLE": "Invoices", "DESC": "Pay invoices and dues" },
     "APPOINTMENTS": { "TITLE": "Book Appointment", "DESC": "Book a check-up or surgery appointment" }
   },
- "LOGIN": {
-  "TITLE": "Login",
-  "SUBTITLE": "Enter your account details to access your medical services",
-  "ID_OR_FILE": "National ID or Medical File Number",
-  "MOBILE": "Mobile Number",
-  "EMAIL": "Email",
-  "PASSWORD": "Password",
-  "REMEMBER_ME": "Remember me",
-  "BTN_LOGIN": "Sign In",
-  "NO_ACCOUNT": "Don't have an account?",
-  "REGISTER_LINK": "Click here to register a new patient",
-  "ERROR_REQUIRED": "This field is required",
-  "ERROR_PATTERN": "Invalid format",
-  "ALERT_INVALID_ID": "Please enter a valid ID before proceeding"
-},
-
-  "LOGOUT": "Logout",
-  "INVOICES": {
-    "BACK": "Back",
-    "TITLE": "Outstanding Invoices",
-    "SUBTITLE": "Manage and pay your medical bills",
-    "ACTIONS": "Actions",
-    "STATUS": "Status",
-    "AMOUNT": "Amount",
-    "SERVICES": "Services",
-    "DOCTOR": "Doctor",
-    "SPECIALITY": "Speciality",
-    "NUMBER": "Invoice No.",
-    "PAY": "Pay",
-    "PRINT": "Print",
-    "PENDING": "Pending",
-    "LATE": "Late",
-    "PAID": "Paid",
-    "SERVICE1": "Heart check + ECG",
-    "SERVICE2": "Knee exam and imaging",
-    "SERVICE3": "Medical consultation",
-    "CARDIO": "Cardiology",
-    "ORTHO": "Orthopedic Surgery",
-    "GENERAL": "General Medicine",
-    "CURRENCY": "SAR"
+  "LOGIN": {
+    "TITLE": "Login",
+    "SUBTITLE": "Enter your account details to access your medical services",
+    "ID_OR_FILE": "National ID or Medical File Number",
+    "MOBILE": "Mobile Number",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "REMEMBER_ME": "Remember me",
+    "BTN_LOGIN": "Sign In",
+    "NO_ACCOUNT": "Don't have an account?",
+    "REGISTER_LINK": "Click here to register a new patient",
+    "ERROR_REQUIRED": "This field is required",
+    "ERROR_PATTERN": "Invalid format",
+    "ALERT_INVALID_ID": "Please enter a valid ID before proceeding",
+    "SEND_OTP": "Send OTP"
   },
+
   "REPORTS": {
-    "BACK": "Back",
-    "TITLE": "Medical Reports",
-    "SUBTITLE": "View and manage all your medical reports",
+    "CHOOSE_TYPE": "Choose Medical Report Type",
+    "CHOOSE_TYPE_DESC": "Access your lab test reports or radiology results easily",
+
+    "LAB": {
+      "TITLE": "Lab Test Reports",
+      "DESC": "Blood tests, urine tests, hormones, and vitamins",
+      "SUBTITLE": "All your laboratory test results"
+    },
+    "RADIOLOGY": {
+      "TITLE": "Radiology Reports",
+      "DESC": "X-rays, ultrasound, MRI, and CT scans",
+      "SUBTITLE": "All your medical imaging reports"
+    },
+
+    "DOWNLOAD": "Download Report",
+
     "TYPE": "Report Type",
     "DATE": "Date",
     "DOCTOR": "Doctor",
     "ACTIONS": "Actions",
-    "PRINT": "Print",
-    "DOWNLOAD": "Download",
-    "LAB_BLOOD": "Lab Report - Full Blood Test",
-    "XRAY_CHEST": "X-Ray Report - Chest",
-    "LAB_URINE": "Lab Report - Urine Analysis"
+
+    "LOGOUT": "Logout",
+
+    "INVOICES": {
+      "BACK": "Back",
+      "TITLE": "Outstanding Invoices",
+      "SUBTITLE": "Manage and pay your medical bills",
+      "ACTIONS": "Actions",
+      "STATUS": "Status",
+      "AMOUNT": "Amount",
+      "SERVICES": "Services",
+      "DOCTOR": "Doctor",
+      "SPECIALITY": "Speciality",
+      "NUMBER": "Invoice No.",
+      "PAY": "Pay",
+      "PRINT": "Print",
+      "PENDING": "Pending",
+      "LATE": "Late",
+      "PAID": "Paid",
+      "SERVICE1": "Heart check + ECG",
+      "SERVICE2": "Knee exam and imaging",
+      "SERVICE3": "Medical consultation",
+      "CARDIO": "Cardiology",
+      "ORTHO": "Orthopedic Surgery",
+      "GENERAL": "General Medicine",
+      "CURRENCY": "SAR"
+    },
+
+    "REPORTS": {
+      "BACK": "Back",
+      "TITLE": "Medical Reports",
+      "SUBTITLE": "View and manage all your medical reports",
+      "PRINT": "Print",
+      "DOWNLOAD": "Download",
+      "LAB_BLOOD": "Lab Report - Full Blood Test",
+      "XRAY_CHEST": "X-Ray Report - Chest",
+      "LAB_URINE": "Lab Report - Urine Analysis"
+    },
+
+    "SICKLEAVE": {
+      "BACK": "Back",
+      "TITLE": "Sick Leave",
+      "SUBTITLE": "Request a new sick leave",
+      "START_DATE": "Start Date",
+      "END_DATE": "End Date",
+      "REASON": "Reason",
+      "REASON_PLACEHOLDER": "Enter the health condition details",
+      "DOCTOR": "Attending Doctor",
+      "SELECT_DOCTOR": "Select doctor",
+      "SUBMIT": "Submit to Seha Platform",
+      "DOWNLOAD_PDF": "Download as PDF",
+      "REQUIRED": "This field is required",
+      "SUCCESS_MSG": "Form submitted successfully ✅"
+    },
+
+    "MedicalApprovals": {
+      "BACK": "Back",
+      "TITLE": "Medical Approvals",
+      "SUBTITLE": "Check the status of approvals for medical services",
+      "NOTES": "Notes",
+      "STATUS": "Status",
+      "DATE": "Request Date",
+      "SERVICE": "Requested Service",
+      "APPROVED": "Approved",
+      "PENDING": "Pending",
+      "REJECTED": "Rejected",
+      "APPROVAL_NOTE_1": "Approval valid for 30 days",
+      "APPROVAL_NOTE_2": "Will respond within 3 working days",
+      "APPROVAL_NOTE_3": "Please consult the treating doctor",
+      "SERVICE_1": "Surgical operation (Appendectomy)",
+      "SERVICE_2": "Physical therapy (10 sessions)",
+      "SERVICE_3": "MRI scan",
+      "DATE_1": "10 October 2025",
+      "DATE_2": "01 October 2025",
+      "DATE_3": "25 December 2025"
+    },
+
+    "APPOINTMENT_SUMMARY": {
+      "TITLE": "Appointment Summary",
+      "CONFIRMED": "Booking confirmed successfully",
+      "SENT_TO_PHONE": "Booking confirmation will be sent to phone number",
+      "SUMMARY": "Booking Summary",
+      "BOOKING_NUMBER": "Booking Number",
+      "SPECIALITY": "Speciality",
+      "DOCTOR": "Doctor",
+      "CONFIRM": "Confirm Booking",
+      "CANCEL": "Cancel",
+      "BACK_TO_MENU": "Back to Main Menu",
+      "YOUR_QUEUE_NUMBER": "Your queue number"
+    },
+
+    "BOOKAPPOINTMENT": {
+      "BACK": "Back",
+      "TITLE": "Book an Appointment",
+      "SUBTITLE": "Please fill in the details to book your appointment",
+      "SELECT_SPECIALITY": "Select Speciality",
+      "SELECT_DOCTOR": "Select Doctor",
+      "SUBMIT": "Submit",
+      "ARABIC": "Arabic",
+      "ENGLISH": "English"
+    }
   },
-  "SICKLEAVE": {
-    "BACK": "Back",
-    "TITLE": "Sick Leave",
-    "SUBTITLE": "Request a new sick leave",
-    "START_DATE": "Start Date",
-    "END_DATE": "End Date",
-    "REASON": "Reason",
-    "REASON_PLACEHOLDER": "Enter the health condition details",
-    "DOCTOR": "Attending Doctor",
-    "SELECT_DOCTOR": "Select doctor",
-    "SUBMIT": "Submit to Seha Platform",
-    "DOWNLOAD_PDF": "Download as PDF",
-    "REQUIRED": "This field is required",
-    "SUCCESS_MSG": "Form submitted successfully ✅"
-  },
-  "MedicalApprovals": {
-    "BACK": "Back",
-    "TITLE": "Medical Approvals",
-    "SUBTITLE": "Check the status of approvals for medical services",
-    "NOTES": "Notes",
-    "STATUS": "Status",
-    "DATE": "Request Date",
-    "SERVICE": "Requested Service",
-    "APPROVED": "Approved",
-    "PENDING": "Pending",
-    "REJECTED": "Rejected",
-    "APPROVAL_NOTE_1": "Approval valid for 30 days",
-    "APPROVAL_NOTE_2": "Will respond within 3 working days",
-    "APPROVAL_NOTE_3": "Please consult the treating doctor",
-    "SERVICE_1": "Surgical operation (Appendectomy)",
-    "SERVICE_2": "Physical therapy (10 sessions)",
-    "SERVICE_3": "MRI scan",
-    "DATE_1": "10 October 2025",
-    "DATE_2": "01 October 2025",
-    "DATE_3": "25 December 2025"
-  },
-  "APPOINTMENT_SUMMARY": {
-    "TITLE": "Appointment Summary",
-    "CONFIRMED": "Booking confirmed successfully",
-    "SENT_TO_PHONE": "Booking confirmation will be sent to phone number",
-    "SUMMARY": "Booking Summary",
-    "BOOKING_NUMBER": "Booking Number",
-    "SPECIALITY": "Speciality",
-    "DOCTOR": "Doctor",
-    "CONFIRM": "Confirm Booking",
-    "CANCEL": "Cancel",
-    "BACK_TO_MENU": "Back to Main Menu",
-    "YOUR_QUEUE_NUMBER": "Your queue number"
-  },
-  "BOOKAPPOINTMENT": {
-    "BACK": "Back",
-    "TITLE": "Book an Appointment",
-    "SUBTITLE": "Please fill in the details to book your appointment",
-    "SELECT_SPECIALITY": "Select Speciality",
-    "SELECT_DOCTOR": "Select Doctor",
-    "SUBMIT": "Submit",
-    "ARABIC": "Arabic",
-    "ENGLISH": "English"
-  },
+
   "NAVBAR": {
     "TITLE": "Remain Medical Group",
     "SUBTITLE": "Comprehensive Medical Services"
   },
+
   "FOOTER": {
     "TITLE": "Remain Medical Group",
     "SUBTITLE": "We are committed to providing the best comprehensive medical services for your comfort and health.",

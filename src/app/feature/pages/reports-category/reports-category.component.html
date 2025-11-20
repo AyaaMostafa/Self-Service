@@ -1,0 +1,22 @@
+<div class="reports-category-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="container">
+    <app-carousel></app-carousel>
+
+    <div class="cards-grid" style="margin-top:24px;">
+
+      <!-- Radiology Reports Card -->
+     <div class="category-card" (click)="goToRadiologyReports()">
+    <i class="bi bi-activity icon" style="color: #003366;"></i>
+    <h3>{{ 'REPORTS.RADIOLOGY.TITLE' | translate }}</h3>
+  </div>
+
+  <!-- Lab Reports Card - now uses the same green check icon -->
+  <div class="category-card" (click)="goToLabReports()">
+    <i class="bi bi-check-circle icon" style="color: green;"></i>
+    <h3>{{ 'REPORTS.LAB.TITLE' | translate }}</h3>
+  </div>
+
+</div>
+  </div>
+
+</div>
