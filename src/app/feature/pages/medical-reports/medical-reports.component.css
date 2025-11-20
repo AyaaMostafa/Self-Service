@@ -113,18 +113,105 @@
   background-color: #0b5ed7;
 }
 
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .invoice-container {
+    padding: 25px;
+  }
+  .header h2 {
+    font-size: 24px;
+  }
+}
+
 @media (max-width: 768px) {
+  .invoice-page {
+    padding: 15px 15px;
+  }
   .invoice-container {
     padding: 20px;
+    border-radius: 12px;
   }
-
   .header h2 {
     font-size: 22px;
   }
-
+  .header p {
+    font-size: 13px;
+  }
   .invoice-table th,
   .invoice-table td {
     font-size: 12px;
-    padding: 6px;
+    padding: 6px 5px;
+  }
+  .pay-btn,
+  .print-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .invoice-page {
+    padding: 12px 12px;
+    align-items: center;
+  }
+  .invoice-container {
+    padding: 16px;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.06);
+  }
+  .header h2 {
+    font-size: 19px;
+    margin-bottom: 0.5rem;
+  }
+  .header p {
+    font-size: 12px;
+  }
+  .back-btn {
+    padding: 3px 8px;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .invoice-table th,
+  .invoice-table td {
+    font-size: 11px;
+    padding: 5px 4px;
+  }
+  .pay-btn,
+  .print-btn {
+    padding: 3px 6px;
+    font-size: 11px;
+    margin: 0 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .invoice-page {
+    padding: 10px 10px;
+  }
+  .invoice-container {
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .header h2 {
+    font-size: 17px;
+  }
+  .header p {
+    font-size: 11px;
+  }
+  .invoice-table {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .invoice-table th,
+  .invoice-table td {
+    font-size: 10px;
+    padding: 4px 3px;
+  }
+  .pay-btn,
+  .print-btn {
+    padding: 2px 5px;
+    font-size: 10px;
+    border-radius: 4px;
   }
 }
