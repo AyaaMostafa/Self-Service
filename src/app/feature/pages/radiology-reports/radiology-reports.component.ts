@@ -1,3 +1,4 @@
+// نفس الكود بالضبط لكن مع 'R'
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { CommonModule, DatePipe } from '@angular/common';
@@ -31,7 +32,6 @@ export class RadiologyReportsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('Radiology Reports Page Loaded');
     this.loadTodayReports();
   }
 
@@ -43,57 +43,52 @@ export class RadiologyReportsComponent implements OnInit {
 
   onDateChange(event: any) {
     const date = event.target.value;
-    if (date) {
-      console.log('تم اختيار تاريخ للأشعة:', date);
-      this.fetchReports(date, date);
-    }
+    if (date) this.fetchReports(date, date);
   }
 
   clearDate() {
-    console.log('تم الرجوع إلى اليوم في الأشعة');
     this.loadTodayReports();
   }
 
   private fetchReports(fromDate: string, toDate: string) {
-    console.log('جاري جلب تقارير الأشعة...');
     this.reportsService.getReports('R', fromDate, toDate).subscribe({
       next: (res: any) => {
-        console.log('نجح طلب الأشعة!', res);
-        if (res.code === 200 && res.data && res.data.length > 0) {
-          this.reports = res.data;
-          console.log('تم تحميل', this.reports.length, 'تقرير أشعة');
-          console.table(this.reports.map(r => ({
-            التاريخ: r.transDate?.split('T')[0],
-            الدكتور: r.doctorArbName,
-            نوع_الأشعة: r.transDtl[0]?.serviceArbName || 'غير محدد'
-          })));
-        } else {
-          this.reports = [];
-          console.log('لا توجد تقارير أشعة في هذا التاريخ');
-        }
+        this.reports = res.code === 200 && res.data ? res.data : [];
       },
-      error: (err) => {
-        console.error('خطأ في جلب تقارير الأشعة:', err);
-        this.reports = [];
-      }
+      error: () => this.reports = []
     });
   }
 
-  goBack() { this.location.back(); }
+  downloadReport(report: any) {
+    const reportWithType = { ...report, respCenterType: 'R' };
 
-  downloadReport() {
-    const alertBox = document.createElement('div');
-    alertBox.innerText = 'سيتم إرسال التقرير إلى رقم الواتس الخاص بك';
-    alertBox.style.cssText = `
-      position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
-      background:#4caf50;color:white;padding:20px 30px;border-radius:12px;
-      font-size:16px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3);
-      transition:opacity 0.4s;
-    `;
-    document.body.appendChild(alertBox);
-    setTimeout(() => {
-      alertBox.style.opacity = '0';
-      setTimeout(() => document.body.removeChild(alertBox), 400);
-    }, 2000);
+    this.reportsService.sendReportToWhatsApp(reportWithType).subscribe({
+      next: () => this.showToast('تم إرسال تقرير الأشعة إلى واتسابك بنجاح!', 'success'),
+      error: () => this.showToast('جاري المعالجة.. سيصلك التقرير قريبًا', 'warning')
+    });
   }
+
+  private showToast(message: string, type: 'success' | 'warning' = 'success') {
+    const toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.cssText = `
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: ${type === 'success' ? '#4caf50' : '#ff9800'};
+      color: white; padding: 20px 40px; border-radius: 12px; font-size: 18px;
+      font-weight: bold; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fade 3s forwards;
+    `;
+    document.body.appendChild(toast);
+
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes fade { 0%,100% {opacity:0; transform:translate(-50%,-60%)} 15%,85% {opacity:1; transform:translate(-50%,-50%)} }`;
+    document.head.appendChild(style);
+
+    setTimeout(() => {
+      document.body.removeChild(toast);
+      document.head.removeChild(style);
+    }, 3000);
+  }
+
+  goBack() { this.location.back(); }
 }

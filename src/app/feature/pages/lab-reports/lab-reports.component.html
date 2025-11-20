@@ -30,9 +30,9 @@
           <td>{{ r.transDate.split('T')[0] | date:'dd MMMM yyyy' }}</td>
           <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
           <td>
-            <button class="pay-btn" (click)="downloadReport()">
-              {{ 'REPORTS.DOWNLOAD' | translate }}
-            </button>
+          <button class="pay-btn" (click)="downloadReport(r)">
+  {{ 'REPORTS.DOWNLOAD' | translate }}
+</button>
           </td>
         </tr>
       </tbody>
