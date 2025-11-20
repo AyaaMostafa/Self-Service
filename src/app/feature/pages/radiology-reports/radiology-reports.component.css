@@ -8,6 +8,12 @@
   padding: 20px;
   box-sizing: border-box;
 }
+.patient-name {
+  font-size: 18px;
+  color: #2c3e50;
+  margin: 10px 0;
+  font-weight: 600;
+}
 .invoice-page[dir="rtl"] { direction: rtl; text-align: right; }
 .invoice-page[dir="ltr"] { direction: ltr; text-align: left; }
 

@@ -16,6 +16,8 @@ export class LabReportsComponent implements OnInit {
   currentLang = 'ar';
   reports: any[] = [];
   today = format(new Date(), 'yyyy-MM-dd');
+  patientName = localStorage.getItem('patientName') || 'محمد أحمد';
+  isLoading = false;
 
   constructor(
     private location: Location,
