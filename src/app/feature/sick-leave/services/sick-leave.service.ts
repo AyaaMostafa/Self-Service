@@ -12,14 +12,7 @@ export class SickLeaveService {
 
   constructor(private http: HttpClient) { }
 
-  /**
-   * Submit a sick leave request
-   * @param request The sick leave request data
-   * @param userProfile User profile data from other API
-   * @returns Observable of the submission result
-   */
   submitSickLeaveRequest(request: SickLeaveRequest, userProfile?: any): Observable<any> {
-    // Map the form data to API request format
     const apiRequest: SickLeaveApiRequest = {
       IdNumber: userProfile?.IdNumber || '1132006642', // This should come from user profile API
       FirstName: userProfile?.FirstName || 'رائد', // This should come from user profile API
@@ -57,21 +50,13 @@ export class SickLeaveService {
     );
   }
 
-  /**
-   * Get sick leave request history
-   * @returns Observable of sick leave requests
-   */
+  /* Get sick leave request history */
   getSickLeaveHistory(): Observable<SickLeaveRequest[]> {
     // TODO: Implement actual API call
     return of([]);
   }
 
-  /**
-   * Validate sick leave dates
-   * @param startDate Start date of sick leave
-   * @param endDate End date of sick leave
-   * @returns Validation result
-   */
+  /* Validate sick leave dates*/
   validateDates(startDate: string, endDate: string): { isValid: boolean; error?: string } {
     const start = new Date(startDate);
     const end = new Date(endDate);

@@ -61,6 +61,7 @@ export class DashboardComponent implements OnInit {
   goToMedicalReports()    { this.navigateWithAuth('/medicalreports'); }
   goToInvoices()          { this.navigateWithAuth('/invoices'); }
   goToSelectApproch()     { this.navigateWithAuth('/SelectApproach'); }
+  goToPrescriptions()     { this.navigateWithAuth('/Prescriptions'); }
 
   logout(): void {
     localStorage.clear();
