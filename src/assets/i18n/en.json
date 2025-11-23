@@ -85,6 +85,9 @@
     "DOWNLOAD": "Download",
     "VIEW": "View",
     "EXPORT_PDF": "Export as PDF"
+    ,"SEND_REPORT": "Send Report",
+    "SEND_SUCCESS": "Report sent successfully",
+    "SEND_FAIL": "Failed to send report"
   },
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "Patient ID",

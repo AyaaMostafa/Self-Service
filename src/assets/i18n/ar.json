@@ -49,6 +49,9 @@
       "DOCTOR_ARB": "الطبيب (عربي)",
       "REPORT": "التقرير"
     }
+    ,"SEND_REPORT": "إرسال التقرير",
+    "SEND_SUCCESS": "تم إرسال التقرير بنجاح",
+    "SEND_FAIL": "فشل إرسال التقرير"
   },
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "رقم المريض",
