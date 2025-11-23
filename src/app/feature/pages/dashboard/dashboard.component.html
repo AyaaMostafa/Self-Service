@@ -39,7 +39,7 @@
     
   </div>
 
-  <div class="logout-btn-wrapper">
+  <div class="logout-btn-wrapper" *ngIf="isLoggedIn">
     <button class="logout-btn" (click)="logout()">{{ 'LOGOUT' | translate }}</button>
   </div>
 </div>
