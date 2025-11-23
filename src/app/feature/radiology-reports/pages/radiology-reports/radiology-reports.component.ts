@@ -1,16 +1,16 @@
 // نفس الكود بالضبط لكن مع 'R'
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { TranslationService } from '../../../core/services/translation.service';
-import { ReportsService } from '../../../core/services/reports.service';
+import { TranslationService } from '../../../../core/services/translation.service';
+import { ReportsService } from '../../../../core/services/reports.service';
 import { format } from 'date-fns';
 
 @Component({
   selector: 'app-radiology-reports',
   standalone: true,
-  imports: [CommonModule, DatePipe, TranslateModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './radiology-reports.component.html',
   styleUrls: ['./radiology-reports.component.css']
 })
