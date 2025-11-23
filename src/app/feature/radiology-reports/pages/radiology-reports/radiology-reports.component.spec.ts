@@ -11,7 +11,7 @@ describe('RadiologyReportsComponent', () => {
       imports: [RadiologyReportsComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(RadiologyReportsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
