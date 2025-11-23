@@ -7,28 +7,20 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ReportsService {
-  private apiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans';
+  private getTransUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans';
+  private whatsappWebhook = 'https://automation.rsys.life/webhook/report';
+
   private basicAuth = 'Basic ' + btoa('AHCSecretKey:ZGF0YW9jZWFuQDIwMjI=');
 
   constructor(private http: HttpClient) {}
 
   getReports(type: 'L' | 'R', fromDate: string, toDate: string): Observable<any> {
-    console.log('ReportsService: جاري إرسال الطلب للـ API');
-    console.log('نوع التقرير:', type === 'L' ? 'معمل (L)' : 'أشعة (R)');
-    console.log('من تاريخ:', fromDate);
-    console.log('إلى تاريخ:', toDate);
+    console.log('جاري جلب التقارير...');
 
     const headers = new HttpHeaders({
       'Connection-Type': 'mobile',
       'Content-Type': 'application/json',
       'Authorization': this.basicAuth
-    });
-
-    // حل آمن 100% لطباعة الـ Headers بدون خطأ TypeScript
-    console.log('Headers:', {
-      'Connection-Type': 'mobile',
-      'Content-Type': 'application/json',
-      'Authorization': 'Basic AHCSecr...' // مخفي جزء منه للأمان
     });
 
     const body = {
@@ -38,8 +30,24 @@ export class ReportsService {
       respCenterType: type
     };
 
-    console.log('Request Body:', body);
+    return this.http.post(this.getTransUrl, body, { headers });
+  }
 
-    return this.http.post(this.apiUrl, body, { headers });
+  sendReportToWhatsApp(report: any): Observable<any> {
+    const payload = {
+      thID: report.thID || 0,
+      transNum: report.transNum || 0,
+      doctorId: report.doctorId || 0,
+      doctorEngName: report.doctorEngName || report.doctorArbName || "Unknown Doctor",
+      patFileNum: parseInt(localStorage.getItem('nationalId') || '47057', 10),
+      respCenterEngName: report.respCenterType === 'L' ? 'Laboratory' : 'Radiology',
+      transDate: report.transDate || new Date().toISOString(),
+      report_spName: report.respCenterType === 'L' ? 'sp_NTLabCustomForms' : 'sp_NTRadCustomForms',
+      rptId: report.respCenterType === 'L' ? 'LabFormsPrinting' : 'RadFormsPrinting'
+    };
+
+    console.log('إرسال تقرير إلى الواتساب:', payload);
+
+    return this.http.post(this.whatsappWebhook, payload);
   }
 }

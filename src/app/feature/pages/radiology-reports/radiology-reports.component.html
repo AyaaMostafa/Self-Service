@@ -2,6 +2,9 @@
   <div class="invoice-container">
     <div class="header">
       <h2>{{ 'REPORTS.RADIOLOGY.TITLE' | translate }}</h2>
+      <div class="patient-name">
+        {{ 'REPORTS.PATIENT_NAME' | translate:{name: patientName} }}
+      </div>
 
       <div style="margin: 20px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
         <input
@@ -10,7 +13,7 @@
           style="padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px;"
         />
         <button class="pay-btn" (click)="clearDate()">
-          اليوم
+  {{ 'REPORTS.TODAY' | translate }}
         </button>
       </div>
     </div>
@@ -30,9 +33,9 @@
           <td>{{ r.transDate.split('T')[0] | date:'dd MMMM yyyy' }}</td>
           <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
           <td>
-            <button class="pay-btn" (click)="downloadReport()">
-              {{ 'REPORTS.DOWNLOAD' | translate }}
-            </button>
+           <button class="pay-btn" (click)="downloadReport(r)">
+  {{ 'REPORTS.DOWNLOAD' | translate }}
+</button>
           </td>
         </tr>
       </tbody>
