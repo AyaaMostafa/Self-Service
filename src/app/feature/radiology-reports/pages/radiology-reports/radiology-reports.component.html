@@ -1,6 +1,10 @@
 <div class="invoice-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
   <div class="invoice-container">
     <div class="header">
+      <button class="back-btn" (click)="goBack()">
+        <i class="bi bi-chevron-left"></i>
+        {{ 'BACK' | translate }}
+      </button>
       <h2>{{ 'REPORTS.RADIOLOGY.TITLE' | translate }}</h2>
       <div class="patient-name">
         {{ 'REPORTS.PATIENT_NAME' | translate:{name: patientName} }}
