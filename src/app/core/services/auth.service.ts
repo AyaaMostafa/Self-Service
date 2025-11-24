@@ -8,7 +8,7 @@ import { ConfigService } from './config.service';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'https://localhost:7291/api/Authorization';
+  private apiUrl = 'http://appointment.rsys.life:85/api/Authorization';
 
   private _isLoggedIn$ = new BehaviorSubject<boolean>(false);
   isLoggedIn$ = this._isLoggedIn$.asObservable();

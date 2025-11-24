@@ -133,36 +133,44 @@
         -->
         <div class="form-actions">
           <!-- 
-            Submit button
-            type="submit" means clicking this button will trigger the form's (ngSubmit) event
-            [disabled] makes the button unclickable when the form is invalid or being submitted
-            The button text changes based on whether we're currently submitting or not
-          -->
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="sickLeaveForm.invalid || isSubmitting"
-          >
-            <!-- Show spinner icon when submitting -->
-            <span *ngIf="isSubmitting" class="spinner-sm"></span>
-            <!-- Show different text based on submission state -->
-            <span *ngIf="!isSubmitting">Submit Request</span>
-            <span *ngIf="isSubmitting">Submitting...</span>
-          </button>
-          
-          <!-- 
-            Reset button
-            type="button" prevents this from submitting the form
-            (click) calls the reset method on our form
-            [disabled] prevents clicking while form is being submitted
+            PDF Generation button
+            type="button" prevents form submission, calls PDF generation instead
+            [disabled] makes button unclickable when form is invalid or processing
           -->
           <button
             type="button"
-            class="btn btn-secondary"
-            (click)="sickLeaveForm.reset()"
-            [disabled]="isSubmitting"
+            class="btn btn-primary"
+            [disabled]="sickLeaveForm.invalid || isGeneratingPdf"
+            (click)="generatePdf()"
           >
-            Reset
+            <!-- Show spinner icon when generating PDF -->
+            <span *ngIf="isGeneratingPdf" class="spinner-sm"></span>
+            <!-- PDF icon when not processing -->
+            <i *ngIf="!isGeneratingPdf" class="fas fa-file-pdf" style="margin-right: 8px;"></i>
+            <!-- Show different text based on processing state -->
+            <span *ngIf="!isGeneratingPdf">Generate PDF</span>
+            <span *ngIf="isGeneratingPdf">Generating PDF...</span>
+          </button>
+          
+          <!-- 
+            Send to SEHA button
+            type="button" prevents form submission
+            (click) calls our sendToSeha method
+            [disabled] prevents clicking while form is invalid or processing
+          -->
+          <button
+            type="button"
+            class="btn btn-success"
+            [disabled]="sickLeaveForm.invalid || isSendingToSeha"
+            (click)="sendToSeha()"
+          >
+            <!-- Show spinner icon when sending -->
+            <span *ngIf="isSendingToSeha" class="spinner-sm"></span>
+            <!-- SEHA icon when not processing -->
+            <i *ngIf="!isSendingToSeha" class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+            <!-- Show different text based on processing state -->
+            <span *ngIf="!isSendingToSeha">Send to SEHA</span>
+            <span *ngIf="isSendingToSeha">Sending to SEHA...</span>
           </button>
         </div>
       </form>

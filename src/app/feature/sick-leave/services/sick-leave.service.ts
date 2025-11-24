@@ -12,8 +12,8 @@ import { SickLeaveRequest, SickLeaveResponse, Doctor } from '../model/sick-leave
 })
 export class SickLeaveService {
   // Updated API endpoint to use the new GetDoctorsAllNames endpoint that returns DoctorNamesDto
-  private doctorsApiUrl = 'https://localhost:44397/api/Doctors/GetDoctorsAllNames?appId=1&branchId=0';
-  private sickLeaveApiUrl = 'https://localhost:44397/api/SickLeave'; // Base URL for sick leave operations
+  private doctorsApiUrl = 'http://appointment.rsys.life:85/api/Doctors/GetDoctorsAllNames?appId=1&branchId=0';
+  private sickLeaveApiUrl = 'http://appointment.rsys.life:85/api/SickLeave'; // Base URL for sick leave operations
 
   // Constructor runs when this service is created
   // We inject HttpClient so we can make API calls

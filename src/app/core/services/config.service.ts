@@ -12,7 +12,7 @@ export class ConfigService {
 
   // API URLs with defaults
   readonly auth = {
-    baseUrl: environment.AUTH_API_URL || 'https://localhost:44397/api/Authorization',
+    baseUrl: environment.AUTH_API_URL || 'http://appointment.rsys.life:85/api/Authorization',
     endpoints: {
       login: 'Login',
       verifyOtp: 'VerifyOtp',
