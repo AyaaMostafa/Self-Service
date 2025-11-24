@@ -3,17 +3,19 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+import { ConfigService } from './config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'https://localhost:7291/api/Authorization';
-
   private _isLoggedIn$ = new BehaviorSubject<boolean>(false);
   isLoggedIn$ = this._isLoggedIn$.asObservable();
 
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private config: ConfigService
+  ) {
     this._isLoggedIn$.next(!!this.accessToken);
   }
 
@@ -28,7 +30,7 @@ export class AuthService {
   requestOtp(identityNo: string, telephone: string): Observable<any> {
     const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
 
-    return this.http.post<any>(`${this.apiUrl}/Login`, body).pipe(
+    return this.http.post<any>(this.config.getAuthEndpoint('login'), body).pipe(
       tap(res => {
         const otpRef = res?.data?.data?.otP_Ref;
         if (otpRef) {
@@ -53,7 +55,7 @@ export class AuthService {
       otP: otp.trim()
     };
 
-    return this.http.post<any>(`${this.apiUrl}/VerifyOtp`, body).pipe(
+    return this.http.post<any>(this.config.getAuthEndpoint('verifyOtp'), body).pipe(
       tap(res => {
         const data = res.data.data;
         localStorage.setItem('accessToken', data.token);
@@ -82,7 +84,7 @@ export class AuthService {
       refreshToken: this.refreshTokenValue!
     };
 
-    return this.http.post<any>(`${this.apiUrl}/RefreshToken`, body).pipe(
+    return this.http.post<any>(this.config.getAuthEndpoint('refreshToken'), body).pipe(
       tap(res => {
         localStorage.setItem('accessToken', res.data.accessToken);
         localStorage.setItem('refreshToken', res.data.refreshToken);

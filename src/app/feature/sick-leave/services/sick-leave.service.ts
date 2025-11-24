@@ -1,101 +1,170 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
-import { SickLeaveRequest, SickLeaveApiRequest, SickLeaveType } from '../model/sick-leave.model';
+// Import statements - these bring in code from other files that we need
+import { Injectable } from '@angular/core';  // Makes this class available for dependency injection
+import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';  // For making API calls
+import { Observable, throwError } from 'rxjs';  // For handling asynchronous operations
+import { catchError, map, retry } from 'rxjs/operators';  // For processing API responses
+import { SickLeaveRequest, SickLeaveResponse, Doctor } from '../model/sick-leave.model';  // Our data models
 
+// @Injectable decorator tells Angular this class can be injected into other components
+// providedIn: 'root' means this service is available throughout the entire app
 @Injectable({
   providedIn: 'root'
 })
 export class SickLeaveService {
-  private readonly API_URL = 'https://saautomation.rsys.life/webhook/sickleaverequest';
+  // Updated API endpoint to use the new GetDoctorsAllNames endpoint that returns DoctorNamesDto
+  private doctorsApiUrl = 'https://localhost:44397/api/Doctors/GetDoctorsAllNames?appId=1&branchId=0';
+  private sickLeaveApiUrl = 'https://localhost:44397/api/SickLeave'; // Base URL for sick leave operations
 
-  constructor(private http: HttpClient) { }
+  // Constructor runs when this service is created
+  // We inject HttpClient so we can make API calls
+  constructor(private http: HttpClient) {}
 
-  submitSickLeaveRequest(request: SickLeaveRequest, userProfile?: any): Observable<any> {
-    const apiRequest: SickLeaveApiRequest = {
-      IdNumber: userProfile?.IdNumber || '1132006642', // This should come from user profile API
-      FirstName: userProfile?.FirstName || 'رائد', // This should come from user profile API
-      LastName: userProfile?.LastName || 'الخطاف', // This should come from user profile API
-      WorkLocation: userProfile?.WorkLocation || 'شركة كواسب للمقاولات', // This should come from user profile API
-      JobTitle: userProfile?.JobTitle || 'مدخل بيانات', // This should come from user profile API
-      Type: SickLeaveType.PDF, // Default to PDF, can be changed based on requirements
-      DOB: userProfile?.DOB || '12/12/2005', // This should come from user profile API
-      MobileNO: userProfile?.MobileNO || '549933229', // This should come from user profile API
-      Lang: userProfile?.Lang || 'ar', // This should come from user profile API or current language
-      trnCodeCol: this.generateTransactionCode()
+  /**
+   * Method to get all doctors from the new API endpoint
+   * Returns an Observable with doctors containing English and Arabic names from DoctorNamesDto
+   */
+  getDoctors(): Observable<Doctor[]> {
+    // Create HTTP headers (metadata about our request)
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'  // Tell server we're sending/expecting JSON data
+    });
+
+    // Make HTTP GET request to the new doctors API endpoint
+    return this.http.get<any[]>(this.doctorsApiUrl, { headers })
+      .pipe(
+        retry(2), // If request fails, try again up to 2 more times
+        map((response: any) => {
+          // Process the response data from the new DoctorNamesDto format
+          // Each doctor object now has: { engName: string, arbName: string }
+          console.log('Raw API Response:', response); // Debug log to see what we get
+          
+          if (Array.isArray(response)) {
+            // Transform the DoctorNamesDto array to our Doctor interface
+            return response.map((doctorDto: any) => ({
+              engName: doctorDto.engName || '',
+              arbName: doctorDto.arbName || '',
+              // Create a display name combining both languages for the dropdown
+              displayName: this.createDisplayName(doctorDto.engName, doctorDto.arbName)
+            }));
+          } else if (response && response.data && Array.isArray(response.data)) {
+            // If doctors are nested inside a 'data' property, extract and transform them
+            return response.data.map((doctorDto: any) => ({
+              engName: doctorDto.engName || '',
+              arbName: doctorDto.arbName || '',
+              displayName: this.createDisplayName(doctorDto.engName, doctorDto.arbName)
+            }));
+          } else {
+            // If response format is unexpected, log warning and return empty array
+            console.warn('Unexpected API response format:', response);
+            return [];
+          }
+        }),
+        catchError(this.handleError)  // If anything goes wrong, handle the error
+      );
+  }
+
+  /**
+   * Helper method to create a user-friendly display name from English and Arabic names
+   */
+  private createDisplayName(engName: string | null, arbName: string | null): string {
+    if (engName && arbName) {
+      // If both names exist, show: "English Name (Arabic Name)"
+      return `${engName} (${arbName})`;
+    } else if (engName) {
+      // If only English name exists
+      return engName;
+    } else if (arbName) {
+      // If only Arabic name exists
+      return arbName;
+    } else {
+      // If neither name exists (shouldn't happen but good to handle)
+      return 'Unknown Doctor';
+    }
+  }
+
+  /**
+   * Method to submit a sick leave request to the server
+   * Takes a SickLeaveRequest object and returns the server's response
+   */
+  submitSickLeaveRequest(request: SickLeaveRequest): Observable<SickLeaveResponse> {
+    // Create HTTP headers for the request
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'  // Tell server we're sending JSON data
+    });
+
+    // Add patient ID to the request (get it from browser's local storage)
+    const requestWithPatient = {
+      ...request,  // Copy all properties from the original request
+      patientId: parseInt(localStorage.getItem('patientId') || '0', 10)  // Add patient ID
     };
 
+    console.log('Submitting sick leave request:', requestWithPatient); // Debug log
+
+    // Make HTTP POST request to submit the sick leave request
+    return this.http.post<SickLeaveResponse>(this.sickLeaveApiUrl, requestWithPatient, { headers })
+      .pipe(
+        catchError(this.handleError)  // Handle any errors that occur
+      );
+  }
+
+  /**
+   * Method to get a patient's sick leave history
+   * Takes a patient ID and returns all their previous sick leave requests
+   */
+  getSickLeaveHistory(patientId: number): Observable<SickLeaveResponse[]> {
+    // Create HTTP headers
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'
     });
 
-    return this.http.post(this.API_URL, apiRequest, { headers }).pipe(
-      map((response: any) => {
-        return {
-          success: true,
-          message: 'Sick leave request submitted successfully',
-          requestId: apiRequest.trnCodeCol,
-          data: response
-        };
-      }),
-      catchError((error) => {
-        console.error('API Error:', error);
-        return of({
-          success: false,
-          message: 'Failed to submit sick leave request',
-          error: error.message
-        });
-      })
-    );
-  }
-
-  /* Get sick leave request history */
-  getSickLeaveHistory(): Observable<SickLeaveRequest[]> {
-    // TODO: Implement actual API call
-    return of([]);
-  }
-
-  /* Validate sick leave dates*/
-  validateDates(startDate: string, endDate: string): { isValid: boolean; error?: string } {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const today = new Date();
-
-    if (start > end) {
-      return { isValid: false, error: 'Start date cannot be after end date' };
-    }
-
-    if (start < today) {
-      return { isValid: false, error: 'Start date cannot be in the past' };
-    }
-
-    return { isValid: true };
-  }
-
-  private generateRequestId(): string {
-    return 'SL' + Date.now().toString();
-  }
-
-  private generateTransactionCode(): string {
-    return Date.now().toString();
+    // Make HTTP GET request to get patient's sick leave history
+    // We add the patient ID to the URL: /api/SickLeave/123
+    return this.http.get<SickLeaveResponse[]>(`${this.sickLeaveApiUrl}/${patientId}`, { headers })
+      .pipe(
+        catchError(this.handleError)  // Handle any errors
+      );
   }
 
   /**
-   * Get user profile data (placeholder - should be implemented based on your user service)
-   * @returns Observable of user profile
+   * Private method to handle HTTP errors in a user-friendly way
+   * This method converts technical error messages into messages users can understand
    */
-  getUserProfile(): Observable<any> {
-    // TODO: Replace with actual user profile API call
-    return of({
-      IdNumber: '1132006642',
-      FirstName: 'رائد',
-      LastName: 'الخطاف',
-      WorkLocation: 'شركة كواسب للمقاولات',
-      JobTitle: 'مدخل بيانات',
-      DOB: '12/12/2005',
-      MobileNO: '549933229',
-      Lang: 'ar'
-    });
-  }
+  private handleError = (error: HttpErrorResponse) => {
+    let errorMessage = 'An unknown error occurred!';  // Default error message
+    
+    // Check what type of error occurred
+    if (error.error instanceof ErrorEvent) {
+      // Client-side error (like no internet connection)
+      errorMessage = `Error: ${error.error.message}`;
+    } else {
+      // Server-side error (the API returned an error status code)
+      switch (error.status) {
+        case 0:
+          errorMessage = 'Unable to connect to the server. Please check your internet connection.';
+          break;
+        case 400:
+          errorMessage = 'Bad request. Please check your input data.';
+          break;
+        case 401:
+          errorMessage = 'Unauthorized. Please log in again.';
+          break;
+        case 403:
+          errorMessage = 'Access denied. You do not have permission to perform this action.';
+          break;
+        case 404:
+          errorMessage = 'The requested resource was not found.';
+          break;
+        case 500:
+          errorMessage = 'Internal server error. Please try again later.';
+          break;
+        default:
+          errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
+      }
+    }
+    
+    // Log the full error details to the browser console for debugging
+    console.error('API Error:', error);
+    // Return the user-friendly error message
+    return throwError(() => errorMessage);
+  };
 }
