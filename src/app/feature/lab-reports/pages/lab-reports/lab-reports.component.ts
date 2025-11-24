@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { TranslationService } from '../../../core/services/translation.service';
-import { ReportsService } from '../../../core/services/reports.service';
+import { TranslationService } from '../../../../core/services/translation.service';
+import { ReportsService } from '../../../../core/services/reports.service';
 import { format } from 'date-fns';
 
 @Component({

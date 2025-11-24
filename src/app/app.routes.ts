@@ -7,9 +7,9 @@ import { AppointmentSummaryComponent } from './components/appointment-summary/ap
 import { SelectApproachComponent } from './components/select-approach/select-approach.component';
 import { DashboardComponent } from './feature/pages/dashboard/dashboard.component';
 import { BookAnAppointmentComponent } from './feature/book-appointment/pages/book-an-appointment/book-an-appointment.component';
-import { ReportsCategoryComponent } from './feature/pages/reports-category/reports-category.component';
-import { LabReportsComponent } from './feature/pages/lab-reports/lab-reports.component';
-import { RadiologyReportsComponent } from './feature/pages/radiology-reports/radiology-reports.component';
+import { LabReportsComponent } from './feature/lab-reports/pages/lab-reports/lab-reports.component';
+import { RadiologyReportsComponent } from './feature/radiology-reports/pages/radiology-reports/radiology-reports.component';
+import { ReportsCategoryComponent } from './feature/reports-category/pages/reports-category/reports-category.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },

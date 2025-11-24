@@ -56,7 +56,7 @@ export class DashboardComponent implements OnInit {
     if (redirectTo !== '/dashboard') this.router.navigate([redirectTo]);
   }
 
-  goToMedicalApprovals() { this.navigateWithAuth('/medicalapprovals'); }
+  goToMedicalApprovals()  { this.navigateWithAuth('/medicalapprovals'); }
   goToSickLeave()         { this.navigateWithAuth('/SickLeave'); }
   goToMedicalReports()    { this.navigateWithAuth('/medicalreports'); }
   goToInvoices()          { this.navigateWithAuth('/invoices'); }

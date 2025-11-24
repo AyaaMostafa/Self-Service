@@ -27,9 +27,12 @@
           <label>{{ 'PRESCRIPTIONS_FORM.TO_DATE' | translate }}</label>
           <input type="date" name="toDate" [(ngModel)]="model.toDate" required class="form-control" />
         </div>
-        <div class="form-field">
-          <button type="submit" [disabled]="isLoading" class="submit-btn back-btn">
+        <div class="form-field form-actions">
+          <button type="submit" [disabled]="isLoading" class="submit-btn">
             {{ 'PRESCRIPTIONS_FORM.SEARCH' | translate }}
+          </button>
+          <button type="button" (click)="sendWebhook()" [disabled]="isLoading" class="send-btn">
+            {{ 'PRESCRIPTIONS.SEND_REPORT' | translate }}
           </button>
         </div>
       </div>

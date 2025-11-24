@@ -17,7 +17,6 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  text-align: right;
   margin-bottom: 6px;
 }
 
@@ -80,12 +79,15 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  text-align: right;
   margin-bottom: 6px;
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Alignment based on document or footer direction */
+.app-footer[dir="rtl"] .footer-content { text-align: right; }
+.app-footer[dir="ltr"] .footer-content { text-align: left; }
 
 .footer-text {
   flex: 1;

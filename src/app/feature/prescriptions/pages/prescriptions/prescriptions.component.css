@@ -187,6 +187,29 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.send-btn {
+  background: #10b981;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.send-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .loading-text,
 .no-results {
   margin-top: 12px;

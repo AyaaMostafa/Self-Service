@@ -1,4 +1,3 @@
-// src/app/services/auth.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
@@ -9,6 +8,8 @@ import { ConfigService } from './config.service';
   providedIn: 'root'
 })
 export class AuthService {
+  private apiUrl = 'https://localhost:7291/api/Authorization';
+
   private _isLoggedIn$ = new BehaviorSubject<boolean>(false);
   isLoggedIn$ = this._isLoggedIn$.asObservable();
 
@@ -30,12 +31,12 @@ export class AuthService {
   requestOtp(identityNo: string, telephone: string): Observable<any> {
     const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
 
-    return this.http.post<any>(this.config.getAuthEndpoint('login'), body).pipe(
+    return this.http.post<any>(`${this.apiUrl}/Login`, body).pipe(
       tap(res => {
         const otpRef = res?.data?.data?.otP_Ref;
         if (otpRef) {
           console.log('=====================================');
-          console.log('OTP وصل يا بطل!');
+          console.log('OTP وصل يا بطل! (Web API)');
           console.log('الكود هو:', otpRef);
           console.log('=====================================');
         }
@@ -55,7 +56,7 @@ export class AuthService {
       otP: otp.trim()
     };
 
-    return this.http.post<any>(this.config.getAuthEndpoint('verifyOtp'), body).pipe(
+    return this.http.post<any>(`${this.apiUrl}/VerifyOtp`, body).pipe(
       tap(res => {
         const data = res.data.data;
         localStorage.setItem('accessToken', data.token);
@@ -68,7 +69,7 @@ export class AuthService {
         localStorage.setItem('phone', data.patient.telephone);
 
         this._isLoggedIn$.next(true);
-        console.log('تم تسجيل الدخول بنجاح!');
+        console.log('تم تسجيل الدخول بنجاح عبر Web API!');
       }),
       catchError(err => {
         console.error('فشل التحقق من OTP:', err);
@@ -88,6 +89,7 @@ export class AuthService {
       tap(res => {
         localStorage.setItem('accessToken', res.data.accessToken);
         localStorage.setItem('refreshToken', res.data.refreshToken);
+        console.log('تم تجديد التوكن بنجاح');
       }),
       catchError(err => {
         this.logout();

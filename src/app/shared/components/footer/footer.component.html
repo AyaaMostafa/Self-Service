@@ -1,15 +1,15 @@
-<footer class="app-footer" dir="rtl">
+<footer class="app-footer" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
   <div class="footer-content">
     <div class="footer-text">
-      <h3>{{ 'مجموعة ريمين الطبية' | translate }}</h3>
-      <p>{{ 'نلتزم بتقديم أفضل الخدمات الطبية المتكاملة لراحتكم وصحتكم.' | translate }}</p>
+      <h3>{{ 'FOOTER.TITLE' | translate }}</h3>
+      <p>{{ 'FOOTER.SUBTITLE' | translate }}</p>
     </div>
     <div class="footer-qr">
       <img src="assets/qr-code.png" alt="QR Code" />
-      <p>{{ 'امسح الكود للوصول إلى تطبيقنا بسهولة' | translate }}</p>
+      <p>{{ 'FOOTER.SCAN_CODE' | translate }}</p>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2025 {{ 'مجموعة ريمين الطبية' | translate }} - {{ 'جميع الحقوق محفوظة' | translate }}</p>
+    <p>{{ 'FOOTER.COPYRIGHT' | translate }}</p>
   </div>
 </footer>

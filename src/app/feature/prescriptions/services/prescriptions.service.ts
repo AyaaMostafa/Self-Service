@@ -29,4 +29,19 @@ export class PrescriptionsService {
       })
     );
   }
+
+  /**
+   * Send a webhook report to the external automation URL.
+   * Payload should match the remote schema expected by the webhook consumer.
+   */
+  sendWebhookReport(payload: any): Observable<any> {
+    const url = 'https://automation.rsys.life/webhook-test/report';
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(url, payload, { headers }).pipe(
+      catchError(err => {
+        console.error('Webhook POST error', err);
+        return of({ error: true, details: err });
+      })
+    );
+  }
 }

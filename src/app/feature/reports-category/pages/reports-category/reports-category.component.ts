@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { TranslationService } from '../../../core/services/translation.service';
-import { CarouselComponent } from '../../../core/components/carousel/carousel.component';
+import { TranslationService } from '../../../../core/services/translation.service';
+import { CarouselComponent } from '../../../../core/components/carousel/carousel.component';
 
 @Component({
   selector: 'app-reports-category',
