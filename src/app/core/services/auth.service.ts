@@ -8,8 +8,6 @@ import { ConfigService } from './config.service';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://appointment.rsys.life:85/api/Authorization';
-
   private _isLoggedIn$ = new BehaviorSubject<boolean>(false);
   isLoggedIn$ = this._isLoggedIn$.asObservable();
 
@@ -31,7 +29,7 @@ export class AuthService {
   requestOtp(identityNo: string, telephone: string): Observable<any> {
     const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
 
-    return this.http.post<any>(`${this.apiUrl}/Login`, body).pipe(
+    return this.http.post<any>(this.config.getAuthEndpoint('loginWeb'), body).pipe(
       tap(res => {
         const otpRef = res?.data?.data?.otP_Ref;
         if (otpRef) {
@@ -56,7 +54,7 @@ export class AuthService {
       otP: otp.trim()
     };
 
-    return this.http.post<any>(`${this.apiUrl}/VerifyOtp`, body).pipe(
+    return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
       tap(res => {
         const data = res.data.data;
         localStorage.setItem('accessToken', data.token);

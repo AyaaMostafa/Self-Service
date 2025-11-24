@@ -12,10 +12,10 @@ export class ConfigService {
 
   // API URLs with defaults
   readonly auth = {
-    baseUrl: environment.AUTH_API_URL || 'http://appointment.rsys.life:85/api/Authorization',
+    baseUrl: environment.AUTH_API_URL || 'http://appointment.rsys.life:85/api/AuthorizationForWeb',
     endpoints: {
-      login: 'Login',
-      verifyOtp: 'VerifyOtp',
+      loginWeb: 'LoginWeb',
+      VerifyOtpWeb: 'VerifyOtpWeb',
       refreshToken: 'RefreshToken'
     }
   };
