@@ -56,15 +56,33 @@ export class AuthService {
 
     return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
       tap(res => {
+        console.log('✅ Login successful, storing tokens...');
+        console.log('🔍 Full response data:', res);
         const data = res.data.data;
-        localStorage.setItem('accessToken', data.token);
+        const token = data.token;
+        
+        console.log('💾 Storing authentication data:');
+        console.log('  - Token length:', token?.length);
+        console.log('  - Token preview:', token?.substring(0, 50) + '...');
+        
+        localStorage.clear(); // Clear any old data
+        localStorage.setItem('accessToken', token);
         localStorage.setItem('refreshToken', data.refreshToken);
         localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('userNameAR', data.patient.nameAR || 'المستخدم');
         localStorage.setItem('userNameEN', data.patient.nameEN || 'User');
-        localStorage.setItem('userName', data.patient.nameAR || data.patient.nameEN || 'المستخدم');
-        localStorage.setItem('nationalId', data.patient.identityNo);
+        localStorage.setItem('identityNo', data.patient.identityNo);
         localStorage.setItem('phone', data.patient.telephone);
+        localStorage.setItem('dob', data.patient.dob);
+
+        console.log('✅ All data stored in localStorage:');
+        console.log('  - Keys:', Object.keys(localStorage));
+        
+        // Verify storage
+        const storedToken = localStorage.getItem('accessToken');
+        const storedFlag = localStorage.getItem('isLoggedIn');
+        console.log('🔍 Verification - Token stored:', !!storedToken);
+        console.log('🔍 Verification - Login flag:', storedFlag);
 
         this._isLoggedIn$.next(true);
         console.log('تم تسجيل الدخول بنجاح عبر Web API!');

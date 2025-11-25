@@ -41,19 +41,37 @@ export class DashboardComponent implements OnInit {
   }
 
   navigateWithAuth(route: string): void {
-    if (localStorage.getItem('isLoggedIn') === 'true') {
+    console.log('🎯 Navigation requested to:', route);
+    
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const hasToken = !!localStorage.getItem('accessToken');
+    
+    console.log('🔍 Auth Check for navigation:');
+    console.log('  - isLoggedIn:', isLoggedIn);
+    console.log('  - hasToken:', hasToken);
+    
+    if (isLoggedIn && hasToken) {
+      console.log('✅ User is authenticated, navigating to:', route);
       this.router.navigate([route]);
     } else {
-      this.router.navigate(['/dashboard'], { state: { redirectTo: route } });
+      console.log('❌ User not authenticated, showing login modal');
+      localStorage.setItem('pendingRoute', route); // Store the intended route
       this.showLoginModal = true;
     }
   }
 
   onLoginSuccess(): void {
+    console.log('🎉 Login successful, updating auth status');
     this.checkLoginStatus();
     this.showLoginModal = false;
-    const redirectTo = history.state.redirectTo || '/dashboard';
-    if (redirectTo !== '/dashboard') this.router.navigate([redirectTo]);
+    
+    // Check for pending route navigation
+    const pendingRoute = localStorage.getItem('pendingRoute');
+    if (pendingRoute) {
+      console.log('📍 Navigating to pending route:', pendingRoute);
+      localStorage.removeItem('pendingRoute'); // Clean up
+      this.router.navigate([pendingRoute]);
+    }
   }
 
   goToMedicalApprovals()  { this.navigateWithAuth('/medicalapprovals'); }

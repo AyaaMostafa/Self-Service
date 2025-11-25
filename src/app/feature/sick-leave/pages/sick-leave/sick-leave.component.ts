@@ -190,11 +190,22 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
         doctorName: formValue.doctorName,
       };
 
-      setTimeout(() => {
-        this.isGeneratingPdf = false;
-        this.successMessage = 'PDF generated successfully! Check your downloads folder.';
-        console.log('PDF generated for sick leave request:', request);
-      }, 2000);
+      // Call webhook API with Type "1" for PDF
+      this.sickLeaveService.callSickLeaveWebhook(request, '1')
+        .pipe(
+          takeUntil(this.destroy$),
+          finalize(() => this.isGeneratingPdf = false)
+        )
+        .subscribe({
+          next: (response) => {
+            this.successMessage = 'PDF request sent successfully! Check your downloads folder.';
+            console.log('PDF webhook response:', response);
+          },
+          error: (error) => {
+            console.error('Error calling PDF webhook:', error);
+            this.errorMessage = 'Failed to generate PDF. Please try again.';
+          }
+        });
     } else {
       this.markFormGroupTouched();
     }
@@ -215,12 +226,23 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
         doctorName: formValue.doctorName,
       };
 
-      setTimeout(() => {
-        this.isSendingToSeha = false;
-        this.successMessage = 'Sick leave request sent to SEHA successfully! Reference ID: SL' + Date.now();
-        this.sickLeaveForm.reset();
-        console.log('Sick leave request sent to SEHA:', request);
-      }, 3000);
+      // Call webhook API with Type "2" for Sehaty
+      this.sickLeaveService.callSickLeaveWebhook(request, '2')
+        .pipe(
+          takeUntil(this.destroy$),
+          finalize(() => this.isSendingToSeha = false)
+        )
+        .subscribe({
+          next: (response) => {
+            this.successMessage = 'Sick leave request sent to SEHA successfully! Reference ID: SL' + Date.now();
+            this.sickLeaveForm.reset();
+            console.log('SEHA webhook response:', response);
+          },
+          error: (error) => {
+            console.error('Error calling SEHA webhook:', error);
+            this.errorMessage = 'Failed to send to SEHA. Please try again.';
+          }
+        });
     } else {
       this.markFormGroupTouched();
     }

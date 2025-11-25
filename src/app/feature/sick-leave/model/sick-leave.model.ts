@@ -36,3 +36,17 @@ export interface SickLeaveResponse {
   status: string;     // Current status ("pending", "approved", "rejected")
   createdDate: string; // When the request was created
 }
+
+// Interface for the external webhook request payload
+export interface WebhookSickLeaveRequest {
+  IdNumber: string;        // Patient's national/identity number
+  FirstName: string;       // Patient's first name
+  LastName: string;        // Patient's last name
+  WorkLocation: string;    // Patient's work location
+  JobTitle: string;        // Patient's job title
+  Type: string;           // "1" for PDF, "2" for Sehaty
+  DOB: string;            // Date of birth in MM/dd/yyyy format
+  MobileNO: string;       // Mobile number
+  Lang: string;           // Language code ("ar" or "en")
+  trnCodeCol: string;     // Transaction code
+}

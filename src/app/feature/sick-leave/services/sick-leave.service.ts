@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';  // Makes this class available for d
 import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';  // For making API calls
 import { Observable, throwError } from 'rxjs';  // For handling asynchronous operations
 import { catchError, map, retry } from 'rxjs/operators';  // For processing API responses
-import { SickLeaveRequest, SickLeaveResponse, Doctor } from '../model/sick-leave.model';  // Our data models
+import { SickLeaveRequest, SickLeaveResponse, Doctor, WebhookSickLeaveRequest } from '../model/sick-leave.model';  // Our data models
 
 // @Injectable decorator tells Angular this class can be injected into other components
 // providedIn: 'root' means this service is available throughout the entire app
@@ -14,6 +14,7 @@ export class SickLeaveService {
   // Updated API endpoint to use the new GetDoctorsAllNames endpoint that returns DoctorNamesDto
   private doctorsApiUrl = 'http://appointment.rsys.life:85/api/Doctors/GetDoctorsAllNames?appId=1&branchId=0';
   private sickLeaveApiUrl = 'http://appointment.rsys.life:85/api/SickLeave'; // Base URL for sick leave operations
+  private webhookApiUrl = 'https://saautomation.rsys.life/webhook/sickleaverequest'; // External webhook API
 
   // Constructor runs when this service is created
   // We inject HttpClient so we can make API calls
@@ -28,6 +29,9 @@ export class SickLeaveService {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'  // Tell server we're sending/expecting JSON data
     });
+
+    console.log('🚀 Making doctors API call to:', this.doctorsApiUrl);
+    console.log('📝 Note: Authorization header will be added automatically by interceptor');
 
     // Make HTTP GET request to the new doctors API endpoint
     return this.http.get<any[]>(this.doctorsApiUrl, { headers })
@@ -167,4 +171,76 @@ export class SickLeaveService {
     // Return the user-friendly error message
     return throwError(() => errorMessage);
   };
+
+  /**
+   * Method to call the external webhook API for sick leave requests
+   * Takes form data and combines it with user data from localStorage
+   */
+  callSickLeaveWebhook(formData: SickLeaveRequest, type: '1' | '2'): Observable<any> {
+    // Get user data from localStorage
+    const userNameAR = localStorage.getItem('userNameAR') || '';
+    const identityNo = localStorage.getItem('identityNo') || '';
+    const phone = localStorage.getItem('phone') || '';
+    const dob = localStorage.getItem('dob') || '';
+    
+    // Split Arabic name into first and last name
+    const nameParts = userNameAR.split(' ');
+    const firstName = nameParts[0] || userNameAR;
+    const lastName = nameParts.slice(1).join(' ') || '';
+    
+    // Format DOB from YYYY-MM-DD to MM/DD/YYYY if needed
+    let formattedDob = dob;
+    if (dob && dob.includes('-')) {
+      const dobParts = dob.split('-');
+      if (dobParts.length === 3) {
+        formattedDob = `${dobParts[1]}/${dobParts[2]}/${dobParts[0]}`;
+      }
+    }
+    
+    // Generate transaction code
+    const trnCode = Date.now().toString();
+    
+    // Create webhook request payload
+    const webhookRequest: WebhookSickLeaveRequest = {
+      IdNumber: identityNo,
+      FirstName: firstName,
+      LastName: lastName,
+      WorkLocation: 'شركة كواسب للمقاولات', // Default work location
+      JobTitle: 'مدخل بيانات', // Default job title
+      Type: type, // "1" for PDF, "2" for Sehaty
+      DOB: formattedDob,
+      MobileNO: phone,
+      Lang: 'ar', // Default to Arabic
+      trnCodeCol: trnCode
+    };
+    
+    console.log('🚀 Calling webhook API:', this.webhookApiUrl);
+    console.log('📝 Webhook payload:', webhookRequest);
+    
+    // Create headers for the webhook request
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    
+    // Make the webhook API call
+    return this.http.post<any>(this.webhookApiUrl, webhookRequest, { headers })
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
+
+  private getAccessToken(): string {
+    const token = localStorage.getItem('accessToken');
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    
+    console.log('🔍 Auth Status - isLoggedIn:', isLoggedIn);
+    console.log('🔍 Auth Status - token exists:', !!token);
+    console.log('🔍 Auth Status - token preview:', token ? token.substring(0, 30) + '...' : 'null');
+    
+    if (!token) {
+      console.warn('⚠️ No access token found! User might need to login again.');
+    }
+    
+    return token || '';
+  }
 }
