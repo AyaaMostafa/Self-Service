@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil, finalize } from 'rxjs/operators';
 import { SickLeaveService } from '../../services/sick-leave.service';
@@ -33,7 +34,8 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
 
   constructor(
     private fb: FormBuilder,
-    private sickLeaveService: SickLeaveService
+    private sickLeaveService: SickLeaveService,
+    private router: Router
   ) {
     this.sickLeaveForm = this.createForm();
   }
@@ -167,26 +169,23 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Handle card click to open create form
+  // Handle card click to navigate to create request page
   onCardClick(document?: any): void {
-    console.log('📜 Card clicked, opening create form');
+    console.log('📜 Card clicked, navigating to create request page');
     if (document) {
-      console.log('📝 Clicked document:', document);
-    }
-    this.showCreateForm = true;
-    
-    // Load doctors if not already loaded
-    if (this.doctors.length === 0) {
-      this.loadDoctors();
+      console.log('📝 Document data:', document);
+      // Store document data in sessionStorage
+      sessionStorage.setItem('selectedDocument', JSON.stringify(document));
     }
     
-    // Scroll to form
-    setTimeout(() => {
-      const formElement = document.querySelector('.create-form-card');
-      if (formElement) {
-        formElement.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
+    // Navigate to create request page (note: route is case-sensitive - SickLeave not sick-leave)
+    this.router.navigate(['/SickLeave/create']);
+    console.log('🚀 Navigation triggered to /SickLeave/create');
+  }
+
+  // Navigate back to dashboard
+  goBack(): void {
+    this.router.navigate(['/dashboard']);
   }
 
   // Manual retry method for debugging
