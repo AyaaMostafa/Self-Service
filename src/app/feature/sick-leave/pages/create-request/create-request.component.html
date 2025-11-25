@@ -1,0 +1,169 @@
+<div class="create-request-container">
+  <div class="card">
+    <div class="card-header">
+      <button class="back-button" (click)="goBack()">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+      <h2 class="card-title">إنشاء طلب إجازة مرضية</h2>
+      <p class="card-description">املأ البيانات المطلوبة وحدد نوع الإرسال</p>
+    </div>
+
+    <div class="card-body">
+      <!-- Error message -->
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Success message -->
+      <div *ngIf="successMessage" class="alert alert-success">
+        <i class="fas fa-check-circle"></i>
+        {{ successMessage }}
+      </div>
+
+      <form [formGroup]="requestForm" class="request-form">
+        <!-- Document Information (if available) -->
+        <div class="document-info" *ngIf="selectedDocument">
+          <h3>معلومات الإجازة المرضية</h3>
+          <div class="info-row">
+            <div class="info-field">
+              <label>رمز المعاملة:</label>
+              <input type="text" formControlName="trnCodeCol" class="form-control" readonly>
+            </div>
+            <div class="info-field">
+              <label>تاريخ التسجيل:</label>
+              <input type="text" formControlName="regDate" class="form-control" readonly>
+            </div>
+          </div>
+        </div>
+
+        <h3>البيانات الشخصية</h3>
+        
+        <!-- ID Number -->
+        <div class="form-group">
+          <label for="idNumber">رقم الهوية <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="idNumber" 
+            formControlName="idNumber"
+            class="form-control"
+            readonly>
+        </div>
+
+        <!-- First Name -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">الاسم الأول <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="firstName" 
+              formControlName="firstName"
+              class="form-control"
+              readonly>
+          </div>
+
+          <!-- Last Name -->
+          <div class="form-group">
+            <label for="lastName">اسم العائلة <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="lastName" 
+              formControlName="lastName"
+              class="form-control"
+              readonly>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">رقم الجوال <span class="required">*</span></label>
+          <input 
+            type="tel" 
+            id="phone" 
+            formControlName="phone"
+            class="form-control"
+            readonly>
+        </div>
+
+        <h3>معلومات إضافية</h3>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+          <label for="dob">تاريخ الميلاد <span class="required">*</span></label>
+          <input 
+            type="date" 
+            id="dob" 
+            formControlName="dob"
+            class="form-control"
+            [class.is-invalid]="requestForm.get('dob')?.invalid && requestForm.get('dob')?.touched">
+          <div class="invalid-feedback" *ngIf="requestForm.get('dob')?.invalid && requestForm.get('dob')?.touched">
+            تاريخ الميلاد مطلوب
+          </div>
+        </div>
+
+        <!-- Job Title and Work Location -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobTitle">المسمى الوظيفي <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="jobTitle" 
+              formControlName="jobTitle"
+              class="form-control"
+              placeholder="مثال: مدخل بيانات"
+              [class.is-invalid]="requestForm.get('jobTitle')?.invalid && requestForm.get('jobTitle')?.touched">
+            <div class="invalid-feedback" *ngIf="requestForm.get('jobTitle')?.invalid && requestForm.get('jobTitle')?.touched">
+              المسمى الوظيفي مطلوب
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="workLocation">مكان العمل <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="workLocation" 
+              formControlName="workLocation"
+              class="form-control"
+              placeholder="مثال: شركة كواسب للمقاولات"
+              [class.is-invalid]="requestForm.get('workLocation')?.invalid && requestForm.get('workLocation')?.touched">
+            <div class="invalid-feedback" *ngIf="requestForm.get('workLocation')?.invalid && requestForm.get('workLocation')?.touched">
+              مكان العمل مطلوب
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button 
+            type="button" 
+            class="btn btn-primary"
+            (click)="onSubmitPDF()"
+            [disabled]="isSubmittingPdf || isSubmittingSeha">
+            <i class="fas fa-file-pdf" style="margin-left: 8px;"></i>
+            <span *ngIf="!isSubmittingPdf">إرسال كـ PDF</span>
+            <span *ngIf="isSubmittingPdf">جاري الإرسال...</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="btn btn-success"
+            (click)="onSubmitSeha()"
+            [disabled]="isSubmittingPdf || isSubmittingSeha">
+            <i class="fas fa-hospital" style="margin-left: 8px;"></i>
+            <span *ngIf="!isSubmittingSeha">إرسال إلى صحة</span>
+            <span *ngIf="isSubmittingSeha">جاري الإرسال...</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            (click)="goBack()"
+            [disabled]="isSubmittingPdf || isSubmittingSeha">
+            <i class="fas fa-times" style="margin-left: 8px;"></i>
+            إلغاء
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

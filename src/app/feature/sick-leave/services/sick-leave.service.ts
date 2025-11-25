@@ -174,6 +174,26 @@ export class SickLeaveService {
   };
 
   /**
+   * Method to call the external webhook API with custom form data
+   * Takes a complete webhook request object built from the form
+   */
+  callSickLeaveWebhookWithData(webhookRequest: WebhookSickLeaveRequest): Observable<any> {
+    console.log('🚀 Calling webhook API:', this.webhookApiUrl);
+    console.log('📝 Webhook payload:', webhookRequest);
+    
+    // Create headers for the webhook request
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    
+    // Make the webhook API call
+    return this.http.post<any>(this.webhookApiUrl, webhookRequest, { headers })
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
+
+  /**
    * Method to call the external webhook API for sick leave requests
    * Takes form data and combines it with user data from localStorage
    */
@@ -243,25 +263,23 @@ export class SickLeaveService {
       return throwError(() => new Error('Patient file number not found. Please login again.'));
     }
     
-    // Clean the fileNum value
-    const cleanFileNum = fileNum.trim();
+    const patientMrnToSend = fileNum.trim();
     
-    // Create request payload using fileNum directly as patientMrn
+    // Create request payload using fileNum from localStorage
     const requestPayload: MedicalDocumentRequest = {
-      patientMrn: cleanFileNum,
+      patientMrn: patientMrnToSend,
       documentType: 'SICKLEAVE'
     };
     
     console.log('🚀 Calling medical documents API:', this.medicalDocumentApiUrl);
     console.log('📝 Request payload:', JSON.stringify(requestPayload, null, 2));
-    console.log('🔍 Type of patientMrn:', typeof cleanFileNum);
-    console.log('🔍 Length of patientMrn:', cleanFileNum.length);
-    console.log('🔍 patientMrn bytes:', Array.from(cleanFileNum).map(c => c.charCodeAt(0)));
+    console.log('🔍 Type of patientMrn:', typeof patientMrnToSend);
+    console.log('🔍 Length of patientMrn:', patientMrnToSend.length);
     console.log('📋 fileNum from localStorage:', `"${fileNum}"`);
-    console.log('🎯 patientMrn being sent:', `"${cleanFileNum}"`);
+    console.log('🎯 patientMrn being sent:', `"${patientMrnToSend}"`);
     
     // Check if patientMrn contains any special characters
-    const hasSpecialChars = /[^a-zA-Z0-9]/.test(cleanFileNum);
+    const hasSpecialChars = /[^a-zA-Z0-9]/.test(patientMrnToSend);
     console.log('⚠️ Has special characters:', hasSpecialChars);
     
     // Use the exact authorization header that works in Postman
