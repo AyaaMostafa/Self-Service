@@ -1,9 +1,10 @@
 <div class="reports-page">
   <div class="reports-container">
     <div class="card">
+
       <div class="card-header">
         <h2 class="card-title">
-          {{ 'REPORTS.LAB.TITLE' | translate }}
+          {{ 'REPORTS.RADIOLOGY.TITLE' | translate }}
         </h2>
         <p class="patient-name">
           {{ 'REPORTS.PATIENT_NAME' | translate:{name: patientName} }}
@@ -11,61 +12,71 @@
       </div>
 
       <div class="card-body">
-        <div class="date-range-filter">
-          <div class="date-group">
-            <label>{{ 'REPORTS.FROM_DATE' | translate }}</label>
-            <input type="date" class="date-input" [(ngModel)]="fromDate" (change)="onDateRangeChange()" />
+
+        <div class="simple-date-filter">
+          <div class="date-input-wrapper">
+            <input
+              type="date"
+              [(ngModel)]="fromDate"
+              (change)="onDateRangeChange()"
+              class="simple-date-input"
+            />
+<span class="date-label">{{ 'REPORTS.FROM' | translate }}</span>
           </div>
 
-          <div class="date-group">
-            <label>{{ 'REPORTS.TO_DATE' | translate }}</label>
-            <input type="date" class="date-input" [(ngModel)]="toDate" [min]="fromDate" (change)="onDateRangeChange()" />
+          <div class="date-input-wrapper">
+            <input
+              type="date"
+              [(ngModel)]="toDate"
+              [min]="fromDate"
+              (change)="onDateRangeChange()"
+              class="simple-date-input"
+            />
+<span class="date-label">{{ 'REPORTS.TO' | translate }}</span>
           </div>
 
-          <div class="filter-actions">
-            <button class="btn-today" (click)="loadToday()">
-              {{ 'REPORTS.TODAY' | translate }}
-            </button>
-            <button class="btn-search" (click)="searchByRange()" [disabled]="!isValidRange">
-              <i class="fas fa-search" style="margin-left: 8px;"></i>
-              {{ 'REPORTS.SEARCH' | translate }}
-            </button>
-          </div>
+         <button class="btn-today-small" (click)="loadToday()">{{ 'REPORTS.TODAY' | translate }}</button>
+
         </div>
 
-        <table class="reports-table" *ngIf="reports.length > 0">
+        <div *ngIf="isLoading" class="loading">
+          <div class="spinner"></div>
+          <p>جاري تحميل تقارير الأشعة...</p>
+        </div>
+
+        <table class="reports-table" *ngIf="reports.length > 0 && !isLoading">
           <thead>
             <tr>
-              <th>{{ 'REPORTS.TYPE' | translate }}</th>
-              <th>{{ 'REPORTS.DATE' | translate }}</th>
-              <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
-              <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
+              <th>نوع الأشعة</th>
+              <th>التاريخ</th>
+              <th>الطبيب</th>
+              <th>تحميل</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let r of reports">
               <td>
                 {{ currentLang === 'ar'
-                  ? (r.transDtl[0]?.serviceArbName || 'تحليل مخبري')
-                  : (r.transDtl[0]?.serviceEngName || 'Lab Test') }}
+                  ? (r.transDtl[0]?.serviceArbName || 'أشعة')
+                  : (r.transDtl[0]?.serviceEngName || 'Radiology') }}
               </td>
               <td>{{ r.transDate.split('T')[0] | date:'dd MMMM yyyy' }}</td>
               <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
               <td>
                 <button class="btn-download" (click)="downloadReport(r)">
-                  <i class="fas fa-download" style="margin-left: 6px;"></i>
-                  {{ 'REPORTS.DOWNLOAD' | translate }}
+                  <i class="fas fa-download"></i>
                 </button>
               </td>
             </tr>
           </tbody>
         </table>
 
-        <div class="empty-state" *ngIf="reports.length === 0">
-          <i class="fas fa-file-medical"></i>
-          <p>لا توجد تقارير معملية في هذا النطاق الزمني</p>
-          <small>جرب تغيير التواريخ أو اضغط "اليوم"</small>
+        <div class="empty-state" *ngIf="reports.length === 0 && !isLoading">
+          <i class="fas fa-x-ray"></i>
+          <p>لا توجد تقارير أشعة في هذا النطاق الزمني</p>
+          <small>جرب اختيار تاريخ آخر أو اضغط "اليوم"</small>
         </div>
+
       </div>
     </div>
   </div>

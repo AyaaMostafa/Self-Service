@@ -39,7 +39,8 @@
 
     "CHOOSE_TYPE": "Choose Medical Report Type",
     "CHOOSE_TYPE_DESC": "Access your lab test reports or radiology results easily",
-
+      "FROM": "From",
+  "TO": "To",
     "LAB": {
       "TITLE": "Lab Test Reports",
       "DESC": "Blood tests, urine tests, hormones, and vitamins",
