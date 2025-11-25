@@ -1,5 +1,5 @@
 .navbar {
-  background-color: #0f3360;
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
   color: white;
   display: flex;
   justify-content: space-between;
@@ -7,6 +7,7 @@
   padding: 10px 30px;
   border-radius: 0 0 12px 12px;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(59, 109, 166, 0.3);
 }
 
 /* ---------- Logo ---------- */
@@ -57,14 +58,17 @@
 }
 
 .btn:hover {
-  background-color: #fff;
-  color: #0f3360;
+  background-color: #29CAD2;
+  color: #3B6DA6;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(41, 202, 210, 0.3);
 }
 
 .btn.active {
-  background-color: #fff;
-  color: #0f3360;
+  background-color: #29CAD2;
+  color: #3B6DA6;
   font-weight: bold;
+  box-shadow: 0 4px 10px rgba(41, 202, 210, 0.3);
 }
 
 /* ---------- RTL & LTR Dynamic Support ---------- */

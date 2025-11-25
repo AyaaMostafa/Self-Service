@@ -9,15 +9,16 @@
 }
 
 .login-card {
-  background: #fff;
+  background: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 40px rgba(59, 109, 166, 0.12);
   padding: 60px 50px;
   width: 900px;
   width: 800px;
   text-align: center;
   font-family: "Cairo", sans-serif;
   transition: all 0.3s ease;
+  border: 1px solid #E0F4F7;
 }
 
 .login-card:hover {
@@ -65,12 +66,15 @@
 }
 
 .btn.primary {
-  background: #0f3360;
-  color: #fff;
+  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  color: #ffffff;
   height: 80px;
+  font-weight: 600;
 }
 .btn.primary:hover {
-  background: #084298;
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(68, 152, 186, 0.3);
 }
 
 .btn.secondary {

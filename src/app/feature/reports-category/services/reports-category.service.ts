@@ -7,7 +7,6 @@ export class ReportsCategoryService {
   constructor() {}
 
   getCategories(): Observable<ReportsCategory[]> {
-    // Placeholder - adapt to real API
     return of([
       { id: 'L', nameAr: 'تحاليل', nameEn: 'Laboratory' },
       { id: 'R', nameAr: 'أشعة', nameEn: 'Radiology' }

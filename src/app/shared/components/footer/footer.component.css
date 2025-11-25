@@ -3,13 +3,14 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+  background: linear-gradient(90deg, #3B6DA6 0%, #4498BA 100%);
+  border-top: 3px solid #29CAD2;
   padding: 0px 20px 0px;
   text-align: center;
   font-family: 'Tajawal', sans-serif;
-  color: #1f2937;
+  color: #FFFFFF;
   z-index: 1000;
+  box-shadow: 0 -4px 15px rgba(41, 202, 210, 0.2);
 }
 
 .footer-content {
@@ -26,14 +27,14 @@
 }
 
 .footer-text h3 {
-  color: #003366;
+  color: #29CAD2;
   font-size: 1rem;
   margin: 0 0 4px;
   font-weight: 700;
 }
 
 .footer-text p {
-  color: #6b7280;
+  color: #E8F4F8;
   font-size: 0.85rem;
   margin: 0;
 }
@@ -51,27 +52,28 @@
 }
 
 .footer-qr p {
-  color: #374151;
+  color: #E8F4F8;
   font-size: 0.8rem;
   margin: 0;
 }
 
 .footer-bottom {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid rgba(41, 202, 210, 0.3);
   padding-top: 4px;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #E8F4F8;
 }
 .app-footer {
   position: relative;
-  background-color: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+  background: linear-gradient(90deg, #3B6DA6 0%, #4498BA 100%);
+  border-top: 3px solid #29CAD2;
   padding: 20px;
   text-align: center;
   font-family: 'Tajawal', sans-serif;
-  color: #1f2937;
+  color: #FFFFFF;
   z-index: 1000;
   margin-top: auto;
+  box-shadow: 0 -4px 15px rgba(41, 202, 210, 0.2);
 }
 
 .footer-content {
@@ -95,14 +97,14 @@
 }
 
 .footer-text h3 {
-  color: #003366;
+  color: #29CAD2;
   font-size: 1rem;
   margin: 0 0 4px;
   font-weight: 700;
 }
 
 .footer-text p {
-  color: #6b7280;
+  color: #E8F4F8;
   font-size: 0.85rem;
   margin: 0;
 }
@@ -120,14 +122,14 @@
 }
 
 .footer-qr p {
-  color: #374151;
+  color: #E8F4F8;
   font-size: 0.8rem;
   margin: 0;
 }
 
 .footer-bottom {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid rgba(41, 202, 210, 0.3);
   padding-top: 4px;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #E8F4F8;
 }
