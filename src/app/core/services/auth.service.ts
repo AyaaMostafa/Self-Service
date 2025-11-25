@@ -135,9 +135,10 @@ export class AuthService {
     localStorage.setItem('userNameAR', data.patient.nameAR || 'المستخدم');
     localStorage.setItem('userNameEN', data.patient.nameEN || 'User');
     localStorage.setItem('userName', data.patient.nameAR || data.patient.nameEN || 'المستخدم');
-    localStorage.setItem('nationalId', data.patient.identityNo);
+    localStorage.setItem('identityNo', data.patient.identityNo);
     localStorage.setItem('phone', data.patient.telephone);
     localStorage.setItem('dob', data.patient.dob);
+    localStorage.setItem('fileNum', data.patient.fileNum);
   }
 
   refreshAccessToken(): Observable<any> {

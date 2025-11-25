@@ -1,11 +1,94 @@
-<!-- Main container for the sick leave form -->
+<!-- Main container for the sick leave page -->
 <div class="sick-leave-container">
-  <!-- Card wrapper to give the form a nice bordered appearance -->
+  <!-- Medical Documents Display Card -->
   <div class="card">
     <!-- Header section with title and description -->
     <div class="card-header">
-      <h2 class="card-title">Sick Leave Request</h2>
-      <p class="card-description">Submit your sick leave request with the required information</p>
+      <h2 class="card-title">إجازات مرضية سابقة</h2>
+      <p class="card-description">عرض الإجازات المرضية المسجلة سابقاً</p>
+    </div>
+    
+    <!-- Main content area of the card -->
+    <div class="card-body">
+      <!-- Loading spinner for documents -->
+      <div *ngIf="isLoadingDocuments" class="loading-container">
+        <div class="spinner"></div>
+        <p>جاري تحميل الإجازات المرضية...</p>
+      </div>
+      
+      <!-- Error message -->
+      <div *ngIf="errorMessage && !isLoadingDocuments" class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ errorMessage }}
+      </div>
+      
+      <!-- Success message -->
+      <div *ngIf="successMessage" class="alert alert-success">
+        <i class="fas fa-check-circle"></i>
+        {{ successMessage }}
+      </div>
+      
+      <!-- Medical Documents Grid -->
+      <div *ngIf="!isLoadingDocuments && medicalDocuments.length > 0" class="documents-grid">
+        <div *ngFor="let document of medicalDocuments" 
+             class="document-card clickable-card"
+             (click)="onCardClick(document)"
+             title="اضغط لإنشاء طلب جديد">
+          <div class="document-header">
+            <i class="fas fa-file-medical"></i>
+            <span class="document-title">إجازة مرضية</span>
+            <i class="fas fa-plus-circle click-icon"></i>
+          </div>
+          <div class="document-content">
+            <div class="document-field">
+              <label>رمز المعاملة:</label>
+              <span>{{ document.trnCodeCol }}</span>
+            </div>
+            <div class="document-field">
+              <label>تاريخ التسجيل:</label>
+              <span>{{ formatDate(document.regDate) }}</span>
+            </div>
+          </div>
+          <div class="card-action-hint">
+            <small>اضغط لإنشاء طلب جديد</small>
+          </div>
+        </div>
+      </div>
+      
+      <!-- No documents message with create option -->
+      <div *ngIf="!isLoadingDocuments && medicalDocuments.length === 0 && !errorMessage" class="no-documents">
+        <i class="fas fa-clipboard-list"></i>
+        <p>لا توجد إجازات مرضية مسجلة</p>
+        <button 
+          type="button" 
+          class="btn btn-primary"
+          (click)="onCardClick()">
+          <i class="fas fa-plus" style="margin-left: 8px;"></i>
+          إنشاء أول طلب إجازة مرضية
+        </button>
+      </div>
+      
+      <!-- Create New Request Button (Alternative method) -->
+      <div class="create-new-section" *ngIf="medicalDocuments.length > 0">
+        <button 
+          type="button" 
+          class="btn btn-secondary create-btn-alt"
+          (click)="toggleCreateForm()"
+          [disabled]="isLoadingDocuments">
+          <i class="fas fa-edit" style="margin-left: 8px;"></i>
+          {{ showCreateForm ? 'إخفاء نموذج الطلب' : 'طريقة أخرى للإنشاء' }}
+        </button>
+        <p class="create-hint">يمكنك أيضًا الضغط على أي بطاقة أعلاه</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New Sick Leave Form (Hidden by default) -->
+  <div *ngIf="showCreateForm" class="card create-form-card">
+    <!-- Header section with title and description -->
+    <div class="card-header">
+      <h2 class="card-title">طلب إجازة مرضية جديد</h2>
+      <p class="card-description">أدخل بيانات طلب الإجازة المرضية المطلوب</p>
     </div>
     
     <!-- Main content area of the card -->
@@ -14,18 +97,6 @@
       <div *ngIf="isLoading" class="loading-container">
         <div class="spinner"></div>
         <p>Loading doctors...</p>
-      </div>
-      
-      <!-- Error message - only shows when errorMessage has content -->
-      <div *ngIf="errorMessage" class="alert alert-danger">
-        <i class="fas fa-exclamation-triangle"></i>
-        {{ errorMessage }}
-      </div>
-      
-      <!-- Success message - only shows when successMessage has content -->
-      <div *ngIf="successMessage" class="alert alert-success">
-        <i class="fas fa-check-circle"></i>
-        {{ successMessage }}
       </div>
       
       <!-- 
