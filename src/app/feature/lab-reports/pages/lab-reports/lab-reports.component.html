@@ -1,49 +1,77 @@
-<div class="invoice-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
-  <div class="invoice-container">
-    <div class="header">
-     
-      <h2>{{ 'REPORTS.LAB.TITLE' | translate }}</h2>
-      <div class="patient-name">
-        {{ 'REPORTS.PATIENT_NAME' | translate:{name: patientName} }}
+<div class="reports-page">
+  <div class="reports-container">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          {{ 'REPORTS.LAB.TITLE' | translate }}
+        </h2>
+        <p class="patient-name">
+          {{ 'REPORTS.PATIENT_NAME' | translate:{name: patientName} }}
+        </p>
       </div>
 
-      <div style="margin: 20px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-        <input
-          type="date"
-          (change)="onDateChange($event)"
-          style="padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px;"
-        />
-        <button class="pay-btn" (click)="clearDate()">
-  {{ 'REPORTS.TODAY' | translate }}
-        </button>
+      <div class="card-body">
+        <div class="date-range-filter">
+          <div class="date-group">
+            <label>{{ 'REPORTS.FROM_DATE' | translate }}</label>
+            <input type="date" class="date-input" [(ngModel)]="fromDate" (change)="onDateRangeChange()" />
+          </div>
+
+          <div class="date-group">
+            <label>{{ 'REPORTS.TO_DATE' | translate }}</label>
+            <input type="date" class="date-input" [(ngModel)]="toDate" [min]="fromDate" (change)="onDateRangeChange()" />
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn-today" (click)="loadToday()">
+              {{ 'REPORTS.TODAY' | translate }}
+            </button>
+            <button class="btn-search" (click)="searchByRange()" [disabled]="!isValidRange">
+              <i class="fas fa-search" style="margin-left: 8px;"></i>
+              {{ 'REPORTS.SEARCH' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="loading-container">
+          <div class="spinner"></div>
+          <p>جاري تحميل التقارير...</p>
+        </div>
+
+        <table class="reports-table" *ngIf="reports.length > 0 && !isLoading">
+          <thead>
+            <tr>
+              <th>{{ 'REPORTS.TYPE' | translate }}</th>
+              <th>{{ 'REPORTS.DATE' | translate }}</th>
+              <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
+              <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reports">
+              <td>
+                {{ currentLang === 'ar'
+                  ? (r.transDtl[0]?.serviceArbName || 'تحليل مخبري')
+                  : (r.transDtl[0]?.serviceEngName || 'Lab Test') }}
+              </td>
+              <td>{{ r.transDate.split('T')[0] | date:'dd MMMM yyyy' }}</td>
+              <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
+              <td>
+                <button class="btn-download" (click)="downloadReport(r)">
+                  <i class="fas fa-download" style="margin-left: 6px;"></i>
+                  {{ 'REPORTS.DOWNLOAD' | translate }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="empty-state" *ngIf="reports.length === 0 && !isLoading">
+          <i class="fas fa-file-medical"></i>
+          <p>لا توجد تقارير معملية في هذا النطاق الزمني</p>
+          <small>جرب تغيير التواريخ أو اضغط "اليوم"</small>
+        </div>
       </div>
-    </div>
-
-    <table class="invoice-table" *ngIf="reports.length > 0">
-      <thead>
-        <tr>
-          <th>{{ 'REPORTS.TYPE' | translate }}</th>
-          <th>{{ 'REPORTS.DATE' | translate }}</th>
-          <th>{{ 'REPORTS.DOCTOR' | translate }}</th>
-          <th>{{ 'REPORTS.ACTIONS' | translate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let r of reports">
-          <td>{{ currentLang === 'ar' ? (r.transDtl[0]?.serviceArbName || 'تحليل') : (r.transDtl[0]?.serviceEngName || 'Test') }}</td>
-          <td>{{ r.transDate.split('T')[0] | date:'dd MMMM yyyy' }}</td>
-          <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
-          <td>
-          <button class="pay-btn" (click)="downloadReport(r)">
-  {{ 'REPORTS.DOWNLOAD' | translate }}
-</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div *ngIf="reports.length === 0" style="text-align:center; padding:50px 20px; color:#666; font-size:15px;">
-      لا توجد تقارير معمل في هذا التاريخ
     </div>
   </div>
 </div>

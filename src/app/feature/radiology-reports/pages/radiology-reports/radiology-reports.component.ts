@@ -1,7 +1,7 @@
-// نفس الكود بالضبط لكن مع 'R'
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { ReportsService } from '../../../../core/services/reports.service';
@@ -10,15 +10,21 @@ import { format } from 'date-fns';
 @Component({
   selector: 'app-radiology-reports',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './radiology-reports.component.html',
   styleUrls: ['./radiology-reports.component.css']
 })
 export class RadiologyReportsComponent implements OnInit {
   currentLang = 'ar';
   reports: any[] = [];
-  today = format(new Date(), 'yyyy-MM-dd');
   patientName = localStorage.getItem('patientName') || 'محمد أحمد';
+
+  // Date Range Properties
+  fromDate: string = '';
+  toDate: string = '';
+  today = format(new Date(), 'yyyy-MM-dd');
+
+  // Loading & UI
   isLoading = false;
 
   constructor(
@@ -33,41 +39,48 @@ export class RadiologyReportsComponent implements OnInit {
     });
   }
 
-    ngOnInit(): void {
-    //this.loadTodayReports();
-    this.reports = [
-  {
-    transDtl: [
-      { serviceArbName: 'تحليل دم', serviceEngName: 'Blood Test' }
-    ],
-    transDate: '2025-11-20T08:00:00',
-    doctorArbName: 'د. علي',
-    doctorEngName: 'Dr. Ali'
-  }
-];
+  ngOnInit(): void {
+    this.loadToday(); // تحميل تقارير اليوم تلقائيًا
   }
 
-  loadTodayReports() {
+  // تحميل تقارير اليوم
+  loadToday() {
+    this.fromDate = this.today;
+    this.toDate = this.today;
     this.fetchReports(this.today, this.today);
-    const input = document.querySelector('input[type="date"]') as HTMLInputElement;
-    if (input) input.value = '';
   }
 
-  onDateChange(event: any) {
-    const date = event.target.value;
-    if (date) this.fetchReports(date, date);
+  // عند تغيير أي تاريخ
+  onDateRangeChange() {
+    if (this.isValidRange) {
+      this.fetchReports(this.fromDate, this.toDate);
+    }
   }
 
-  clearDate() {
-    this.loadTodayReports();
+  searchByRange() {
+    if (this.isValidRange) {
+      this.fetchReports(this.fromDate, this.toDate);
+    }
   }
+
+ get isValidRange(): boolean {
+  if (!this.fromDate || !this.toDate) return false;
+  return this.fromDate <= this.toDate;
+}
 
   private fetchReports(fromDate: string, toDate: string) {
+    this.isLoading = true;
     this.reportsService.getReports('R', fromDate, toDate).subscribe({
       next: (res: any) => {
         this.reports = res.code === 200 && res.data ? res.data : [];
+        this.isLoading = false;
       },
-      error: () => this.reports = []
+      error: (err) => {
+        console.error('Error loading radiology reports:', err);
+        this.reports = [];
+        this.isLoading = false;
+        this.showToast('فشل تحميل التقارير، تأكد من الاتصال', 'warning');
+      }
     });
   }
 
@@ -85,15 +98,21 @@ export class RadiologyReportsComponent implements OnInit {
     toast.innerText = message;
     toast.style.cssText = `
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      background: ${type === 'success' ? '#4caf50' : '#ff9800'};
-      color: white; padding: 20px 40px; border-radius: 12px; font-size: 18px;
-      font-weight: bold; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      animation: fade 3s forwards;
+      background: ${type === 'success' ? '#10b981' : '#f59e0b'};
+      color: white; padding: 20px 50px; border-radius: 16px; font-size: 18px;
+      font-weight: bold; z-index: 9999; box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      animation: fadeInOut 3s forwards; direction: rtl; font-family: 'Cairo', sans-serif;
     `;
     document.body.appendChild(toast);
 
     const style = document.createElement('style');
-    style.innerHTML = `@keyframes fade { 0%,100% {opacity:0; transform:translate(-50%,-60%)} 15%,85% {opacity:1; transform:translate(-50%,-50%)} }`;
+    style.innerHTML = `
+      @keyframes fadeInOut {
+        0% { opacity: 0; transform: translate(-50%, -70%); }
+        15%, 85% { opacity: 1; transform: translate(-50%, -50%); }
+        100% { opacity: 0; transform: translate(-50%, -30%); }
+      }
+    `;
     document.head.appendChild(style);
 
     setTimeout(() => {
@@ -102,5 +121,7 @@ export class RadiologyReportsComponent implements OnInit {
     }, 3000);
   }
 
-  goBack() { this.location.back(); }
+  goBack() {
+    this.location.back();
+  }
 }

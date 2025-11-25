@@ -117,8 +117,8 @@
 
 .category-card p {
   color: #666;
-  font-size: 0.95rem; /* slightly smaller body text */
-  line-height: 1.4;
+  font-size: 0.95rem;
+  line-height: 1.4; 
 }
 
 .category-card:hover {
@@ -131,7 +131,7 @@
 
 .icon-lab {
   background: linear-gradient(135deg, #29CAD2 0%, #3B6DA6 100%);
-} 
+}
 
 @media (max-width: 600px) {
   .container { padding: 20px; }

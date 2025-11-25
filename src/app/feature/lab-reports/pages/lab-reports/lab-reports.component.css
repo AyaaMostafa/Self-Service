@@ -1,98 +1,181 @@
-/* الصفحة العامة */
-.invoice-page {
+.reports-page {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
   background: #f8f9fa;
-  padding: 20px;
-  box-sizing: border-box;
-}
-.invoice-page[dir="rtl"] { direction: rtl; text-align: right; }
-.invoice-page[dir="ltr"] { direction: ltr; text-align: left; }
-
-.invoice-container {
-  background: #ffffff;
-  border-radius: 15px;
-  padding: 30px;
-  width: 100%;
-  max-width: 900px;
-  box-shadow: 0 8px 24px rgba(59, 109, 166, 0.1);
+  padding: 2rem 1rem;
   font-family: "Cairo", sans-serif;
+  direction: rtl;
+}
+
+.reports-container { max-width: 1000px; margin: 0 auto; }
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(59, 109, 166, 0.12);
+  overflow: hidden;
   border: 1px solid #E0F4F7;
 }
 
-.header h2 {
-  color: #000;
-  margin: 0 0 15px 0;
-  font-size: 26px;
-  font-weight: 800;
+.card-header {
+  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%);
+  color: #ffffff;
+  padding: 2.5rem 2rem;
+  text-align: center;
 }
 
-.back-btn {
-  background: #e5e7eb;
+.card-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.patient-name {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  font-weight: 600;
+  margin: 0.75rem 0 0 0;
+}
+
+.card-body { padding: 2rem; }
+
+.date-range-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f0f8ff;
+  border-radius: 16px;
+  border: 2px dashed #a0cfff;
+}
+
+.date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.date-group label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+.date-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #E0F4F7;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #4498BA;
+  box-shadow: 0 0 0 4px rgba(68, 152, 186, 0.15);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-today, .btn-search {
   border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: 12px;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
   cursor: pointer;
-  font-size: 14px;
-  margin-bottom: 10px;
-  transition: background 0.3s;
-  display: inline-flex;
+  transition: all 0.3s ease;
+  display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.back-btn:hover {
-  background: #d1d5db;
-}
-
-.back-btn i {
-  font-size: 16px;
-}
-
-.patient-name {
-  font-size: 18px;
-  color: #2c3e50;
-  margin: 10px 0;
-  font-weight: 600;
-}
-
-.invoice-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-.invoice-table th,
-.invoice-table td {
-  text-align: center;
-  padding: 12px 10px;
-  border-bottom: 1px solid #ddd;
-  font-size: 14px;
-}
-
-.pay-btn {
+.btn-today {
   background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  color: white;
+  box-shadow: 0 4px 12px rgba(68, 152, 186, 0.25);
 }
 
-.pay-btn:hover {
-  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(68, 152, 186, 0.3);
+.btn-today:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(68, 152, 186, 0.35); }
+
+.btn-search {
+  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 109, 166, 0.3);
 }
+
+.btn-search:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(59, 109, 166, 0.4);
+}
+
+.btn-search:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reports-table { width: 100%; border-collapse: separate; border-spacing: 0 12px; margin-top: 1rem; }
+.reports-table thead { background: #f1f8ff; }
+.reports-table th { padding: 1rem 0.5rem; font-weight: 700; color: #2c3e50; font-size: 1.05rem; text-align: center; }
+.reports-table td { background: #fafcff; padding: 1.2rem 0.8rem; text-align: center; border-bottom: 1px solid #e0e7ff; font-size: 0.95rem; }
+.reports-table tbody tr { box-shadow: 0 4px 12px rgba(59, 109, 166, 0.08); border-radius: 12px; transition: all 0.3s ease; }
+.reports-table tbody tr:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(59, 109, 166, 0.15); }
+
+.btn-download {
+  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(68, 152, 186, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-download:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  box-shadow: 0 8px 18px rgba(68, 152, 186, 0.35);
+}
+
+.empty-state { text-align: center; padding: 4rem 2rem; color: #6b7280; }
+.empty-state i { font-size: 4.5rem; color: #d1d5db; margin-bottom: 1.5rem; }
+.empty-state p { font-size: 1.3rem; margin: 1rem 0; font-weight: 600; }
+.empty-state small { color: #9ca3af; font-size: 1rem; }
+
+.loading-container {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #E0F4F7;
+  border-top: 5px solid #4498BA;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 768px) {
-  .invoice-container { padding: 20px; }
-  .header h2 { font-size: 22px; }
-  .invoice-table th,
-  .invoice-table td { font-size: 13px; padding: 8px 6px; }
+  .card-header { padding: 2rem 1.5rem; }
+  .card-title { font-size: 1.6rem; }
+  .date-range-filter { padding: 1.2rem; }
+  .filter-actions { flex-direction: column; }
+  .btn-today, .btn-search { width: 100%; justify-content: center; }
 }
