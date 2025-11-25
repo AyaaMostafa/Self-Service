@@ -183,6 +183,11 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
     console.log('🚀 Navigation triggered to /SickLeave/create');
   }
 
+  // Navigate back to dashboard
+  goBack(): void {
+    this.router.navigate(['/dashboard']);
+  }
+
   // Manual retry method for debugging
   retryLoadMedicalDocuments(): void {
     console.log('🔄 Manual retry requested by user');
