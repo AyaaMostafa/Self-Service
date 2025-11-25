@@ -1,12 +1,13 @@
 .form-container {
-  background: #fff;
+  background: #ffffff;
   border-radius: 15px;
   padding: 30px;
   max-width: 600px;
   margin: 40px auto;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(59, 109, 166, 0.12);
   font-family: "Cairo", sans-serif;
   text-align: right;
+  border: 1px solid #E0F4F7;
 }
 
 .back-btn {
@@ -62,7 +63,7 @@ select:focus {
 }
 
 .submit-btn {
-  background-color: #0f3360;
+  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -70,11 +71,14 @@ select:focus {
   cursor: pointer;
   width: 100%;
   font-size: 16px;
-  transition: background 0.3s;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .submit-btn:hover {
-  background-color: #0b5ed7;
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(68, 152, 186, 0.3);
 }
 
 .error {

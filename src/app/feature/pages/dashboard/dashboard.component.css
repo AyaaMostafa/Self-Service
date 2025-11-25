@@ -6,9 +6,11 @@
   direction: rtl;
   padding: 2rem;
   font-family: "Cairo", sans-serif;
-  min-height: 100%;
+  min-height: 100vh;
+  background: #f8f9fa;
   box-sizing: border-box;
 }
+
 .header-row {
   display: flex;
   justify-content: space-between;
@@ -21,7 +23,10 @@
 .welcome-text {
   font-size: 2rem;
   font-weight: 700;
-  color: #003366;
+  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 0.3rem;
   text-align: right;
   width: 100%;
@@ -43,16 +48,14 @@
   width: 100%;
   max-width: 900px;
   justify-content: center;
-  justify-items: center;
-  margin-bottom: 1rem;
-  margin-top: 1rem;
+  margin: 1rem 0;
 }
 
 .service-card {
-  background: #fff;
-  border: 2px solid #e0e0e0;
+  background: #ffffff;
+  border: 2px solid #E0F4F7;
   border-radius: 14px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 10px rgba(59, 109, 166, 0.08);
   width: 100%;
   height: 160px;
   padding: 1.5rem;
@@ -62,168 +65,146 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
 }
 
-.service-card .icon { font-size: 3rem; margin-bottom: 1rem; }
-.service-card h3 { font-size: 1.3rem; color: #003366; margin-bottom: 0.5rem; }
-.service-card p  { font-size: 1rem; color: #666; }
+.service-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #3B6DA6 0%, #29CAD2 100%);
+  opacity: 0.95;
+}
 
 .service-card:hover {
-  background-color: #e8f2ff;
-  border-color: #003366;
-  transform: translateY(-6px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(68, 152, 186, 0.18);
 }
 
-.logout-btn-wrapper {
-  width: 100%;
-  max-width: 900px;
+.service-card .icon {
+  font-size: 1.9rem;
+  width: 64px;
+  height: 64px;
   display: flex;
-  padding: 10px;
-  justify-content: flex-start;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  margin: 0 auto 1rem auto;
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  box-shadow: 0 8px 18px rgba(68, 152, 186, 0.12);
+  flex-shrink: 0;
+}
+
+.icon-approvals     { background: linear-gradient(135deg, #29CAD2 0%, #4498BA 100%); }
+.icon-sick          { background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%); }
+.icon-reports       { background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%); }
+.icon-invoices      { background: linear-gradient(135deg, #29CAD2 0%, #3B6DA6 100%); }
+.icon-prescriptions { background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%); }
+.icon-appointments  { background: linear-gradient(135deg, #4498BA 0%, #3B6DA6 100%); }
+
+.service-card h3 {
+  font-size: 1.2rem;
+  color: #3B6DA6;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.service-card p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .logout-btn {
-  background-color: #003366;
-  color: white;
   border: none;
   border-radius: 8px;
   font-size: 1rem;
   width: 120px;
   height: 60px;
   cursor: pointer;
-  transition: background 0.3s, transform 0.12s;
+  font-weight: 600;
+  background: #e5e7eb;
+  transition: all 0.3s ease;
 }
 
-.logout-btn:hover { background-color: #0055aa; transform: translateY(-2px); }
+.logout-btn:hover {
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(68, 152, 186, 0.3);
+}
 
-/* Responsive adjustments */
 @media (max-width: 900px) {
-  .dashboard-container {
-    padding: 1.5rem;
-  }
-  .welcome-text {
-    font-size: 1.7rem;
-  }
-  .cards-grid {
-    max-width: 100%;
-    gap: 1.5rem;
-  }
+  .dashboard-container { padding: 1.5rem; }
+  .welcome-text { font-size: 1.7rem; }
+  .cards-grid { gap: 1.5rem; }
 }
 
 @media (max-width: 768px) {
-  .dashboard-container {
-    padding: 1.2rem;
-  }
-  .welcome-text {
-    font-size: 1.5rem;
-  }
-  .sub-text {
-    font-size: 0.95rem;
-  }
+  .dashboard-container { padding: 1.2rem; }
+  .welcome-text { font-size: 1.5rem; }
+  .sub-text { font-size: 0.95rem; }
   .cards-grid {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.2rem;
-    max-width: 100%;
   }
   .service-card {
     height: 170px;
     padding: 1.2rem;
-    border-radius: 12px;
   }
   .service-card .icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.8rem;
-  }
-  .service-card h3 {
-    font-size: 1.1rem;
-  }
-  .service-card p {
-    font-size: 0.9rem;
-  }
-  .logout-btn {
-    width: 110px;
-    height: 52px;
-    font-size: 0.95rem;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
   }
 }
 
 @media (max-width: 600px) {
-  .dashboard-container {
-    padding: 1rem;
-  }
-  .welcome-text {
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-  }
-  .sub-text {
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-  }
+  .dashboard-container { padding: 1rem; }
+  .welcome-text { font-size: 1.3rem; }
+  .sub-text { font-size: 0.9rem; margin-bottom: 1.5rem; }
   .cards-grid {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1rem;
-    margin-top: 0.8rem;
-    margin-bottom: 1rem;
   }
   .service-card {
     height: 160px;
     padding: 1rem;
-    border-radius: 10px;
+    border-radius: 12px;
   }
   .service-card .icon {
-    font-size: 2.2rem;
-    margin-bottom: 0.6rem;
+    width: 56px;
+    height: 56px;
+    font-size: 1.7rem;
   }
-  .service-card h3 {
-    font-size: 1rem;
-    margin-bottom: 0.3rem;
-  }
-  .service-card p {
-    font-size: 0.85rem;
-  }
-  .logout-btn-wrapper {
-    padding: 8px;
-  }
-  .logout-btn {
-    width: 100px;
-    height: 48px;
-    font-size: 0.9rem;
-  }
+  .service-card h3 { font-size: 1.1rem; }
+  .service-card p { font-size: 0.9rem; }
+  .logout-btn { width: 110px; height: 52px; font-size: 0.95rem; }
 }
 
 @media (max-width: 480px) {
-  .dashboard-container {
-    padding: 0.8rem;
-  }
-  .welcome-text {
-    font-size: 1.2rem;
-  }
-  .sub-text {
-    font-size: 0.85rem;
-  }
-  .cards-grid {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
-  }
+  .dashboard-container { padding: 0.8rem; }
+  .welcome-text { font-size: 1.2rem; }
+  .sub-text { font-size: 0.85rem; }
+  .cards-grid { grid-template-columns: 1fr; gap: 1rem; }
   .service-card {
     height: 140px;
-    padding: 0.8rem;
+    padding: 1rem;
   }
   .service-card .icon {
-    font-size: 2rem;
-    margin-bottom: 0.4rem;
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
   }
-  .service-card h3 {
-    font-size: 0.95rem;
-  }
-  .service-card p {
-    font-size: 0.8rem;
-  }
-  .logout-btn {
-    width: 90px;
-    height: 44px;
-    font-size: 0.85rem;
-  }
+  .service-card h3 { font-size: 1.05rem; }
+  .service-card p { font-size: 0.85rem; }
+  .logout-btn { width: 100%; height: 48px; font-size: 0.9rem; }
 }

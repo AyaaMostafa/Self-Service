@@ -5,6 +5,7 @@ import { TranslationService } from '../../../../core/services/translation.servic
 import { ReportsService } from '../../../../core/services/reports.service';
 import { format } from 'date-fns';
 
+
 @Component({
   selector: 'app-lab-reports',
   standalone: true,

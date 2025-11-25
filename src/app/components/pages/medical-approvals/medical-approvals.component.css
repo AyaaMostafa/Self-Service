@@ -21,12 +21,13 @@
 
 /* Container styling */
 .invoice-container {
-  background: #fff;
+  background: #ffffff;
   border-radius: 15px;
   padding: 30px;
   width: 100%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 24px rgba(59, 109, 166, 0.1);
   font-family: "Cairo", sans-serif;
+  border: 1px solid #E0F4F7;
 }
 
 /* Header */
