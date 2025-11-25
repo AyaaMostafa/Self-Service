@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LabReportsComponent } from './lab-reports.component';
+import { LabReportsComponent } from '../../lab-reports/pages/lab-reports/lab-reports.component';
+
 
 describe('LabReportsComponent', () => {
   let component: LabReportsComponent;

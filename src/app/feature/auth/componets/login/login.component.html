@@ -7,14 +7,14 @@
     <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
       <div class="input-group">
         <input class="text-center"
-          type="text" 
+          type="text"
           [placeholder]="'LOGIN.NATIONAL_ID_PLACEHOLDER' | translate"
           name="nationalId"
           [(ngModel)]="nationalId"
           #nationalIdModel="ngModel"
           required
           pattern="^[0-9]{10}$"
-        /> 
+        />
       </div>
 
       <!-- Validation Message -->

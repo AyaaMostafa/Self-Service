@@ -1,4 +1,4 @@
-// src/app/components/login-modal/login-modal.component.ts
+// src/app/feature/auth/componets/login-modal/login-modal.component.ts
 import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -25,19 +25,18 @@ export class LoginModalComponent {
   otp = '';
   otpSent = false;
   errorMsg = '';
-  receivedOtp = '';
+  loading = false;
 
+  // تنسيق الجوال تلقائيًا
   onPhoneInput() {
     let value = this.phone.replace(/[^0-9+]/g, '');
     if (value.indexOf('+') > 0) value = value.replace(/\+/g, '');
-
     if (value.startsWith('+966') && value.length > 13) value = value.slice(0, 13);
     if (value.startsWith('+201') && value.length > 13) value = value.slice(0, 13);
     if (value.startsWith('00966') && value.length > 14) value = value.slice(0, 14);
     if (value.startsWith('00201') && value.length > 14) value = value.slice(0, 14);
     if (value.startsWith('05') && value.length > 10) value = value.slice(0, 10);
     if (value.startsWith('01') && value.length > 11) value = value.slice(0, 11);
-
     this.phone = value;
   }
 
@@ -51,39 +50,57 @@ export class LoginModalComponent {
   }
 
   sendOtp() {
+    if (!this.step1Valid || this.loading) return;
+
+    this.loading = true;
     this.errorMsg = '';
+
     const cleanId = this.nationalId.trim();
-    const phoneWithPlus = this.phone.trim();
+    let phoneWithPlus = this.phone.trim();
+
+    if (/^05\d{8}$/.test(phoneWithPlus)) {
+      phoneWithPlus = '+966' + phoneWithPlus.substring(1);
+    }
 
     this.auth.requestOtp(cleanId, phoneWithPlus).subscribe({
       next: (res) => {
         this.otpSent = true;
+        this.loading = false;
+        this.otp = '';
+
         const otpFromServer = res?.data?.data?.otP_Ref;
         if (otpFromServer) {
-          this.receivedOtp = otpFromServer;
-          this.otp = otpFromServer;
-          setTimeout(() => this.verifyOtp(), 1000);
+          console.log('%c الكود وصل: ' + otpFromServer, 'background: #d4edda; color: #155724; font-size: 18px; padding: 10px;');
         }
       },
       error: (err: any) => {
-        this.errorMsg = err.message || err.error?.messageAr || err.error?.messageEn || 'رقم الجوال غير مسجل';
+        this.loading = false;
+        this.errorMsg = err.message || 'فشل إرسال الكود، تأكد من البيانات';
       }
     });
   }
 
   verifyOtp() {
-    this.errorMsg = '';
-    const cleanId = this.nationalId.trim();
-    const phoneWithPlus = this.phone.trim();
-    const cleanOtp = this.otp.trim();
+    if (this.otp.trim().length < 4 || this.loading) return;
 
-    this.auth.verifyOtp(cleanId, phoneWithPlus, cleanOtp).subscribe({
+    this.loading = true;
+    this.errorMsg = '';
+
+    const cleanId = this.nationalId.trim();
+    let phoneWithPlus = this.phone.trim();
+    if (/^05\d{8}$/.test(phoneWithPlus)) {
+      phoneWithPlus = '+966' + phoneWithPlus.substring(1);
+    }
+
+    this.auth.verifyOtp(cleanId, phoneWithPlus, this.otp.trim()).subscribe({
       next: () => {
+        this.loading = false;
         this.loggedIn.emit();
         this.close.emit();
       },
       error: (err: any) => {
-        this.errorMsg = err.message || err.error?.messageAr || err.error?.messageEn || 'رمز التحقق غير صحيح';
+        this.loading = false;
+        this.errorMsg = err.message || 'الكود غير صحيح';
       }
     });
   }
@@ -91,5 +108,11 @@ export class LoginModalComponent {
   goToRegister() {
     this.close.emit();
     this.router.navigate(['/registerpatient']);
+  }
+
+  backToStep1() {
+    this.otpSent = false;
+    this.otp = '';
+    this.errorMsg = '';
   }
 }

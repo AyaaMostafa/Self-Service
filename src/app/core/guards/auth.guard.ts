@@ -9,12 +9,15 @@ export class AuthGuard implements CanActivate {
 
   constructor(private router: Router) {}
 
-  canActivate(): boolean {
-    const isLoggedIn = !!localStorage.getItem('isLoggedIn'); // or your auth logic
-    if (!isLoggedIn) {
-      this.router.navigate(['/login']);
-      return false;
+ canActivate(): boolean {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const hasToken = !!localStorage.getItem('accessToken');
+
+    if (isLoggedIn && hasToken) {
+      return true;
     }
-    return true;
+
+    this.router.navigate(['/login']);
+    return false;
   }
 }
