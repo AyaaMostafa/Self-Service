@@ -1,0 +1,85 @@
+<!-- Main container for medical approvals page -->
+<div class="medical-approvals-container">
+  <div class="card">
+    <!-- Header section with title and description -->
+    <div class="card-header">
+      <div class="header-top">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-chevron-left"></i>
+          {{ 'MEDICAL_APPROVALS_PAGE.BACK' | translate }}
+        </button>
+      </div>
+      <h2 class="card-title">{{ 'MEDICAL_APPROVALS_PAGE.TITLE' | translate }}</h2>
+      <p class="card-description">{{ 'MEDICAL_APPROVALS_PAGE.DESCRIPTION' | translate }}</p>
+    </div>
+
+    <!-- Main content area of the card -->
+    <div class="card-body">
+      <!-- Loading spinner -->
+      <div *ngIf="isLoading" class="loading-container">
+        <div class="spinner"></div>
+        <p>{{ 'MEDICAL_APPROVALS_PAGE.LOADING' | translate }}</p>
+      </div>
+
+      <!-- Error message -->
+      <div *ngIf="errorMessage && !isLoading" class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ errorMessage }}
+        <button class="btn btn-secondary" (click)="retryLoad()" style="margin-top: 1rem;">
+          {{ 'MEDICAL_APPROVALS_PAGE.RETRY' | translate }}
+        </button>
+      </div>
+
+      <!-- Approvals Grid -->
+      <div *ngIf="!isLoading && !errorMessage && approvals.length > 0" class="approvals-grid">
+        <div *ngFor="let approval of approvals" class="approval-card">
+          <div class="approval-header">
+            <i class="fas fa-file-medical"></i>
+            <span class="approval-title">{{ 'MEDICAL_APPROVALS_PAGE.TITLE' | translate }}</span>
+            <span [class]="'status-badge ' + getStatusClass(approval.ApprovalStatus)">
+              {{ approval.ApprovalStatus }}
+            </span>
+          </div>
+          
+          <div class="approval-content">
+            <div class="approval-field">
+              <label>{{ 'MEDICAL_APPROVALS_PAGE.PATIENT_NAME' | translate }}:</label>
+              <span>{{ currentLang === 'ar' ? approval.PatArbName : approval.PatEngName }}</span>
+            </div>
+            
+            <div class="approval-field">
+              <label>{{ 'MEDICAL_APPROVALS_PAGE.DOCTOR_NAME' | translate }}:</label>
+              <span>{{ currentLang === 'ar' ? approval.DocArbName : approval.DocEngName }}</span>
+            </div>
+            
+            <div class="approval-field">
+              <label>{{ 'MEDICAL_APPROVALS_PAGE.SPECIALTY' | translate }}:</label>
+              <span>{{ currentLang === 'ar' ? approval.SpecArbName : approval.SpecEngName }}</span>
+            </div>
+            
+            <div class="approval-field">
+              <label>{{ 'MEDICAL_APPROVALS_PAGE.APPROVAL_NUM' | translate }}:</label>
+              <span>{{ approval.ApprovalNum || ('MEDICAL_APPROVALS_PAGE.NOT_SPECIFIED' | translate) }}</span>
+            </div>
+            
+            <div class="approval-field">
+              <label>{{ 'MEDICAL_APPROVALS_PAGE.SERVICE' | translate }}:</label>
+              <span>{{ approval.ServiceName }}</span>
+            </div>
+            
+            <div class="approval-field" *ngIf="approval.Msg">
+              <label>{{ 'MEDICAL_APPROVALS_PAGE.NOTES' | translate }}:</label>
+              <span class="approval-message">{{ approval.Msg }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No data message -->
+      <div *ngIf="!isLoading && !errorMessage && approvals.length === 0" class="no-data">
+        <i class="fas fa-inbox"></i>
+        <p>{{ 'MEDICAL_APPROVALS_PAGE.NO_DATA' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</div>

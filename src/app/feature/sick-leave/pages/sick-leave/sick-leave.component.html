@@ -7,11 +7,11 @@
       <div class="header-top">
         <button class="back-btn" (click)="goBack()">
           <i class="bi bi-chevron-left"></i>
-          رجوع
+          {{ 'SICK_LEAVE_PAGE.BACK' | translate }}
         </button>
       </div>
-      <h2 class="card-title">إجازات مرضية سابقة</h2>
-      <p class="card-description">عرض الإجازات المرضية المسجلة سابقاً</p>
+      <h2 class="card-title">{{ 'SICK_LEAVE_PAGE.TITLE' | translate }}</h2>
+      <p class="card-description">{{ 'SICK_LEAVE_PAGE.DESCRIPTION' | translate }}</p>
     </div>
     
     <!-- Main content area of the card -->
@@ -19,7 +19,7 @@
       <!-- Loading spinner for documents -->
       <div *ngIf="isLoadingDocuments" class="loading-container">
         <div class="spinner"></div>
-        <p>جاري تحميل الإجازات المرضية...</p>
+        <p>{{ 'SICK_LEAVE_PAGE.LOADING' | translate }}</p>
       </div>
       
       <!-- Error message -->
@@ -39,19 +39,19 @@
         <div *ngFor="let document of medicalDocuments" 
              class="document-card clickable-card"
              (click)="onCardClick(document)"
-             title="اضغط لإنشاء طلب جديد">
+             [title]="'SICK_LEAVE_PAGE.CLICK_HINT' | translate">
           <div class="document-header">
             <i class="fas fa-file-medical"></i>
-            <span class="document-title">إجازة مرضية</span>
+            <span class="document-title">{{ 'SICK_LEAVE_PAGE.TITLE' | translate }}</span>
             <i class="fas fa-plus-circle click-icon"></i>
           </div>
           <div class="document-content">
             <div class="document-field">
-              <label>رمز المعاملة:</label>
+              <label>{{ 'SICK_LEAVE_PAGE.TRN_CODE' | translate }}:</label>
               <span>{{ document.trnCodeCol }}</span>
             </div>
             <div class="document-field">
-              <label>تاريخ التسجيل:</label>
+              <label>{{ 'SICK_LEAVE_PAGE.REG_DATE' | translate }}:</label>
               <span>{{ formatDate(document.regDate) }}</span>
             </div>
           </div>
@@ -64,13 +64,13 @@
       <!-- No documents message with create option -->
       <div *ngIf="!isLoadingDocuments && medicalDocuments.length === 0 && !errorMessage" class="no-documents">
         <i class="fas fa-clipboard-list"></i>
-        <p>لا توجد إجازات مرضية مسجلة</p>
+        <p>{{ 'SICK_LEAVE_PAGE.NO_DATA' | translate }}</p>
         <button 
           type="button" 
           class="btn btn-primary"
           (click)="onCardClick()">
           <i class="fas fa-plus" style="margin-left: 8px;"></i>
-          إنشاء أول طلب إجازة مرضية
+          {{ 'SICK_LEAVE_PAGE.CLICK_HINT' | translate }}
         </button>
       </div>
     </div>

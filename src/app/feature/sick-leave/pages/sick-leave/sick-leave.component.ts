@@ -5,15 +5,18 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil, finalize } from 'rxjs/operators';
+import { TranslateModule } from '@ngx-translate/core';
 import { SickLeaveService } from '../../services/sick-leave.service';
 import { Doctor, SickLeaveRequest, MedicalDocumentData } from '../../model/sick-leave.model';
+import { TranslationService } from '../../../../core/services/translation.service';
 
 @Component({
   selector: 'app-sick-leave',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    TranslateModule
   ],
   templateUrl: './sick-leave.component.html',
   styleUrls: ['./sick-leave.component.css']
@@ -30,14 +33,21 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
   errorMessage = '';
   successMessage = '';
   showCreateForm = false;
+  currentLang = 'ar';
   private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
     private sickLeaveService: SickLeaveService,
-    private router: Router
+    private router: Router,
+    private translationService: TranslationService
   ) {
     this.sickLeaveForm = this.createForm();
+    this.currentLang = this.translationService.getCurrentLang();
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    });
   }
 
   ngOnInit(): void {
