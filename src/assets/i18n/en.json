@@ -196,9 +196,61 @@
   },
 
   "FOOTER": {
-    "TITLE": "Remain Medical Group",
+    "TITLE": "Rayman Medical Group",
     "SUBTITLE": "We are committed to providing the best comprehensive medical services for your comfort and health.",
     "SCAN_CODE": "Scan the code to access our app easily",
-    "COPYRIGHT": "© 2025 Remain Medical Group - All rights reserved"
+    "COPYRIGHT": "© 2025 Rayman Medical Group - All Rights Reserved"
+  },
+
+  "SICK_LEAVE_PAGE": {
+    "TITLE": "Previous Sick Leaves",
+    "DESCRIPTION": "View previously registered sick leaves",
+    "BACK": "Back",
+    "LOADING": "Loading sick leaves...",
+    "NO_DATA": "No sick leaves registered",
+    "NO_FILE_NUM": "Patient file number not found. Please login again.",
+    "TRN_CODE": "Transaction Code",
+    "REG_DATE": "Registration Date",
+    "CLICK_HINT": "Click to create a new request"
+  },
+
+  "CREATE_SICK_LEAVE": {
+    "TITLE": "Create Sick Leave Request",
+    "DESCRIPTION": "Fill in the required data and select submission type",
+    "BACK": "Back",
+    "DOCUMENT_INFO": "Document Information",
+    "PERSONAL_DATA": "Personal Data",
+    "ADDITIONAL_INFO": "Additional Information",
+    "ID_NUMBER": "ID Number",
+    "FIRST_NAME": "First Name",
+    "LAST_NAME": "Last Name",
+    "PHONE": "Phone Number",
+    "DOB": "Date of Birth",
+    "JOB_TITLE": "Job Title",
+    "WORK_LOCATION": "Work Location",
+    "REQUIRED": "Required",
+    "SUBMIT_PDF": "Submit PDF",
+    "SUBMIT_SEHA": "Submit to Seha",
+    "SUBMITTING": "Submitting...",
+    "SUCCESS": "Request submitted successfully",
+    "ERROR_FILL_FIELDS": "Please fill in all required fields"
+  },
+
+  "MEDICAL_APPROVALS_PAGE": {
+    "TITLE": "Medical Approvals",
+    "DESCRIPTION": "View status of previous medical approvals",
+    "BACK": "Back",
+    "LOADING": "Loading medical approvals...",
+    "NO_DATA": "No medical approvals registered",
+    "NO_FILE_NUM": "Patient file number not found. Please login again.",
+    "RETRY": "Retry",
+    "PATIENT_NAME": "Patient Name",
+    "DOCTOR_NAME": "Doctor Name",
+    "SPECIALTY": "Specialty",
+    "APPROVAL_NUM": "Approval Number",
+    "SERVICE": "Service",
+    "STATUS": "Status",
+    "NOTES": "Notes",
+    "NOT_SPECIFIED": "Not Specified"
   }
 }
