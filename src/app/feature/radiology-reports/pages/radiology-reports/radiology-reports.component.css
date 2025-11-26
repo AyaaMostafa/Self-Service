@@ -1,97 +1,183 @@
-/* الصفحة العامة */
-.invoice-page {
+.reports-page {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
   background: #f8f9fa;
-  padding: 20px;
-  box-sizing: border-box;
-}
-.patient-name {
-  font-size: 18px;
-  color: #2c3e50;
-  margin: 10px 0;
-  font-weight: 600;
-}
-.invoice-page[dir="rtl"] { direction: rtl; text-align: right; }
-.invoice-page[dir="ltr"] { direction: ltr; text-align: left; }
-
-.invoice-container {
-  background: #ffffff;
-  border-radius: 15px;
-  padding: 30px;
-  width: 100%;
-  max-width: 900px;
-  box-shadow: 0 8px 24px rgba(59, 109, 166, 0.1);
+  padding: 2rem 1rem;
   font-family: "Cairo", sans-serif;
-  border: 1px solid #E0F4F7;
+  direction: rtl;
 }
 
-.header h2 {
-  color: #000;
-  margin: 0 0 15px 0;
-  font-size: 26px;
-  font-weight: 800;
+.reports-container { max-width: 1000px; margin: 0 auto; }
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(59, 109, 166, 0.15);
+  overflow: hidden;
+  border: 1px solid #e0f4f7;
 }
 
-.back-btn {
-  background: #e5e7eb;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
-  cursor: pointer;
-  font-size: 14px;
-  margin-bottom: 10px;
-  transition: background 0.3s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.back-btn:hover {
-  background: #d1d5db;
-}
-
-.back-btn i {
-  font-size: 16px;
-}
-
-.invoice-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-.invoice-table th,
-.invoice-table td {
+.card-header {
+  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%);
+  color: white;
+  padding: 2.5rem 2rem;
   text-align: center;
-  padding: 12px 10px;
-  border-bottom: 1px solid #ddd;
-  font-size: 14px;
 }
 
-.pay-btn {
-  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
+.card-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.patient-name {
+  font-size: 1.3rem;
+  opacity: 0.95;
+  margin-top: 0.5rem;
+}
+
+.card-body { padding: 2rem; }
+
+/* Simple Date Filter */
+.simple-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.date-input-wrapper {
+  position: relative;
+}
+
+.simple-date-input {
+  padding: 12px 16px;
+  padding-left: 44px;
+  border: 2px solid #e0e7ff;
+  border-radius: 14px;
+  font-size: 1rem;
+  background: white;
+  min-width: 160px;
   transition: all 0.3s ease;
 }
 
-.pay-btn:hover {
-  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(68, 152, 186, 0.3);
+.simple-date-input:focus {
+  outline: none;
+  border-color: #4498BA;
+  box-shadow: 0 0 0 5px rgba(68, 152, 186, 0.18);
 }
 
+.date-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: #4498BA;
+  font-weight: 700;
+  background: white;
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.btn-today-small {
+  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 18px rgba(59, 109, 166, 0.3);
+}
+
+.btn-today-small:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(59, 109, 166, 0.4);
+}
+
+/* Table */
+.reports-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+.reports-table th {
+  background: #f1f8ff;
+  padding: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.reports-table td {
+  background: #fafcff;
+  padding: 18px 12px;
+  text-align: center;
+  border-bottom: 1px solid #e0e7ff;
+}
+
+.reports-table tbody tr {
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(59, 109, 166, 0.1);
+  transition: all 0.3s ease;
+}
+
+.reports-table tbody tr:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(59, 109, 166, 0.18);
+}
+
+.btn-download {
+  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  color: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(68, 152, 186, 0.3);
+}
+
+.btn-download:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 20px rgba(68, 152, 186, 0.4);
+}
+
+/* States */
+.empty-state, .loading {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6b7280;
+}
+
+.empty-state i, .loading .spinner {
+  font-size: 4.5rem;
+  color: #d1d5db;
+  margin-bottom: 1.5rem;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #f0f8ff;
+  border-top: 6px solid #4498BA;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
 @media (max-width: 768px) {
-  .invoice-container { padding: 20px; }
-  .header h2 { font-size: 22px; }
-  .invoice-table th,
-  .invoice-table td { font-size: 13px; padding: 8px 6px; }
+  .simple-date-filter { gap: 12px; }
+  .simple-date-input { min-width: 140px; }
+  .btn-today-small { padding: 12px 20px; }
 }
