@@ -9,24 +9,42 @@
       </div>
 
       <div class="card-body">
+
         <div class="simple-date-filter">
           <div class="date-input-wrapper">
-            <input type="date" [(ngModel)]="fromDate" (change)="onDateRangeChange()" class="simple-date-input" />
-<span class="date-label">{{ 'REPORTS.FROM' | translate }}</span>
+            <input
+              type="text"
+              [(ngModel)]="fromDate"
+              (input)="formatDateInput($event, 'from')"
+              (blur)="validateAndFormat('from')"
+              placeholder="2023-01-01"
+              class="simple-date-input"
+            />
+            <span class="date-label">{{ 'REPORTS.FROM' | translate }}</span>
           </div>
 
           <div class="date-input-wrapper">
-            <input type="date" [(ngModel)]="toDate" [min]="fromDate" (change)="onDateRangeChange()" class="simple-date-input" />
-<span class="date-label">{{ 'REPORTS.TO' | translate }}</span>
+            <input
+              type="text"
+              [(ngModel)]="toDate"
+              (input)="formatDateInput($event, 'to')"
+              (blur)="validateAndFormat('to')"
+              placeholder="2025-12-31"
+              class="simple-date-input"
+            />
+            <span class="date-label">{{ 'REPORTS.TO' | translate }}</span>
           </div>
 
-<button class="btn-today-small" (click)="loadToday()">{{ 'REPORTS.TODAY' | translate }}</button>
+          <button class="btn-today-small" (click)="loadToday()">
+            {{ 'REPORTS.TODAY' | translate }}
+          </button>
         </div>
 
-        <div *ngIf="isLoading" class="loading">
-          <div class="spinner"></div>
-          <p>جاري تحميل التقارير...</p>
-        </div>
+      <app-loading-spinner
+          [isLoading]="isLoading"
+          message="جاري تحميل التحاليل المخبرية..."
+          size="large">
+        </app-loading-spinner>
 
         <table class="reports-table" *ngIf="reports.length > 0 && !isLoading">
           <thead>
@@ -57,7 +75,8 @@
 
         <div class="empty-state" *ngIf="reports.length === 0 && !isLoading">
           <i class="fas fa-file-medical"></i>
-          <p>لا توجد تقارير معملية في هذا النطاق</p>
+          <p>لا توجد تحاليل في هذا النطاق الزمني</p>
+          <small>اكتب التاريخ يدويًا (مثل 20230101) أو اضغط "اليوم"</small>
         </div>
       </div>
     </div>
