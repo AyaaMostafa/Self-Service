@@ -43,7 +43,10 @@
 
 .header h2 {
   font-size: 32px;
-  color: #003366;
+  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-weight: 800;
   margin: 0;
 }
@@ -63,44 +66,71 @@
 }
 
 .category-card {
-  background: #fff;
-  border: 1.5px solid #e6e6e6;
-  border-radius: 12px;
-  padding: 18px 14px; /* reduced padding for compact cards */
-  text-align: center;
+  background: #ffffff;
+  border: 2px solid #E0F4F7;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(59, 109, 166, 0.08);
+  width: 100%;
+  height: 160px;
+  padding: 1.5rem;
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-      margin-top: 40px;
-            margin-bottom: 20px;
-
-
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-top: 40px;
+  margin-bottom: 20px;
 }
+.category-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #3B6DA6 0%, #29CAD2 100%);
+  opacity: 0.95;
+}
+
 
 .category-card .icon {
-  font-size: 2.6rem; /* smaller icon */
-  margin-bottom: 10px;
-  color: #003366;
+  font-size: 1.9rem;
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  margin: 0 auto 1rem auto;
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  box-shadow: 0 8px 18px rgba(68, 152, 186, 0.12);
 }
-
 .category-card h3 {
-  font-size: 1.05rem; /* smaller heading */
-  color: #003366;
-  margin-bottom: 8px;
-  font-weight: 700;
+  font-size: 1.2rem;
+  color: #3B6DA6;
+  margin: 0;
 }
 
 .category-card p {
   color: #666;
-  font-size: 0.95rem; /* slightly smaller body text */
-  line-height: 1.4;
+  font-size: 0.95rem;
+  line-height: 1.4; 
 }
 
 .category-card:hover {
-  transform: translateY(-6px);
-  border-color: #003366;
-  background: #f8fbff;
-  box-shadow: 0 10px 20px rgba(0,50,100,0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(68, 152, 186, 0.18);
+}
+.icon-radiology {
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+}
+
+.icon-lab {
+  background: linear-gradient(135deg, #29CAD2 0%, #3B6DA6 100%);
 }
 
 @media (max-width: 600px) {

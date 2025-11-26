@@ -1,179 +1,78 @@
-<!-- Main container for the sick leave form -->
+<!-- Main container for the sick leave page -->
 <div class="sick-leave-container">
-  <!-- Card wrapper to give the form a nice bordered appearance -->
+  <!-- Medical Documents Display Card -->
   <div class="card">
     <!-- Header section with title and description -->
     <div class="card-header">
-      <h2 class="card-title">Sick Leave Request</h2>
-      <p class="card-description">Submit your sick leave request with the required information</p>
+      <div class="header-top">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-chevron-left"></i>
+          {{ 'SICK_LEAVE_PAGE.BACK' | translate }}
+        </button>
+      </div>
+      <h2 class="card-title">{{ 'SICK_LEAVE_PAGE.TITLE' | translate }}</h2>
+      <p class="card-description">{{ 'SICK_LEAVE_PAGE.DESCRIPTION' | translate }}</p>
     </div>
     
     <!-- Main content area of the card -->
     <div class="card-body">
-      <!-- Loading spinner - only shows when isLoading is true -->
-      <div *ngIf="isLoading" class="loading-container">
+      <!-- Loading spinner for documents -->
+      <div *ngIf="isLoadingDocuments" class="loading-container">
         <div class="spinner"></div>
-        <p>Loading doctors...</p>
+        <p>{{ 'SICK_LEAVE_PAGE.LOADING' | translate }}</p>
       </div>
       
-      <!-- Error message - only shows when errorMessage has content -->
-      <div *ngIf="errorMessage" class="alert alert-danger">
+      <!-- Error message -->
+      <div *ngIf="errorMessage && !isLoadingDocuments" class="alert alert-danger">
         <i class="fas fa-exclamation-triangle"></i>
         {{ errorMessage }}
       </div>
       
-      <!-- Success message - only shows when successMessage has content -->
+      <!-- Success message -->
       <div *ngIf="successMessage" class="alert alert-success">
         <i class="fas fa-check-circle"></i>
         {{ successMessage }}
       </div>
       
-      <!-- 
-        Main form element - this is a reactive form
-        [formGroup] binds the form to our sickLeaveForm object in the component
-        (ngSubmit) calls our onSubmit() method when user clicks submit
-      -->
-      <form [formGroup]="sickLeaveForm" (ngSubmit)="onSubmit()" class="sick-leave-form">
-        <div class="form-row">
-          <!-- From Date -->
-          <div class="form-group">
-            <label for="fromDate" class="form-label">
-              From Date <span class="required">*</span>
-            </label>
-            <input
-              type="date"
-              id="fromDate"
-              formControlName="fromDate"
-              class="form-control"
-              [class.is-invalid]="isFieldInvalid('fromDate')"
-            />
-            <div *ngIf="isFieldInvalid('fromDate')" class="invalid-feedback">
-              {{ getErrorMessage('fromDate') }}
+      <!-- Medical Documents Grid -->
+      <div *ngIf="!isLoadingDocuments && medicalDocuments.length > 0" class="documents-grid">
+        <div *ngFor="let document of medicalDocuments" 
+             class="document-card clickable-card"
+             (click)="onCardClick(document)"
+             [title]="'SICK_LEAVE_PAGE.CLICK_HINT' | translate">
+          <div class="document-header">
+            <i class="fas fa-file-medical"></i>
+            <span class="document-title">{{ 'SICK_LEAVE_PAGE.TITLE' | translate }}</span>
+            <i class="fas fa-plus-circle click-icon"></i>
+          </div>
+          <div class="document-content">
+            <div class="document-field">
+              <label>{{ 'SICK_LEAVE_PAGE.TRN_CODE' | translate }}:</label>
+              <span>{{ document.trnCodeCol }}</span>
+            </div>
+            <div class="document-field">
+              <label>{{ 'SICK_LEAVE_PAGE.REG_DATE' | translate }}:</label>
+              <span>{{ formatDate(document.regDate) }}</span>
             </div>
           </div>
-          
-          <!-- To Date -->
-          <div class="form-group">
-            <label for="toDate" class="form-label">
-              To Date <span class="required">*</span>
-            </label>
-            <input
-              type="date"
-              id="toDate"
-              formControlName="toDate"
-              class="form-control"
-              [class.is-invalid]="isFieldInvalid('toDate')"
-            />
-            <div *ngIf="isFieldInvalid('toDate')" class="invalid-feedback">
-              {{ getErrorMessage('toDate') }}
-            </div>
+          <div class="card-action-hint">
+            <small>اضغط لإنشاء طلب جديد</small>
           </div>
         </div>
-        
-        <!-- Date Range Error -->
-        <div *ngIf="sickLeaveForm.hasError('dateRangeInvalid')" class="alert alert-warning">
-          <i class="fas fa-exclamation-triangle"></i>
-          To date must be after from date
-        </div>
-        
-        <!-- Doctor Selection -->
-        <div class="form-group">
-          <label for="doctorName" class="form-label">
-            Doctor <span class="required">*</span>
-          </label>
-          <select
-            id="doctorName"
-            formControlName="doctorName"
-            class="form-control"
-            [class.is-invalid]="isFieldInvalid('doctorName')"
-            [disabled]="isLoading || doctors.length === 0"
-          >
-            <option value="">
-              {{ isLoading ? 'Loading doctors...' : (doctors.length === 0 ? 'No doctors available' : 'Select a doctor...') }}
-            </option>
-            <option *ngFor="let doctor of doctors" [value]="doctor.displayName">
-              {{ doctor.displayName }}
-            </option>
-          </select>
-          <div *ngIf="isLoading" class="form-text">
-            <i class="fas fa-spinner fa-spin"></i> Loading doctors from server...
-          </div>
-          <div *ngIf="!isLoading && doctors.length === 0 && !errorMessage" class="form-text text-warning">
-            <i class="fas fa-exclamation-triangle"></i> No doctors found. Please try refreshing the page.
-          </div>
-          <div *ngIf="isFieldInvalid('doctorName')" class="invalid-feedback">
-            {{ getErrorMessage('doctorName') }}
-          </div>
-        </div>
-        
-        <!-- Reason -->
-        <div class="form-group">
-          <label for="reason" class="form-label">
-            Reason <span class="required">*</span>
-          </label>
-          <textarea
-            id="reason"
-            formControlName="reason"
-            class="form-control"
-            rows="4"
-            placeholder="Please provide a detailed reason for your sick leave..."
-            [class.is-invalid]="isFieldInvalid('reason')"
-          ></textarea>
-          <div class="form-text">
-            {{ reason?.value?.length || 0 }}/500 characters
-          </div>
-          <div *ngIf="isFieldInvalid('reason')" class="invalid-feedback">
-            {{ getErrorMessage('reason') }}
-          </div>
-        </div>
-        
-        <!-- 
-          Form action buttons section
-          This contains the Submit and Reset buttons
-        -->
-        <div class="form-actions">
-          <!-- 
-            PDF Generation button
-            type="button" prevents form submission, calls PDF generation instead
-            [disabled] makes button unclickable when form is invalid or processing
-          -->
-          <button
-            type="button"
-            class="btn btn-primary"
-            [disabled]="sickLeaveForm.invalid || isGeneratingPdf"
-            (click)="generatePdf()"
-          >
-            <!-- Show spinner icon when generating PDF -->
-            <span *ngIf="isGeneratingPdf" class="spinner-sm"></span>
-            <!-- PDF icon when not processing -->
-            <i *ngIf="!isGeneratingPdf" class="fas fa-file-pdf" style="margin-right: 8px;"></i>
-            <!-- Show different text based on processing state -->
-            <span *ngIf="!isGeneratingPdf">Generate PDF</span>
-            <span *ngIf="isGeneratingPdf">Generating PDF...</span>
-          </button>
-          
-          <!-- 
-            Send to SEHA button
-            type="button" prevents form submission
-            (click) calls our sendToSeha method
-            [disabled] prevents clicking while form is invalid or processing
-          -->
-          <button
-            type="button"
-            class="btn btn-success"
-            [disabled]="sickLeaveForm.invalid || isSendingToSeha"
-            (click)="sendToSeha()"
-          >
-            <!-- Show spinner icon when sending -->
-            <span *ngIf="isSendingToSeha" class="spinner-sm"></span>
-            <!-- SEHA icon when not processing -->
-            <i *ngIf="!isSendingToSeha" class="fas fa-paper-plane" style="margin-right: 8px;"></i>
-            <!-- Show different text based on processing state -->
-            <span *ngIf="!isSendingToSeha">Send to SEHA</span>
-            <span *ngIf="isSendingToSeha">Sending to SEHA...</span>
-          </button>
-        </div>
-      </form>
+      </div>
+      
+      <!-- No documents message with create option -->
+      <div *ngIf="!isLoadingDocuments && medicalDocuments.length === 0 && !errorMessage" class="no-documents">
+        <i class="fas fa-clipboard-list"></i>
+        <p>{{ 'SICK_LEAVE_PAGE.NO_DATA' | translate }}</p>
+        <button 
+          type="button" 
+          class="btn btn-primary"
+          (click)="onCardClick()">
+          <i class="fas fa-plus" style="margin-left: 8px;"></i>
+          {{ 'SICK_LEAVE_PAGE.CLICK_HINT' | translate }}
+        </button>
+      </div>
     </div>
   </div>
 </div>

@@ -1,22 +1,23 @@
 .invoice-page {
   min-height: 90vh;
   display: flex;
-  justify-content: center;  
-  align-items: center;    
+  justify-content: center;
+  align-items: center;
   background: #f8f9fa;
   padding: 20px;
   box-sizing: border-box;
 }
 
 .invoice-container {
-  background: #fff;
+  background: #ffffff;
   border-radius: 15px;
   padding: 40px;
   width: 100%;
   margin: 0 auto;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 24px rgba(59, 109, 166, 0.1);
   font-family: "Cairo", sans-serif;
   transition: 0.3s ease;
+  border: 1px solid #E0F4F7;
 }
 
 .header {

@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { InvoicesComponent } from './components/pages/invoices/invoices.component';
-import { MedicalApprovalsComponent } from './components/pages/medical-approvals/medical-approvals.component';
 import { RegisterPatientComponent } from './components/pages/register-patient/register-patient.component';
 import { MedicalReportsComponent } from './components/pages/medical-reports/medical-reports.component';
 import { AppointmentSummaryComponent } from './components/appointment-summary/appointment-summary.component';
@@ -19,7 +18,10 @@ export const routes: Routes = [
    { path: 'medicalreports', component: ReportsCategoryComponent },
   { path: 'medicalreports/lab', component: LabReportsComponent },
   { path: 'medicalreports/radiology', component: RadiologyReportsComponent },
-  { path: 'medicalapprovals', component: MedicalApprovalsComponent },
+  {
+    path: 'medicalapprovals',
+    loadChildren: () => import('./feature/medical-approvals/medical-approvals.module').then(m => m.MedicalApprovalsModule)
+  },
   { path: 'medicalreports', component: MedicalReportsComponent },
   { path: 'BookAppointment', component: BookAnAppointmentComponent },
   { path: 'SelectApproach', component: SelectApproachComponent },

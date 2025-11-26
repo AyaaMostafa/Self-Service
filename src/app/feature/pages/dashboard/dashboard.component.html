@@ -5,38 +5,38 @@
   <h2 class="welcome-text">{{ 'HOME.WELCOME' | translate:{ name: userName } }}</h2>
   <p class="sub-text">{{ 'HOME.CHOOSE_SERVICE' | translate }}</p>
 
-  <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+    <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
     <div class="service-card" (click)="goToMedicalApprovals()">
-      <i class="bi bi-check-circle icon" style="color: green"></i>
-      <h3>{{ 'HOME.APPROVALS.TITLE' | translate }}</h3>
-      <p>{{ 'HOME.APPROVALS.DESC' | translate }}</p>
-    </div>
+  <i class="bi bi-check-circle icon icon-approvals" aria-hidden="true"></i>
+  <h3>{{ 'HOME.APPROVALS.TITLE' | translate }}</h3>
+  <p>{{ 'HOME.APPROVALS.DESC' | translate }}</p>
+</div>
     <div class="service-card" (click)="goToSickLeave()">
-      <i class="bi bi-hospital icon" style="color: gray"></i>
+      <i class="bi bi-hospital icon icon-sick" aria-hidden="true"></i>
       <h3>{{ 'HOME.SICK_LEAVE.TITLE' | translate }}</h3>
       <p>{{ 'HOME.SICK_LEAVE.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToMedicalReports()">
-      <i class="bi bi-file-medical icon" style="color: brown"></i>
+      <i class="bi bi-file-medical icon icon-reports" aria-hidden="true"></i>
       <h3>{{ 'HOME.REPORTS.TITLE' | translate }}</h3>
       <p>{{ 'HOME.REPORTS.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToInvoices()">
-      <i class="bi bi-credit-card-2-front icon" style="color: orange"></i>
+      <i class="bi bi-credit-card-2-front icon icon-invoices" aria-hidden="true"></i>
       <h3>{{ 'HOME.INVOICES.TITLE' | translate }}</h3>
       <p>{{ 'HOME.INVOICES.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToPrescriptions()">
-      <i class="bi bi-prescription icon" style="color: purple"></i>
+      <i class="bi bi-prescription icon icon-prescriptions" aria-hidden="true"></i>
       <h3>{{ 'PRESCRIPTIONS.TITLE' | translate }}</h3>
       <p>{{ 'PRESCRIPTIONS.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToSelectApproch()">
-      <i class="bi bi-calendar2-check icon"></i>
+      <i class="bi bi-calendar2-check icon icon-appointments" aria-hidden="true"></i>
       <h3>{{ 'HOME.APPOINTMENTS.TITLE' | translate }}</h3>
       <p>{{ 'HOME.APPOINTMENTS.DESC' | translate }}</p>
     </div>
-    
+
   </div>
 
   <div class="logout-btn-wrapper" *ngIf="isLoggedIn">

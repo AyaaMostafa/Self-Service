@@ -50,3 +50,27 @@ export interface WebhookSickLeaveRequest {
   Lang: string;           // Language code ("ar" or "en")
   trnCodeCol: string;     // Transaction code
 }
+
+// Interface for medical document API response
+export interface MedicalDocumentResponse {
+  request_id: string;
+  code: number;
+  error_message: string;
+  totalpage: number;
+  data: MedicalDocumentData[];
+}
+
+// Interface for individual medical document data
+export interface MedicalDocumentData {
+  spName: string;
+  rptId: string;
+  patientMrn: string;
+  trnCodeCol: string;
+  regDate: string;
+}
+
+// Interface for medical document API request
+export interface MedicalDocumentRequest {
+  patientMrn: string;
+  documentType: string; // "SICKLEAVE"
+}

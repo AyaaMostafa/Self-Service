@@ -19,13 +19,14 @@
 }
 
 .invoice-container {
-  background: #fff;
-  border-radius: 12px;
-  padding: 0;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
   width: 100%;
   max-width: 900px;
-  box-shadow: 0 0 8px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 24px rgba(59, 109, 166, 0.1);
   font-family: "Cairo", sans-serif;
+  border: 1px solid #E0F4F7;
 }
 
 .header {
@@ -199,19 +200,22 @@
 
 .submit-btn,
 .send-btn {
-  background-color: #20c997;
-  color: white;
+  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  color: #ffffff;
   border: none;
   border-radius: 6px;
   padding: 8px 16px;
   cursor: pointer;
   font-size: 13px;
-  transition: 0.3s;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .submit-btn:hover,
 .send-btn:hover {
-  background-color: #17a589;
+  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(68, 152, 186, 0.3);
 }
 
 .submit-btn[disabled],

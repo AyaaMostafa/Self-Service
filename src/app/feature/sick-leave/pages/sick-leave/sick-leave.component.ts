@@ -2,17 +2,21 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil, finalize } from 'rxjs/operators';
+import { TranslateModule } from '@ngx-translate/core';
 import { SickLeaveService } from '../../services/sick-leave.service';
-import { Doctor, SickLeaveRequest } from '../../model/sick-leave.model';
+import { Doctor, SickLeaveRequest, MedicalDocumentData } from '../../model/sick-leave.model';
+import { TranslationService } from '../../../../core/services/translation.service';
 
 @Component({
   selector: 'app-sick-leave',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    TranslateModule
   ],
   templateUrl: './sick-leave.component.html',
   styleUrls: ['./sick-leave.component.css']
@@ -20,23 +24,43 @@ import { Doctor, SickLeaveRequest } from '../../model/sick-leave.model';
 export class SickLeaveComponent implements OnInit, OnDestroy {
   sickLeaveForm: FormGroup;
   doctors: Doctor[] = [];
+  medicalDocuments: MedicalDocumentData[] = [];
   isLoading = false;
+  isLoadingDocuments = false;
   isSubmitting = false;
   isGeneratingPdf = false;
   isSendingToSeha = false;
   errorMessage = '';
   successMessage = '';
+  showCreateForm = false;
+  currentLang = 'ar';
   private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
-    private sickLeaveService: SickLeaveService
+    private sickLeaveService: SickLeaveService,
+    private router: Router,
+    private translationService: TranslationService
   ) {
     this.sickLeaveForm = this.createForm();
+    this.currentLang = this.translationService.getCurrentLang();
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    });
   }
 
   ngOnInit(): void {
-    this.loadDoctors();
+    console.log('🔥 SickLeaveComponent ngOnInit called');
+    console.log('🔍 localStorage contents:', {
+      fileNum: localStorage.getItem('fileNum'),
+      accessToken: localStorage.getItem('accessToken') ? 'exists' : 'missing',
+      isLoggedIn: localStorage.getItem('isLoggedIn'),
+      userNameAR: localStorage.getItem('userNameAR')
+    });
+    
+    // Load medical documents immediately
+    this.loadMedicalDocuments();
   }
 
   ngOnDestroy(): void {
@@ -87,6 +111,97 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
           this.errorMessage = 'Failed to load doctors. Please try again later.';
         }
       });
+  }
+
+  private loadMedicalDocuments(): void {
+    console.log('🚀 Starting loadMedicalDocuments...');
+    this.isLoadingDocuments = true;
+    this.errorMessage = '';
+
+    // Check if fileNum exists in localStorage
+    const fileNum = localStorage.getItem('fileNum');
+    console.log('🔍 Debug: fileNum from localStorage:', `"${fileNum}"`);
+    
+    if (!fileNum || fileNum.trim() === '') {
+      this.isLoadingDocuments = false;
+      this.errorMessage = 'No patient file number found. Please login first.';
+      console.error('⚠️ No fileNum in localStorage. Available keys:', Object.keys(localStorage));
+      console.error('⚠️ localStorage fileNum value:', localStorage.getItem('fileNum'));
+      return;
+    }
+
+    console.log('✅ FileNum found, calling service getMedicalDocuments...');
+    this.sickLeaveService.getMedicalDocuments()
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => {
+          this.isLoadingDocuments = false;
+          console.log('🏁 loadMedicalDocuments finalized');
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          console.log('✅ Medical documents API response received:', response);
+          this.medicalDocuments = response.data || [];
+          console.log('📊 Processed medical documents:', this.medicalDocuments);
+          if (this.medicalDocuments.length === 0) {
+            console.log('📝 No medical documents found for patient');
+          } else {
+            console.log(`📋 Found ${this.medicalDocuments.length} medical documents`);
+          }
+        },
+        error: (error) => {
+          console.error('❌ Error in loadMedicalDocuments subscribe:', error);
+          this.errorMessage = `Failed to load sick leave records: ${error.message || error || 'Unknown error'}`;
+          console.error('🔧 Full error object:', error);
+        }
+      });
+  }
+
+  toggleCreateForm(): void {
+    this.showCreateForm = !this.showCreateForm;
+    if (this.showCreateForm && this.doctors.length === 0) {
+      this.loadDoctors();
+    }
+  }
+
+  formatDate(dateString: string): string {
+    if (!dateString) return '';
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    } catch {
+      return dateString;
+    }
+  }
+
+  // Handle card click to navigate to create request page
+  onCardClick(document?: any): void {
+    console.log('📜 Card clicked, navigating to create request page');
+    if (document) {
+      console.log('📝 Document data:', document);
+      // Store document data in sessionStorage
+      sessionStorage.setItem('selectedDocument', JSON.stringify(document));
+    }
+    
+    // Navigate to create request page (note: route is case-sensitive - SickLeave not sick-leave)
+    this.router.navigate(['/SickLeave/create']);
+    console.log('🚀 Navigation triggered to /SickLeave/create');
+  }
+
+  // Navigate back to dashboard
+  goBack(): void {
+    this.router.navigate(['/dashboard']);
+  }
+
+  // Manual retry method for debugging
+  retryLoadMedicalDocuments(): void {
+    console.log('🔄 Manual retry requested by user');
+    this.loadMedicalDocuments();
   }
 
   onSubmit(): void {
@@ -199,6 +314,7 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
         .subscribe({
           next: (response) => {
             this.successMessage = 'PDF request sent successfully! Check your downloads folder.';
+            this.loadMedicalDocuments(); // Reload documents to show new record
             console.log('PDF webhook response:', response);
           },
           error: (error) => {
@@ -236,6 +352,7 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
           next: (response) => {
             this.successMessage = 'Sick leave request sent to SEHA successfully! Reference ID: SL' + Date.now();
             this.sickLeaveForm.reset();
+            this.loadMedicalDocuments(); // Reload documents to show new record
             console.log('SEHA webhook response:', response);
           },
           error: (error) => {

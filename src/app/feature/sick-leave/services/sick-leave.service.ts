@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';  // Makes this class available for d
 import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';  // For making API calls
 import { Observable, throwError } from 'rxjs';  // For handling asynchronous operations
 import { catchError, map, retry } from 'rxjs/operators';  // For processing API responses
-import { SickLeaveRequest, SickLeaveResponse, Doctor, WebhookSickLeaveRequest } from '../model/sick-leave.model';  // Our data models
+import { SickLeaveRequest, SickLeaveResponse, Doctor, WebhookSickLeaveRequest, MedicalDocumentResponse, MedicalDocumentRequest } from '../model/sick-leave.model';  // Our data models
 
 // @Injectable decorator tells Angular this class can be injected into other components
 // providedIn: 'root' means this service is available throughout the entire app
@@ -15,6 +15,7 @@ export class SickLeaveService {
   private doctorsApiUrl = 'http://appointment.rsys.life:85/api/Doctors/GetDoctorsAllNames?appId=1&branchId=0';
   private sickLeaveApiUrl = 'http://appointment.rsys.life:85/api/SickLeave'; // Base URL for sick leave operations
   private webhookApiUrl = 'https://saautomation.rsys.life/webhook/sickleaverequest'; // External webhook API
+  private medicalDocumentApiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/MedicalDocument'; // External medical document API
 
   // Constructor runs when this service is created
   // We inject HttpClient so we can make API calls
@@ -173,6 +174,26 @@ export class SickLeaveService {
   };
 
   /**
+   * Method to call the external webhook API with custom form data
+   * Takes a complete webhook request object built from the form
+   */
+  callSickLeaveWebhookWithData(webhookRequest: WebhookSickLeaveRequest): Observable<any> {
+    console.log('🚀 Calling webhook API:', this.webhookApiUrl);
+    console.log('📝 Webhook payload:', webhookRequest);
+    
+    // Create headers for the webhook request
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    
+    // Make the webhook API call
+    return this.http.post<any>(this.webhookApiUrl, webhookRequest, { headers })
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
+
+  /**
    * Method to call the external webhook API for sick leave requests
    * Takes form data and combines it with user data from localStorage
    */
@@ -226,6 +247,75 @@ export class SickLeaveService {
     return this.http.post<any>(this.webhookApiUrl, webhookRequest, { headers })
       .pipe(
         catchError(this.handleError)
+      );
+  }
+
+  /**
+   * Method to get medical documents (sick leave records) for the current patient
+   * Uses fileNum from localStorage as patientMrn directly (no encoding needed)
+   */
+  getMedicalDocuments(): Observable<MedicalDocumentResponse> {
+    // Get patient file number from localStorage
+    const fileNum = localStorage.getItem('fileNum') || '';
+    
+    if (!fileNum) {
+      console.error('⚠️ No fileNum found in localStorage');
+      return throwError(() => new Error('Patient file number not found. Please login again.'));
+    }
+    
+    const patientMrnToSend = fileNum.trim();
+    
+    // Create request payload using fileNum from localStorage
+    const requestPayload: MedicalDocumentRequest = {
+      patientMrn: patientMrnToSend,
+      documentType: 'SICKLEAVE'
+    };
+    
+    console.log('🚀 Calling medical documents API:', this.medicalDocumentApiUrl);
+    console.log('📝 Request payload:', JSON.stringify(requestPayload, null, 2));
+    console.log('🔍 Type of patientMrn:', typeof patientMrnToSend);
+    console.log('🔍 Length of patientMrn:', patientMrnToSend.length);
+    console.log('📋 fileNum from localStorage:', `"${fileNum}"`);
+    console.log('🎯 patientMrn being sent:', `"${patientMrnToSend}"`);
+    
+    // Check if patientMrn contains any special characters
+    const hasSpecialChars = /[^a-zA-Z0-9]/.test(patientMrnToSend);
+    console.log('⚠️ Has special characters:', hasSpecialChars);
+    
+    // Use the exact authorization header that works in Postman
+    // Username: AHCSecretKey, Password: ZGF0YW9jZWFuQDIwMjI= (use as-is, not decoded)
+    const username = 'AHCSecretKey';
+    const password = 'ZGF0YW9jZWFuQDIwMjI=';
+    const credentials = `${username}:${password}`;
+    const basicAuth = btoa(credentials);
+    
+    const headers = new HttpHeaders({
+      'Connection-Type': 'mobile',
+      'Content-Type': 'application/json',
+      'Authorization': `Basic ${basicAuth}`
+    });
+    
+    console.log('🔑 Using Basic Auth credentials');
+    console.log('👤 Username:', username);
+    console.log('🔐 Password:', password);
+    console.log('📝 Combined:', credentials);
+    console.log('🔐 Base64 encoded:', basicAuth);
+    console.log('📤 Authorization header:', `Basic ${basicAuth}`);
+    
+    // Make the API call
+    return this.http.post<MedicalDocumentResponse>(this.medicalDocumentApiUrl, requestPayload, { headers })
+      .pipe(
+        retry(1), // Retry once if it fails
+        map(response => {
+          console.log('✅ Medical documents API response:', response);
+          return response;
+        }),
+        catchError((error) => {
+          console.error('❌ Medical documents API error:', error);
+          console.error('Error status:', error.status);
+          console.error('Error body:', error.error);
+          return this.handleError(error);
+        })
       );
   }
 
