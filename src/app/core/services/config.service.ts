@@ -8,9 +8,9 @@ export class ConfigService {
 
   private get authBaseUrl(): string {
     if (typeof window !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      return 'https://localhost:7291/api/AuthorizationForWeb';
+      return 'http://appointment.rsys.life:85/api/AuthorizationForWeb';
     }
-    return 'https://appointment.rsys.life/api/AuthorizationForWeb';
+    return 'http://appointment.rsys.life:85/api/AuthorizationForWeb';
   }
 
   readonly auth = {
