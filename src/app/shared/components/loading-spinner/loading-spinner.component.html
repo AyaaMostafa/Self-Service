@@ -1,0 +1,6 @@
+<div *ngIf="isLoading" class="loading-container" [class.overlay]="overlay">
+  <div class="spinner-wrapper" [class.small]="size === 'small'" [class.large]="size === 'large'">
+    <div class="spinner"></div>
+  </div>
+  <p class="loading-text">{{ message }}</p>
+</div>

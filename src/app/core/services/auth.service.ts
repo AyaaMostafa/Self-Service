@@ -109,7 +109,7 @@ export class AuthService {
     };
 
     return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
-      timeout(20000), 
+      timeout(20000),
       tap(res => {
         this.saveLoginData(res.data.data);
         this._isLoggedIn$.next(true);
@@ -128,18 +128,20 @@ export class AuthService {
     );
   }
 
-  private saveLoginData(data: any) {
-    localStorage.setItem('accessToken', data.token);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    localStorage.setItem('isLoggedIn', 'true');
-    localStorage.setItem('userNameAR', data.patient.nameAR || 'المستخدم');
-    localStorage.setItem('userNameEN', data.patient.nameEN || 'User');
-    localStorage.setItem('userName', data.patient.nameAR || data.patient.nameEN || 'المستخدم');
-    localStorage.setItem('identityNo', data.patient.identityNo);
-    localStorage.setItem('phone', data.patient.telephone);
-    localStorage.setItem('dob', data.patient.dob);
-    localStorage.setItem('fileNum', data.patient.fileNum);
-  }
+private saveLoginData(data: any) {
+  localStorage.setItem('accessToken', data.token);
+  localStorage.setItem('refreshToken', data.refreshToken);
+  localStorage.setItem('isLoggedIn', 'true');
+  localStorage.setItem('userNameAR', data.patient.nameAR || 'المستخدم');
+  localStorage.setItem('userNameEN', data.patient.nameEN || 'User');
+  localStorage.setItem('userName', data.patient.nameAR || data.patient.nameEN || 'المستخدم');
+  localStorage.setItem('identityNo', data.patient.identityNo);
+  localStorage.setItem('phone', data.patient.telephone);
+  localStorage.setItem('dob', data.patient.dob || '');
+  localStorage.setItem('fileNum', data.patient.fileNum || data.patient.patFileNum || '47057'); // مهم جدًا
+  localStorage.setItem('patientId', data.patient.fileNum || '47057');
+  localStorage.setItem('patientName', data.patient.nameAR || data.patient.nameEN);
+}
 
   refreshAccessToken(): Observable<any> {
     if (!this.accessToken || !this.refreshTokenValue) {

@@ -4,26 +4,33 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslationService } from '../../../../core/services/translation.service';
-import { ReportsService } from '../../../../core/services/reports.service';
+import { ReportsService } from '../../../reports-category/services/reports-category.service';
+import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner.component'; // ← جديد
 import { format } from 'date-fns';
 
 @Component({
   selector: 'app-lab-reports',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TranslateModule,
+    LoadingSpinnerComponent
+  ],
   templateUrl: './lab-reports.component.html',
   styleUrls: ['./lab-reports.component.css']
 })
 export class LabReportsComponent implements OnInit {
   currentLang = 'ar';
   reports: any[] = [];
-  patientName = localStorage.getItem('patientName') || 'محمد أحمد';
+  patientName = localStorage.getItem('patientName') || localStorage.getItem('userNameAR') || 'محمد أحمد';
 
-  // Date Range
   fromDate: string = '';
   toDate: string = '';
   today = format(new Date(), 'yyyy-MM-dd');
   isLoading = false;
+
+  private readonly reportType: 'L' = 'L';
 
   constructor(
     private location: Location,
@@ -47,42 +54,78 @@ export class LabReportsComponent implements OnInit {
     this.fetchReports(this.today, this.today);
   }
 
+  formatDateInput(event: any, type: 'from' | 'to') {
+    let value = event.target.value.replace(/[^\d]/g, '');
+    if (value.length > 8) value = value.slice(0, 8);
+
+    if (value.length >= 5) value = value.slice(0, 4) + '-' + value.slice(4);
+    if (value.length >= 8) value = value.slice(0, 7) + '-' + value.slice(7);
+
+    if (type === 'from') this.fromDate = value;
+    if (type === 'to') this.toDate = value;
+  }
+
+  // التحقق من صحة التاريخ عند الخروج من الحقل
+  validateAndFormat(type: 'from' | 'to') {
+    const value = type === 'from' ? this.fromDate : this.toDate;
+    const cleaned = value.replace(/[^\d]/g, '');
+
+    if (cleaned.length === 8) {
+      const formatted = `${cleaned.slice(0,4)}-${cleaned.slice(4,6)}-${cleaned.slice(6,8)}`;
+      if (this.isValidDate(formatted)) {
+        if (type === 'from') this.fromDate = formatted;
+        if (type === 'to') this.toDate = formatted;
+        this.onDateRangeChange();
+        return;
+      }
+    }
+
+    if (type === 'from') this.fromDate = '';
+    if (type === 'to') this.toDate = '';
+  }
+
+  isValidDate(dateString: string): boolean {
+    const regex = /^\d{4}-\d{2}-\d{2}$/;
+    if (!regex.test(dateString)) return false;
+    const date = new Date(dateString);
+    const timestamp = date.getTime();
+    if (typeof timestamp !== 'number' || Number.isNaN(timestamp)) return false;
+    return date.toISOString().startsWith(dateString);
+  }
+
   onDateRangeChange() {
-    if (this.isValidRange) {
+    if (this.fromDate && this.toDate && this.fromDate <= this.toDate) {
       this.fetchReports(this.fromDate, this.toDate);
     }
-  }
-
-  searchByRange() {
-    if (this.isValidRange) {
-      this.fetchReports(this.fromDate, this.toDate);
-    }
-  }
-
-  get isValidRange(): boolean {
-    if (!this.fromDate || !this.toDate) return false;
-    return this.fromDate <= this.toDate;
   }
 
   private fetchReports(fromDate: string, toDate: string) {
     this.isLoading = true;
-    this.reportsService.getReports('L', fromDate, toDate).subscribe({
+
+    this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
-        this.reports = res.code === 200 && res.data ? res.data : [];
+        console.log('استجابة API (المعمل):', res);
+
+        if (res.code === 200 && res.data?.length > 0) {
+          this.reports = res.data;
+        } else {
+          this.reports = [];
+        }
         this.isLoading = false;
       },
-      error: () => {
+      error: (err) => {
+        console.error('خطأ في جلب تقارير المعمل:', err);
         this.reports = [];
         this.isLoading = false;
-        this.showToast('فشل تحميل التقارير', 'warning');
+        this.showToast('فشل تحميل التقارير، تأكد من الاتصال بالإنترنت', 'warning');
       }
     });
   }
 
   downloadReport(report: any) {
-    const reportWithType = { ...report, respCenterType: 'L' };
-    this.reportsService.sendReportToWhatsApp(reportWithType).subscribe({
-      next: () => this.showToast('تم إرسال التقرير إلى واتسابك بنجاح!', 'success'),
+    const payload = { ...report, respCenterType: 'L' };
+    this.reportsService.sendReportToWhatsApp(payload).subscribe({
+      next: () => this.showToast('تم إرسال التحليل إلى واتسابك بنجاح!', 'success'),
       error: () => this.showToast('جاري المعالجة.. سيصلك التقرير قريبًا', 'warning')
     });
   }
@@ -93,26 +136,12 @@ export class LabReportsComponent implements OnInit {
     toast.style.cssText = `
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
       background: ${type === 'success' ? '#10b981' : '#f59e0b'};
-      color: white; padding: 20px 50px; border-radius: 16px; font-size: 18px;
-      font-weight: bold; z-index: 9999; box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-      animation: fadeInOut 3s forwards; direction: rtl; font-family: 'Cairo', sans-serif;
+      color: white; padding: 18px 40px; border-radius: 16px; font-size: 18px;
+      font-weight: bold; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      font-family: 'Cairo', sans-serif; direction: rtl; text-align: center;
     `;
     document.body.appendChild(toast);
-
-    const style = document.createElement('style');
-    style.innerHTML = `
-      @keyframes fadeInOut {
-        0% { opacity: 0; transform: translate(-50%, -70%); }
-        15%, 85% { opacity: 1; transform: translate(-50%, -50%); }
-        100% { opacity: 0; transform: translate(-50%, -30%); }
-      }
-    `;
-    document.head.appendChild(style);
-
-    setTimeout(() => {
-      document.body.removeChild(toast);
-      document.head.removeChild(style);
-    }, 3000);
+    setTimeout(() => toast.remove(), 3000);
   }
 
   goBack() {
