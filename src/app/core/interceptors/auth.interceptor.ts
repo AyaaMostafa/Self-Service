@@ -10,12 +10,15 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     console.log('🔄 Interceptor processing request:', request.url);
     
-    // Exclude medical documents API from Bearer token (it uses Basic Auth)
+    // Exclude APIs that use Basic Auth instead of Bearer token
     const medicalDocumentApiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/MedicalDocument';
-    const isMedicalDocumentApi = request.url.includes(medicalDocumentApiUrl);
+    const patientApprovalsApiUrl = 'https://patientgateapi.rsys.life:551/api/Authorization/PatientApprovals';
     
-    if (isMedicalDocumentApi) {
-      console.log('🏥 Medical Documents API detected - skipping Bearer token interceptor');
+    const isMedicalDocumentApi = request.url.includes(medicalDocumentApiUrl);
+    const isPatientApprovalsApi = request.url.includes(patientApprovalsApiUrl);
+    
+    if (isMedicalDocumentApi || isPatientApprovalsApi) {
+      console.log('🏥 Basic Auth API detected - skipping Bearer token interceptor');
       console.log('📝 This API uses Basic Auth, headers will be set by service');
       return next.handle(request);
     }

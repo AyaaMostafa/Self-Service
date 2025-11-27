@@ -34,6 +34,7 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
   successMessage = '';
   showCreateForm = false;
   currentLang = 'ar';
+  patientName = '';
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -47,6 +48,7 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
     this.translationService.currentLang$.subscribe(lang => {
       this.currentLang = lang;
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      this.updatePatientName();
     });
   }
 
@@ -58,6 +60,9 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
       isLoggedIn: localStorage.getItem('isLoggedIn'),
       userNameAR: localStorage.getItem('userNameAR')
     });
+    
+    // Load patient name based on current language
+    this.updatePatientName();
     
     // Load medical documents immediately
     this.loadMedicalDocuments();
@@ -196,6 +201,14 @@ export class SickLeaveComponent implements OnInit, OnDestroy {
   // Navigate back to dashboard
   goBack(): void {
     this.router.navigate(['/dashboard']);
+  }
+
+  updatePatientName(): void {
+    if (this.currentLang === 'ar') {
+      this.patientName = localStorage.getItem('userNameAR') || 'المريض';
+    } else {
+      this.patientName = localStorage.getItem('userNameEN') || 'Patient';
+    }
   }
 
   // Manual retry method for debugging

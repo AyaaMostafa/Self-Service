@@ -6,6 +6,10 @@
           <i class="bi bi-chevron-left"></i>
           {{ 'BACK' | translate }}
         </button>
+        <div class="patient-name" *ngIf="patientName || model.patientId">
+          {{ patientName }}
+          <span class="file-num" *ngIf="model.patientId">#{{ model.patientId }}</span>
+        </div>
       </div>
       <div class="header-content">
         <h2>{{ 'PRESCRIPTIONS.TITLE' | translate }}</h2>
@@ -17,22 +21,19 @@
       <div class="form-row">
         <div class="form-field grow">
           <label>{{ 'PRESCRIPTIONS_FORM.PATIENT_ID' | translate }}</label>
-          <input name="patientId" [(ngModel)]="model.patientId" required class="form-control" />
+          <input name="patientId" [(ngModel)]="model.patientId" disabled class="form-control" />
         </div>
         <div class="form-field">
           <label>{{ 'PRESCRIPTIONS_FORM.FROM_DATE' | translate }}</label>
-          <input type="date" name="fromDate" [(ngModel)]="model.fromDate" required class="form-control" />
+          <input type="date" name="fromDate" [(ngModel)]="model.fromDate" (change)="onDateChange()" class="form-control" />
         </div>
         <div class="form-field">
           <label>{{ 'PRESCRIPTIONS_FORM.TO_DATE' | translate }}</label>
-          <input type="date" name="toDate" [(ngModel)]="model.toDate" required class="form-control" />
+          <input type="date" name="toDate" [(ngModel)]="model.toDate" (change)="onDateChange()" class="form-control" />
         </div>
         <div class="form-field form-actions">
           <button type="submit" [disabled]="isLoading" class="submit-btn">
             {{ 'PRESCRIPTIONS_FORM.SEARCH' | translate }}
-          </button>
-          <button type="button" (click)="sendWebhook()" [disabled]="isLoading" class="send-btn">
-            {{ 'PRESCRIPTIONS.SEND_REPORT' | translate }}
           </button>
         </div>
       </div>
@@ -49,6 +50,7 @@
           <th>{{ 'PRESCRIPTIONS.TABLE.DOCTOR_ENG' | translate }}</th>
           <th>{{ 'PRESCRIPTIONS.TABLE.DOCTOR_ARB' | translate }}</th>
           <th>{{ 'PRESCRIPTIONS.TABLE.REPORT' | translate }}</th>
+          <th>{{ 'PRESCRIPTIONS.SEND_REPORT' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -59,6 +61,9 @@
           <td>{{ it.doctorEngName }}</td>
           <td>{{ it.doctorArbName }}</td>
           <td *ngIf="it.rptId">{{ it.rptId }}</td>
+          <td>
+            <button class="send-btn" (click)="sendWebhookFor(it)" [disabled]="isLoading">{{ 'PRESCRIPTIONS.SEND_REPORT' | translate }}</button>
+          </td>
         </tr>
       </tbody>
     </table>

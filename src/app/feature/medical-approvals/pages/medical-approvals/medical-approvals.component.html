@@ -9,8 +9,11 @@
           {{ 'MEDICAL_APPROVALS_PAGE.BACK' | translate }}
         </button>
       </div>
-      <h2 class="card-title">{{ 'MEDICAL_APPROVALS_PAGE.TITLE' | translate }}</h2>
-      <p class="card-description">{{ 'MEDICAL_APPROVALS_PAGE.DESCRIPTION' | translate }}</p>
+      <div [class]="currentLang === 'ar' ? 'text-right' : 'text-left'">
+        <h2 class="card-title">{{ 'MEDICAL_APPROVALS_PAGE.TITLE' | translate }}</h2>
+        <p class="card-description">{{ 'MEDICAL_APPROVALS_PAGE.DESCRIPTION' | translate }}</p>
+        <p class="patient-name">{{ patientName }}</p>
+      </div>
     </div>
 
     <!-- Main content area of the card -->

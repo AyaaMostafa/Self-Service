@@ -10,8 +10,11 @@
           {{ 'SICK_LEAVE_PAGE.BACK' | translate }}
         </button>
       </div>
-      <h2 class="card-title">{{ 'SICK_LEAVE_PAGE.TITLE' | translate }}</h2>
-      <p class="card-description">{{ 'SICK_LEAVE_PAGE.DESCRIPTION' | translate }}</p>
+      <div [class]="currentLang === 'ar' ? 'text-right' : 'text-left'">
+        <h2 class="card-title">{{ 'SICK_LEAVE_PAGE.TITLE' | translate }}</h2>
+        <p class="card-description">{{ 'SICK_LEAVE_PAGE.DESCRIPTION' | translate }}</p>
+        <p class="patient-name">{{ patientName }}</p>
+      </div>
     </div>
     
     <!-- Main content area of the card -->
