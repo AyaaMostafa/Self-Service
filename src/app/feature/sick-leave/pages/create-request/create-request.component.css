@@ -2,7 +2,6 @@
   max-width: 900px;
   margin: 2rem auto;
   padding: 0 1rem;
-  direction: rtl;
 }
 
 .card {
@@ -57,9 +56,24 @@
 }
 
 .card-description {
-  margin: 0;
+  margin: 0 0 0.5rem 0;
   opacity: 0.9;
   font-size: 1rem;
+}
+
+.patient-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0 0;
+  opacity: 1;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-left {
+  text-align: left;
 }
 
 .card-body {

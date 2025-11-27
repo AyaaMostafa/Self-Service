@@ -18,6 +18,7 @@ export class MedicalApprovalsComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
   currentLang = 'ar';
+  patientName = '';
 
   constructor(
     private approvalsService: MedicalApprovalsService,
@@ -28,10 +29,12 @@ export class MedicalApprovalsComponent implements OnInit {
     this.translationService.currentLang$.subscribe(lang => {
       this.currentLang = lang;
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      this.updatePatientName();
     });
   }
 
   ngOnInit(): void {
+    this.updatePatientName();
     this.loadApprovals();
   }
 
@@ -81,5 +84,13 @@ export class MedicalApprovalsComponent implements OnInit {
 
   retryLoad(): void {
     this.loadApprovals();
+  }
+
+  updatePatientName(): void {
+    if (this.currentLang === 'ar') {
+      this.patientName = localStorage.getItem('userNameAR') || 'المريض';
+    } else {
+      this.patientName = localStorage.getItem('userNameEN') || 'Patient';
+    }
   }
 }

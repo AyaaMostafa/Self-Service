@@ -2,13 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { SickLeaveService } from '../../services/sick-leave.service';
 import { MedicalDocumentData } from '../../model/sick-leave.model';
+import { TranslationService } from '../../../../core/services/translation.service';
 
 @Component({
   selector: 'app-create-request',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
   templateUrl: './create-request.component.html',
   styleUrls: ['./create-request.component.css']
 })
@@ -19,13 +21,22 @@ export class CreateRequestComponent implements OnInit {
   isSubmittingSeha = false;
   errorMessage = '';
   successMessage = '';
+  currentLang = 'ar';
+  patientName = '';
 
   constructor(
     private fb: FormBuilder,
     private sickLeaveService: SickLeaveService,
-    private router: Router
+    private router: Router,
+    private translationService: TranslationService
   ) {
     this.requestForm = this.createForm();
+    this.currentLang = this.translationService.getCurrentLang();
+    this.translationService.currentLang$.subscribe(lang => {
+      this.currentLang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      this.updatePatientName();
+    });
   }
 
   ngOnInit(): void {
@@ -38,6 +49,9 @@ export class CreateRequestComponent implements OnInit {
     
     // Load user data from localStorage
     this.loadUserData();
+    
+    // Load patient name based on current language
+    this.updatePatientName();
   }
 
   private createForm(): FormGroup {
@@ -91,7 +105,7 @@ export class CreateRequestComponent implements OnInit {
 
   onSubmitPDF(): void {
     if (this.requestForm.invalid) {
-      this.errorMessage = 'يرجى ملء جميع الحقول المطلوبة';
+      this.errorMessage = this.translationService.translate('CREATE_SICK_LEAVE.ERROR_FILL_FIELDS');
       this.markFormGroupTouched(this.requestForm);
       return;
     }
@@ -135,7 +149,7 @@ export class CreateRequestComponent implements OnInit {
       .subscribe({
         next: (response) => {
           console.log('✅ PDF request successful:', response);
-          this.successMessage = 'تم إرسال طلب PDF بنجاح';
+          this.successMessage = this.translationService.translate('CREATE_SICK_LEAVE.SUCCESS');
           this.isSubmittingPdf = false;
           
           setTimeout(() => {
@@ -144,7 +158,7 @@ export class CreateRequestComponent implements OnInit {
         },
         error: (error) => {
           console.error('❌ PDF request failed:', error);
-          this.errorMessage = 'فشل في إرسال طلب PDF. يرجى المحاولة مرة أخرى.';
+          this.errorMessage = error || this.translationService.translate('CREATE_SICK_LEAVE.ERROR_FILL_FIELDS');
           this.isSubmittingPdf = false;
         }
       });
@@ -152,7 +166,7 @@ export class CreateRequestComponent implements OnInit {
 
   onSubmitSeha(): void {
     if (this.requestForm.invalid) {
-      this.errorMessage = 'يرجى ملء جميع الحقول المطلوبة';
+      this.errorMessage = this.translationService.translate('CREATE_SICK_LEAVE.ERROR_FILL_FIELDS');
       this.markFormGroupTouched(this.requestForm);
       return;
     }
@@ -196,7 +210,7 @@ export class CreateRequestComponent implements OnInit {
       .subscribe({
         next: (response) => {
           console.log('✅ SEHA request successful:', response);
-          this.successMessage = 'تم إرسال الطلب إلى صحة بنجاح';
+          this.successMessage = this.translationService.translate('CREATE_SICK_LEAVE.SUCCESS');
           this.isSubmittingSeha = false;
           
           setTimeout(() => {
@@ -205,7 +219,7 @@ export class CreateRequestComponent implements OnInit {
         },
         error: (error) => {
           console.error('❌ SEHA request failed:', error);
-          this.errorMessage = 'فشل في إرسال الطلب إلى صحة. يرجى المحاولة مرة أخرى.';
+          this.errorMessage = error || this.translationService.translate('CREATE_SICK_LEAVE.ERROR_FILL_FIELDS');
           this.isSubmittingSeha = false;
         }
       });
@@ -216,6 +230,14 @@ export class CreateRequestComponent implements OnInit {
     sessionStorage.removeItem('selectedDocument');
     // Navigate back to sick leave list (note: route is case-sensitive)
     this.router.navigate(['/SickLeave']);
+  }
+
+  updatePatientName(): void {
+    if (this.currentLang === 'ar') {
+      this.patientName = localStorage.getItem('userNameAR') || 'المريض';
+    } else {
+      this.patientName = localStorage.getItem('userNameEN') || 'Patient';
+    }
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
