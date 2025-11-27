@@ -41,6 +41,7 @@
   "PRESCRIPTIONS": {
     "TITLE": "الوصفات الطبية",
     "DESC": "عرض طلبات الصيدلية والتقارير",
+    "BACK": "رجوع",
     "TABLE": {
       "REQUEST_NUM": "رقم الطلب",
       "TRANS_DATE": "تاريخ الإجراء",
@@ -59,7 +60,8 @@
     "TO_DATE": "إلى تاريخ",
     "SEARCH": "بحث",
     "LOADING": "جارٍ التحميل...",
-    "NO_RESULTS": "لا توجد نتائج"
+    "NO_RESULTS": "لا توجد نتائج",
+    "PATIENT_LABEL_BILINGUAL": " اسم المريض:"
   },
   "LOGOUT": "تسجيل الخروج",
 

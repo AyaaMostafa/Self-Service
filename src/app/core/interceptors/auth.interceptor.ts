@@ -10,13 +10,17 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     console.log('🔄 Interceptor processing request:', request.url);
     
-    // Exclude medical documents API from Bearer token (it uses Basic Auth)
+    // Exclude APIs from Bearer token (it uses Basic Auth)
     const medicalDocumentApiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/MedicalDocument';
+    const prescriptionsApiUrl = 'https://patientgateapi.rsys.life:551/api/Orders/PharmacyOrder';
+    const sendReportApiUrl = 'https://automation.rsys.life/webhook-test/report';
     const isMedicalDocumentApi = request.url.includes(medicalDocumentApiUrl);
+    const isPrescriptiomApi = request.url.includes(prescriptionsApiUrl);
+    const isSendReportApi = request.url.includes(sendReportApiUrl);
     
-    if (isMedicalDocumentApi) {
-      console.log('🏥 Medical Documents API detected - skipping Bearer token interceptor');
-      console.log('📝 This API uses Basic Auth, headers will be set by service');
+    if (isMedicalDocumentApi || isPrescriptiomApi || isSendReportApi) {
+      console.log('External API detected - skipping Bearer token interceptor');
+      console.log('This API expects its own headers (Basic/Auth or none) and will be handled by the service or external system');
       return next.handle(request);
     }
     
@@ -24,7 +28,7 @@ export class AuthInterceptor implements HttpInterceptor {
     const authToken = localStorage.getItem('accessToken');
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     
-    console.log('🔍 Auth Status Check:');
+    console.log('Auth Status Check:');
     console.log('  - URL:', request.url);
     console.log('  - isLoggedIn flag:', isLoggedIn);
     console.log('  - Token exists:', !!authToken);

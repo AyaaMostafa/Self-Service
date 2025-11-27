@@ -4,18 +4,23 @@
       <div class="header-top">
         <button class="back-btn" (click)="goBack()">
           <i class="bi bi-chevron-left"></i>
-          {{ 'BACK' | translate }}
+          {{ 'PRESCRIPTIONS.BACK' | translate }}
         </button>
-        <div class="patient-name" *ngIf="patientName || model.patientId">
-          {{ patientName }}
-          <span class="file-num" *ngIf="model.patientId">#{{ model.patientId }}</span>
-        </div>
       </div>
       <div class="header-content">
+        <div class="patient-name text-center" *ngIf="patientName || model.patientId">
+          <span class="patient-label">{{ 'PRESCRIPTIONS_FORM.PATIENT_LABEL_BILINGUAL' | translate }}</span>
+          <div class="patient-info">
+            {{ patientName }}
+            <span class="file-num" *ngIf="model.patientId">#{{ model.patientId }}</span>
+          </div>
+        </div>
         <h2>{{ 'PRESCRIPTIONS.TITLE' | translate }}</h2>
         <p>{{ 'PRESCRIPTIONS.DESC' | translate }}</p>
       </div>
     </div>
+
+    <div class="card-body">
 
     <form #f="ngForm" (ngSubmit)="onSubmit(f)">
       <div class="form-row">
@@ -67,7 +72,7 @@
         </tr>
       </tbody>
     </table>
-
     <div *ngIf="!isLoading && items.length === 0" class="no-results">{{ 'PRESCRIPTIONS_FORM.NO_RESULTS' | translate }}</div>
+    </div><!-- .card-body -->
   </div>
 </div>
