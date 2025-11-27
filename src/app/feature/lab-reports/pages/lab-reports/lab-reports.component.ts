@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { CommonModule } from '@angular/common';
@@ -5,31 +6,24 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { ReportsService } from '../../../reports-category/services/reports-category.service';
-import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner.component'; // ← جديد
+import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner.component';
 import { format } from 'date-fns';
 
 @Component({
   selector: 'app-lab-reports',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    TranslateModule,
-    LoadingSpinnerComponent
-  ],
+  imports: [CommonModule, FormsModule, TranslateModule, LoadingSpinnerComponent],
   templateUrl: './lab-reports.component.html',
   styleUrls: ['./lab-reports.component.css']
 })
 export class LabReportsComponent implements OnInit {
   currentLang = 'ar';
   reports: any[] = [];
-  patientName = localStorage.getItem('patientName') || localStorage.getItem('userNameAR') || 'محمد أحمد';
-
-  fromDate: string = '';
-  toDate: string = '';
+  patientName = localStorage.getItem('patientName') || localStorage.getItem('userNameAR') || 'المريض';
+  fromDate = '';
+  toDate = '';
   today = format(new Date(), 'yyyy-MM-dd');
   isLoading = false;
-
   private readonly reportType: 'L' = 'L';
 
   constructor(
@@ -57,19 +51,15 @@ export class LabReportsComponent implements OnInit {
   formatDateInput(event: any, type: 'from' | 'to') {
     let value = event.target.value.replace(/[^\d]/g, '');
     if (value.length > 8) value = value.slice(0, 8);
-
     if (value.length >= 5) value = value.slice(0, 4) + '-' + value.slice(4);
     if (value.length >= 8) value = value.slice(0, 7) + '-' + value.slice(7);
-
     if (type === 'from') this.fromDate = value;
     if (type === 'to') this.toDate = value;
   }
 
-  // التحقق من صحة التاريخ عند الخروج من الحقل
   validateAndFormat(type: 'from' | 'to') {
     const value = type === 'from' ? this.fromDate : this.toDate;
     const cleaned = value.replace(/[^\d]/g, '');
-
     if (cleaned.length === 8) {
       const formatted = `${cleaned.slice(0,4)}-${cleaned.slice(4,6)}-${cleaned.slice(6,8)}`;
       if (this.isValidDate(formatted)) {
@@ -79,7 +69,6 @@ export class LabReportsComponent implements OnInit {
         return;
       }
     }
-
     if (type === 'from') this.fromDate = '';
     if (type === 'to') this.toDate = '';
   }
@@ -89,7 +78,7 @@ export class LabReportsComponent implements OnInit {
     if (!regex.test(dateString)) return false;
     const date = new Date(dateString);
     const timestamp = date.getTime();
-    if (typeof timestamp !== 'number' || Number.isNaN(timestamp)) return false;
+    if (typeof timestamp !== 'number' || isNaN(timestamp)) return false;
     return date.toISOString().startsWith(dateString);
   }
 
@@ -101,23 +90,16 @@ export class LabReportsComponent implements OnInit {
 
   private fetchReports(fromDate: string, toDate: string) {
     this.isLoading = true;
-
     this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
-        console.log('استجابة API (المعمل):', res);
-
-        if (res.code === 200 && res.data?.length > 0) {
-          this.reports = res.data;
-        } else {
-          this.reports = [];
-        }
+        this.reports = res.data || [];
         this.isLoading = false;
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('خطأ في جلب تقارير المعمل:', err);
         this.reports = [];
         this.isLoading = false;
-        this.showToast('فشل تحميل التقارير، تأكد من الاتصال بالإنترنت', 'warning');
+        this.showToast(err.messageAr || 'فشل تحميل التقارير', 'warning');
       }
     });
   }
