@@ -1,19 +1,27 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { TranslationService } from '../../../core/services/translation.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { CarouselComponent } from '../../../core/components/carousel/carousel.component';
 import { LoginModalComponent } from '../../auth/componets/login-modal/login-modal.component';
+import { SessionRenewModalComponent } from '../../auth/componets/session-renew-modal/session-renew-modal.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, TranslateModule, CarouselComponent, LoginModalComponent],
+  imports: [
+    CommonModule,
+    TranslateModule,
+    CarouselComponent,
+    LoginModalComponent,
+    SessionRenewModalComponent
+  ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnDestroy {
   currentLang = 'ar';
   showLoginModal = false;
   userName = 'الزائر';
@@ -21,7 +29,8 @@ export class DashboardComponent implements OnInit {
 
   constructor(
     private translationService: TranslationService,
-    private router: Router
+    private router: Router,
+    public authService: AuthService  // public for template access
   ) {
     this.currentLang = this.translationService.getCurrentLang();
     this.translationService.currentLang$.subscribe(lang => {
@@ -34,56 +43,47 @@ export class DashboardComponent implements OnInit {
     this.checkLoginStatus();
   }
 
+  ngOnDestroy(): void {
+    // Cleanup if needed
+  }
+
   checkLoginStatus(): void {
     this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-    this.userName = localStorage.getItem('userName') || 'الزائر';
+    this.userName = localStorage.getItem('patientName') || 'الزائر';
     if (!this.isLoggedIn) this.showLoginModal = true;
   }
 
+  formatPhone(phone: string): string {
+    if (!phone) return '';
+    return phone.startsWith('+966') ? '0' + phone.slice(4) : phone;
+  }
+
   navigateWithAuth(route: string): void {
-    console.log('🎯 Navigation requested to:', route);
-    
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     const hasToken = !!localStorage.getItem('accessToken');
-    
-    console.log('🔍 Auth Check for navigation:');
-    console.log('  - isLoggedIn:', isLoggedIn);
-    console.log('  - hasToken:', hasToken);
-    
+
     if (isLoggedIn && hasToken) {
-      console.log('✅ User is authenticated, navigating to:', route);
       this.router.navigate([route]);
     } else {
-      console.log('❌ User not authenticated, showing login modal');
-      localStorage.setItem('pendingRoute', route); // Store the intended route
+      localStorage.setItem('pendingRoute', route);
       this.showLoginModal = true;
     }
   }
 
   onLoginSuccess(): void {
-    console.log('🎉 Login successful, updating auth status');
     this.checkLoginStatus();
     this.showLoginModal = false;
-    
-    // Check for pending route navigation
     const pendingRoute = localStorage.getItem('pendingRoute');
     if (pendingRoute) {
-      console.log('📍 Navigating to pending route:', pendingRoute);
-      localStorage.removeItem('pendingRoute'); // Clean up
+      localStorage.removeItem('pendingRoute');
       this.router.navigate([pendingRoute]);
     }
   }
 
-  goToMedicalApprovals()  { this.navigateWithAuth('/medicalapprovals'); }
-  goToSickLeave()         { this.navigateWithAuth('/SickLeave'); }
-  goToMedicalReports()    { this.navigateWithAuth('/medicalreports'); }
-  goToInvoices()          { this.navigateWithAuth('/invoices'); }
-  goToSelectApproch()     { this.navigateWithAuth('/SelectApproach'); }
-  goToPrescriptions()     { this.navigateWithAuth('/Prescriptions'); }
-
-  logout(): void {
-    localStorage.clear();
-    this.checkLoginStatus();
-    this.showLoginModal = true;
-  }
+  goToMedicalApprovals() { this.navigateWithAuth('/medicalapprovals'); }
+  goToSickLeave() { this.navigateWithAuth('/SickLeave'); }
+  goToMedicalReports() { this.navigateWithAuth('/medicalreports'); }
+  goToInvoices() { this.navigateWithAuth('/invoices'); }
+  goToSelectApproch() { this.navigateWithAuth('/SelectApproach'); }
+  goToPrescriptions() { this.navigateWithAuth('/Prescriptions'); }
 }

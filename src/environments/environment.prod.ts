@@ -2,7 +2,7 @@ export const environment = {
   production: true,
 
   // API Base URLs - Update these for production
-  AUTH_API_URL: 'https://your-production-auth-api.com/api/AuthorizationForWeb/LoginWeb',
+  AUTH_API_URL: 'https://appointment.rsys.life:85/api/AuthorizationForWeb',  
   REPORTS_API_URL: 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans',
   WHATSAPP_WEBHOOK: 'https://automation.rsys.life/webhook/report',
   SICK_LEAVE_API_URL: 'https://saautomation.rsys.life/webhook/sickleaverequest',

@@ -1,16 +1,15 @@
 <div class="dashboard-container">
   <app-carousel></app-carousel>
   <br><br>
-
   <h2 class="welcome-text">{{ 'HOME.WELCOME' | translate:{ name: userName } }}</h2>
   <p class="sub-text">{{ 'HOME.CHOOSE_SERVICE' | translate }}</p>
 
-    <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
     <div class="service-card" (click)="goToMedicalApprovals()">
-  <i class="bi bi-check-circle icon icon-approvals" aria-hidden="true"></i>
-  <h3>{{ 'HOME.APPROVALS.TITLE' | translate }}</h3>
-  <p>{{ 'HOME.APPROVALS.DESC' | translate }}</p>
-</div>
+      <i class="bi bi-check-circle icon icon-approvals" aria-hidden="true"></i>
+      <h3>{{ 'HOME.APPROVALS.TITLE' | translate }}</h3>
+      <p>{{ 'HOME.APPROVALS.DESC' | translate }}</p>
+    </div>
     <div class="service-card" (click)="goToSickLeave()">
       <i class="bi bi-hospital icon icon-sick" aria-hidden="true"></i>
       <h3>{{ 'HOME.SICK_LEAVE.TITLE' | translate }}</h3>
@@ -36,16 +35,26 @@
       <h3>{{ 'HOME.APPOINTMENTS.TITLE' | translate }}</h3>
       <p>{{ 'HOME.APPOINTMENTS.DESC' | translate }}</p>
     </div>
-
   </div>
 
   <div class="logout-btn-wrapper" *ngIf="isLoggedIn">
-    <button class="logout-btn" (click)="logout()">{{ 'LOGOUT' | translate }}</button>
+    <button class="logout-btn" (click)="authService.logout(); showLoginModal = true">
+      {{ 'LOGOUT' | translate }}
+    </button>
   </div>
 </div>
 
+<!-- Login Modal -->
 <app-login-modal
   *ngIf="showLoginModal"
   (close)="showLoginModal = false"
   (loggedIn)="onLoginSuccess()">
 </app-login-modal>
+
+<app-session-renew-modal
+  *ngIf="authService.showRenewModal$ | async"
+  [identityNo]="authService.getCurrentUser().identityNo"
+  [phone]="formatPhone(authService.getCurrentUser().phone)"
+  (continue)="authService.continueSession()"
+  (logout)="authService.logout(); showLoginModal = true">
+</app-session-renew-modal>

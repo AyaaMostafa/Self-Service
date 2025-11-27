@@ -1,0 +1,17 @@
+<div class="backdrop" (click)="onLogout()"></div>
+<div class="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2>تأكيد استمرار الجلسة</h2>
+    <p class="desc">
+      لأسباب أمنية، يرجى تأكيد رغبتك في الاستمرار كل دقيقتين
+    </p>
+    <div class="info">
+      <p><strong>رقم الهوية:</strong> {{ identityNo }}</p>
+      <p><strong>رقم الجوال:</strong> {{ phone }}</p>
+    </div>
+    <div class="actions">
+      <button class="btn logout" (click)="onLogout()">تسجيل الخروج</button>
+      <button class="btn continue" (click)="onContinue()">الاستمرار</button>
+    </div>
+  </div>
+</div>

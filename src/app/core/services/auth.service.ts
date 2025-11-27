@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap, timeout } from 'rxjs/operators';
 import { ConfigService } from './config.service';
 
@@ -9,157 +9,142 @@ import { ConfigService } from './config.service';
 })
 export class AuthService {
   private _isLoggedIn$ = new BehaviorSubject<boolean>(false);
-  isLoggedIn$ = this._isLoggedIn$.asObservable();
+  readonly isLoggedIn$ = this._isLoggedIn$.asObservable();
 
-  private readonly DEMO_OTP = '123456';
+  private showRenewModalSubject = new BehaviorSubject<boolean>(false);
+  readonly showRenewModal$ = this.showRenewModalSubject.asObservable();
+
+  private readonly SESSION_DURATION = 2 * 60 * 1000; // 2
+  private sessionTimer: any;
 
   constructor(
     private http: HttpClient,
     private config: ConfigService
   ) {
-    this._isLoggedIn$.next(!!this.accessToken);
+    this.restoreSessionFromStorage();
+  }
+
+  private restoreSessionFromStorage(): void {
+    if (this.accessToken) {
+      this._isLoggedIn$.next(true);
+      this.startSessionTimer();
+    }
   }
 
   get accessToken(): string | null {
     return localStorage.getItem('accessToken');
   }
 
-  get refreshTokenValue(): string | null {
-    return localStorage.getItem('refreshToken');
-  }
-
-  private isOnline(): boolean {
-    return typeof navigator !== 'undefined' && navigator.onLine;
-  }
-
   requestOtp(identityNo: string, telephone: string): Observable<any> {
-    const id = identityNo.trim();
-    const phone = telephone.trim();
-
-    if (!this.isOnline()) {
-      console.log('%c لا يوجد اتصال بالإنترنت - تم تفعيل الوضع التجريبي ', 'background: #ff9800; color: white; font-size: 14px');
-      console.log('استخدم الكود التجريبي: 123456');
-      return of({
-        data: { data: { otP_Ref: this.DEMO_OTP } }
-      });
-    }
-
-    const body = { identityNo: id, telephone: phone };
-
+    const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
     return this.http.post<any>(this.config.getAuthEndpoint('loginWeb'), body).pipe(
       timeout(20000),
-      tap(res => {
-        const otpRef = res?.data?.data?.otP_Ref;
-        if (otpRef) {
-          console.log('=====================================');
-          console.log('تم إرسال الكود بنجاح!');
-          console.log('الكود هو:', otpRef);
-          console.log('=====================================');
-        }
-      }),
+      tap(res => this.printOtpIfExists(res)),
       catchError(err => {
-        console.error('فشل إرسال OTP:', err);
-        let msg = 'فشل إرسال الكود';
-        if (err.name === 'TimeoutError') {
-          msg = 'انتهت مهلة الاتصال - تأكد من الإنترنت';
-        } else {
-          msg = err.error?.messageAr || err.error?.messageEn || msg;
-        }
-        return throwError(() => new Error(msg));
+        const message = err.error?.messageEn || err.error?.messageAr || 'فشل إرسال الكود';
+        return throwError(() => new Error(message));
       })
     );
   }
 
-  verifyOtp(identityNo: string, telephone: string, otp: string): Observable<any> {
-    const cleanOtp = otp.trim();
+ verifyOtp(identityNo: string, telephone: string, otp: string): Observable<any> {
+  const body = {
+    identityNo: identityNo.trim(),
+    telephone: telephone.trim(),
+    otP: otp.trim()
+  };
 
-    if (cleanOtp === this.DEMO_OTP) {
-      return new Observable(observer => {
-        setTimeout(() => {
-          const mockData = {
-            data: {
-              data: {
-                token: 'demo-jwt-token-for-offline-use',
-                refreshToken: 'demo-refresh-token',
-                patient: {
-                  nameAR: 'مستخدم تجريبي',
-                  nameEN: 'Demo User',
-                  identityNo: identityNo.trim(),
-                  telephone: telephone.trim()
-                }
-              }
-            }
-          };
+  return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
+    timeout(20000),
+    tap((res: any) => {
+      const responseData = res?.data?.data;
 
-          this.saveLoginData(mockData.data.data);
-          this._isLoggedIn$.next(true);
+      if (!responseData) {
+        console.error('بيانات الرد غير موجودة');
+        return;
+      }
 
-          console.log('%c تم تسجيل الدخول بنجاح - الوضع التجريبي (OTP: 123456) ', 'background: green; color: white; font-size: 16px');
+      this.saveLoginData(responseData);
 
-          observer.next(mockData);
-          observer.complete();
-        }, 800);
-      });
+      this._isLoggedIn$.next(true);
+
+      this.showRenewModalSubject.next(true);
+
+      this.startSessionTimer();
+
+      console.log('%cتسجيل الدخول ناجح - مودال التجديد مفتوح', 'color:#4caf50; font-size:16px; font-weight:bold;');
+    }),
+    catchError(err => {
+      const message = err.error?.messageEn || err.error?.messageAr || 'الكود غير صحيح';
+      return throwError(() => new Error(message));
+    })
+  );
+}
+  private printOtpIfExists(res: any): void {
+    const otp =
+      res?.data?.data?.otP_Ref ||
+      res?.data?.otP_Ref ||
+      res?.otP_Ref ||
+      res?.data?.data?.OTP ||
+      res?.otp ||
+      res?.OTP ||
+      res?.data?.otpRef;
+
+    if (otp && !this.config.isProduction) {
+      console.clear();
+      console.log(
+        `%cOTP: ${otp}%c تم نسخه تلقائيًا`,
+        'background:#1e88e5; color:white; font-size:28px; font-weight:bold; padding:12px 30px; border-radius:12px; letter-spacing:8px;',
+        'color:#4caf50; font-size:16px; margin-left:20px; font-weight:bold;'
+      );
+      navigator.clipboard.writeText(otp.toString()).catch(() => {});
     }
-
-    const body = {
-      identityNo: identityNo.trim(),
-      telephone: telephone.trim(),
-      otP: cleanOtp
-    };
-
-    return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
-      timeout(20000),
-      tap(res => {
-        this.saveLoginData(res.data.data);
-        this._isLoggedIn$.next(true);
-        console.log('تم تسجيل الدخول بنجاح عبر السيرفر!');
-      }),
-      catchError(err => {
-        console.error('فشل التحقق من OTP:', err);
-        let msg = 'رمز التحقق غير صحيح';
-        if (err.name === 'TimeoutError') {
-          msg = 'انتهت مهلة الاتصال - جرب الكود 123456 للوضع التجريبي';
-        } else {
-          msg = err.error?.messageAr || err.error?.messageEn || msg;
-        }
-        return throwError(() => new Error(msg));
-      })
-    );
   }
 
-private saveLoginData(data: any) {
-  localStorage.setItem('accessToken', data.token);
-  localStorage.setItem('refreshToken', data.refreshToken);
+private saveLoginData(data: any): void {
+  const token = data?.token;
+  const patient = data?.patient || {};
+
+  if (!token) {
+    console.error('لم يتم العثور على التوكن في رد الـ API');
+    return;
+  }
+
+  localStorage.setItem('accessToken', token);
+  localStorage.setItem('refreshToken', data?.refreshToken || '');
   localStorage.setItem('isLoggedIn', 'true');
-  localStorage.setItem('userNameAR', data.patient.nameAR || 'المستخدم');
-  localStorage.setItem('userNameEN', data.patient.nameEN || 'User');
-  localStorage.setItem('userName', data.patient.nameAR || data.patient.nameEN || 'المستخدم');
-  localStorage.setItem('identityNo', data.patient.identityNo);
-  localStorage.setItem('phone', data.patient.telephone);
-  localStorage.setItem('dob', data.patient.dob || '');
-  localStorage.setItem('fileNum', data.patient.fileNum || data.patient.patFileNum || '47057'); // مهم جدًا
-  localStorage.setItem('patientId', data.patient.fileNum || '47057');
-  localStorage.setItem('patientName', data.patient.nameAR || data.patient.nameEN);
+
+  localStorage.setItem('identityNo', patient.identityNo || '');
+  localStorage.setItem('phone', patient.telephone || '');
+  localStorage.setItem('fileNum', patient.fileNum || '');
+  localStorage.setItem('userNameAR', patient.nameAR || 'المستخدم');
+  localStorage.setItem('userNameEN', patient.nameEN || 'User');
+  localStorage.setItem('patientName', patient.nameAR || patient.nameEN || 'المستخدم');
+
+  console.log('%cتم حفظ بيانات تسجيل الدخول بنجاح', 'color:#4caf50; font-weight:bold;');
 }
 
-  refreshAccessToken(): Observable<any> {
-    if (!this.accessToken || !this.refreshTokenValue) {
-      return throwError(() => new Error('لا يوجد توكن'));
-    }
-
-    const body = {
-      accessToken: this.accessToken!,
-      refreshToken: this.refreshTokenValue!
-    };
-
-    return this.http.post<any>(this.config.getAuthEndpoint('refreshToken'), body).pipe(
-      timeout(15000),
-      tap(res => {
-        localStorage.setItem('accessToken', res.data.accessToken);
-        localStorage.setItem('refreshToken', res.data.refreshToken);
+continueSession(): void {
+  this.showRenewModalSubject.next(false);
+  this.renewSession().subscribe({
+    next: (res) => {
+      const newToken = res?.data?.token;
+      if (newToken) {
+        localStorage.setItem('accessToken', newToken);
         console.log('تم تجديد التوكن بنجاح');
-      }),
+      }
+      this.startSessionTimer();
+    },
+    error: () => {
+      console.error('فشل تجديد الجلسة');
+      this.logout();
+    }
+  });
+}
+
+  renewSession(): Observable<any> {
+    return this.http.post<any>(this.config.getAuthEndpoint('AutoRenew'), {}).pipe(
+      timeout(10000),
       catchError(err => {
         this.logout();
         return throwError(() => err);
@@ -167,8 +152,30 @@ private saveLoginData(data: any) {
     );
   }
 
-  logout() {
+private startSessionTimer(): void {
+  if (this.sessionTimer) clearTimeout(this.sessionTimer);
+
+  this.sessionTimer = setTimeout(() => {
+    if (this.accessToken) {
+      this.showRenewModalSubject.next(true);
+      console.log('انتهت الجلسة - تم فتح مودال التجديد');
+    }
+  }, this.SESSION_DURATION);
+}
+
+  logout(): void {
+    if (this.sessionTimer) clearTimeout(this.sessionTimer);
+    this.showRenewModalSubject.next(false);
     localStorage.clear();
     this._isLoggedIn$.next(false);
+  }
+
+  getCurrentUser() {
+    return {
+      identityNo: localStorage.getItem('identityNo') || '',
+      phone: localStorage.getItem('phone') || '',
+      name: localStorage.getItem('patientName') || '',
+      fileNum: localStorage.getItem('fileNum') || ''
+    };
   }
 }

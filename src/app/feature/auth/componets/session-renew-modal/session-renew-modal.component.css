@@ -1,0 +1,113 @@
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  z-index: 9998;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  width: 90%;
+  max-width: 420px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+h2 {
+  font-size: 1.7rem;
+  color: #3B6DA6;
+  margin: 0 0 12px;
+  font-weight: 900;
+}
+
+.desc {
+  font-size: 1.15rem;
+  color: #555;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.info {
+  background: #f0faff;
+  padding: 16px;
+  border-radius: 16px;
+  margin: 20px 0;
+  text-align: right;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.info p {
+  margin: 8px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.btn {
+  flex: 1;
+  height: 56px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout {
+  background: #e74c3c;
+  color: white;
+}
+
+.logout:hover {
+  background: #c0392b;
+}
+
+.continue {
+  background: linear-gradient(135deg, #29CAD2, #3B6DA6);
+  color: white;
+}
+
+.continue:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(41, 202, 210, 0.35);
+}
+
+.countdown {
+  color: #e74c3c;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 16px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .btn {
+    height: 52px;
+    font-size: 1.2rem;
+  }
+}
