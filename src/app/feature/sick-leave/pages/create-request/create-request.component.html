@@ -4,11 +4,14 @@
       <div class="header-top">
         <button class="back-btn" (click)="goBack()">
           <i class="bi bi-chevron-left"></i>
-          رجوع
+          {{ 'CREATE_SICK_LEAVE.BACK' | translate }}
         </button>
       </div>
-      <h2 class="card-title">إنشاء طلب إجازة مرضية</h2>
-      <p class="card-description">املأ البيانات المطلوبة وحدد نوع الإرسال</p>
+      <div [class]="currentLang === 'ar' ? 'text-right' : 'text-left'">
+        <h2 class="card-title">{{ 'CREATE_SICK_LEAVE.TITLE' | translate }}</h2>
+        <p class="card-description">{{ 'CREATE_SICK_LEAVE.DESCRIPTION' | translate }}</p>
+        <p class="patient-name">{{ patientName }}</p>
+      </div>
     </div>
 
     <div class="card-body">
@@ -27,24 +30,24 @@
       <form [formGroup]="requestForm" class="request-form">
         <!-- Document Information (if available) -->
         <div class="document-info" *ngIf="selectedDocument">
-          <h3>معلومات الإجازة المرضية</h3>
+          <h3>{{ 'CREATE_SICK_LEAVE.DOCUMENT_INFO' | translate }}</h3>
           <div class="info-row">
             <div class="info-field">
-              <label>رمز المعاملة:</label>
+              <label>{{ 'SICK_LEAVE_PAGE.TRN_CODE' | translate }}:</label>
               <input type="text" formControlName="trnCodeCol" class="form-control" readonly>
             </div>
             <div class="info-field">
-              <label>تاريخ التسجيل:</label>
+              <label>{{ 'SICK_LEAVE_PAGE.REG_DATE' | translate }}:</label>
               <input type="text" formControlName="regDate" class="form-control" readonly>
             </div>
           </div>
         </div>
 
-        <h3>البيانات الشخصية</h3>
+        <h3>{{ 'CREATE_SICK_LEAVE.PERSONAL_DATA' | translate }}</h3>
         
         <!-- ID Number -->
         <div class="form-group">
-          <label for="idNumber">رقم الهوية <span class="required">*</span></label>
+          <label for="idNumber">{{ 'CREATE_SICK_LEAVE.ID_NUMBER' | translate }} <span class="required">*</span></label>
           <input 
             type="text" 
             id="idNumber" 
@@ -56,7 +59,7 @@
         <!-- First Name -->
         <div class="form-row">
           <div class="form-group">
-            <label for="firstName">الاسم الأول <span class="required">*</span></label>
+            <label for="firstName">{{ 'CREATE_SICK_LEAVE.FIRST_NAME' | translate }} <span class="required">*</span></label>
             <input 
               type="text" 
               id="firstName" 
@@ -67,7 +70,7 @@
 
           <!-- Last Name -->
           <div class="form-group">
-            <label for="lastName">اسم العائلة <span class="required">*</span></label>
+            <label for="lastName">{{ 'CREATE_SICK_LEAVE.LAST_NAME' | translate }} <span class="required">*</span></label>
             <input 
               type="text" 
               id="lastName" 
@@ -79,7 +82,7 @@
 
         <!-- Phone -->
         <div class="form-group">
-          <label for="phone">رقم الجوال <span class="required">*</span></label>
+          <label for="phone">{{ 'CREATE_SICK_LEAVE.PHONE' | translate }} <span class="required">*</span></label>
           <input 
             type="tel" 
             id="phone" 
@@ -88,11 +91,11 @@
             readonly>
         </div>
 
-        <h3>معلومات إضافية</h3>
+        <h3>{{ 'CREATE_SICK_LEAVE.ADDITIONAL_INFO' | translate }}</h3>
 
         <!-- Date of Birth -->
         <div class="form-group">
-          <label for="dob">تاريخ الميلاد <span class="required">*</span></label>
+          <label for="dob">{{ 'CREATE_SICK_LEAVE.DOB' | translate }} <span class="required">*</span></label>
           <input 
             type="date" 
             id="dob" 
@@ -100,37 +103,35 @@
             class="form-control"
             [class.is-invalid]="requestForm.get('dob')?.invalid && requestForm.get('dob')?.touched">
           <div class="invalid-feedback" *ngIf="requestForm.get('dob')?.invalid && requestForm.get('dob')?.touched">
-            تاريخ الميلاد مطلوب
+            {{ 'CREATE_SICK_LEAVE.DOB' | translate }} {{ 'CREATE_SICK_LEAVE.REQUIRED' | translate }}
           </div>
         </div>
 
         <!-- Job Title and Work Location -->
         <div class="form-row">
           <div class="form-group">
-            <label for="jobTitle">المسمى الوظيفي <span class="required">*</span></label>
+            <label for="jobTitle">{{ 'CREATE_SICK_LEAVE.JOB_TITLE' | translate }} <span class="required">*</span></label>
             <input 
               type="text" 
               id="jobTitle" 
               formControlName="jobTitle"
               class="form-control"
-              placeholder="مثال: مدخل بيانات"
               [class.is-invalid]="requestForm.get('jobTitle')?.invalid && requestForm.get('jobTitle')?.touched">
             <div class="invalid-feedback" *ngIf="requestForm.get('jobTitle')?.invalid && requestForm.get('jobTitle')?.touched">
-              المسمى الوظيفي مطلوب
+              {{ 'CREATE_SICK_LEAVE.JOB_TITLE' | translate }} {{ 'CREATE_SICK_LEAVE.REQUIRED' | translate }}
             </div>
           </div>
 
           <div class="form-group">
-            <label for="workLocation">مكان العمل <span class="required">*</span></label>
+            <label for="workLocation">{{ 'CREATE_SICK_LEAVE.WORK_LOCATION' | translate }} <span class="required">*</span></label>
             <input 
               type="text" 
               id="workLocation" 
               formControlName="workLocation"
               class="form-control"
-              placeholder="مثال: شركة كواسب للمقاولات"
               [class.is-invalid]="requestForm.get('workLocation')?.invalid && requestForm.get('workLocation')?.touched">
             <div class="invalid-feedback" *ngIf="requestForm.get('workLocation')?.invalid && requestForm.get('workLocation')?.touched">
-              مكان العمل مطلوب
+              {{ 'CREATE_SICK_LEAVE.WORK_LOCATION' | translate }} {{ 'CREATE_SICK_LEAVE.REQUIRED' | translate }}
             </div>
           </div>
         </div>
@@ -142,9 +143,9 @@
             class="btn btn-primary"
             (click)="onSubmitPDF()"
             [disabled]="isSubmittingPdf || isSubmittingSeha">
-            <i class="fas fa-file-pdf" style="margin-left: 8px;"></i>
-            <span *ngIf="!isSubmittingPdf">إرسال كـ PDF</span>
-            <span *ngIf="isSubmittingPdf">جاري الإرسال...</span>
+            <i class="fas fa-file-pdf" [style.margin-left]="currentLang === 'ar' ? '8px' : '0'" [style.margin-right]="currentLang === 'en' ? '8px' : '0'"></i>
+            <span *ngIf="!isSubmittingPdf">{{ 'CREATE_SICK_LEAVE.SUBMIT_PDF' | translate }}</span>
+            <span *ngIf="isSubmittingPdf">{{ 'CREATE_SICK_LEAVE.SUBMITTING' | translate }}</span>
           </button>
 
           <button 
@@ -152,9 +153,9 @@
             class="btn btn-success"
             (click)="onSubmitSeha()"
             [disabled]="isSubmittingPdf || isSubmittingSeha">
-            <i class="fas fa-hospital" style="margin-left: 8px;"></i>
-            <span *ngIf="!isSubmittingSeha">إرسال إلى صحة</span>
-            <span *ngIf="isSubmittingSeha">جاري الإرسال...</span>
+            <i class="fas fa-hospital" [style.margin-left]="currentLang === 'ar' ? '8px' : '0'" [style.margin-right]="currentLang === 'en' ? '8px' : '0'"></i>
+            <span *ngIf="!isSubmittingSeha">{{ 'CREATE_SICK_LEAVE.SUBMIT_SEHA' | translate }}</span>
+            <span *ngIf="isSubmittingSeha">{{ 'CREATE_SICK_LEAVE.SUBMITTING' | translate }}</span>
           </button>
 
           <button 
@@ -162,8 +163,8 @@
             class="btn btn-secondary"
             (click)="goBack()"
             [disabled]="isSubmittingPdf || isSubmittingSeha">
-            <i class="fas fa-times" style="margin-left: 8px;"></i>
-            إلغاء
+            <i class="fas fa-times" [style.margin-left]="currentLang === 'ar' ? '8px' : '0'" [style.margin-right]="currentLang === 'en' ? '8px' : '0'"></i>
+            {{ 'CREATE_SICK_LEAVE.BACK' | translate }}
           </button>
         </div>
       </form>

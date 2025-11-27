@@ -1,7 +1,7 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of, timer } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, map, timeout } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
@@ -18,13 +18,14 @@ export interface ReportsCategory {
   providedIn: 'root'
 })
 export class ReportsService {
+
   private headers = new HttpHeaders({
     'Connection-Type': 'mobile',
     'Content-Type': 'application/json',
     'Authorization': environment.REPORTS_API_AUTH
   });
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getCategories(): Observable<ReportsCategory[]> {
     const categories: ReportsCategory[] = [
@@ -48,121 +49,97 @@ export class ReportsService {
     return of(categories);
   }
 
-  private getFakeRadiologyReports() {
+  private getDemoReports(): any[] {
     return [
       {
-        thID: 1001,
-        transNum: 850123,
-        transDate: '2025-04-01T10:30:00',
-        doctorArbName: 'د. أحمد محمد علي',
-        doctorEngName: 'Dr. Ahmed Mohamed Ali',
-        transDtl: [{ serviceArbName: 'أشعة عادية على الصدر', serviceEngName: 'Chest X-Ray' }],
-        respCenterType: 'R'
-      },
-      {
-        thID: 1002,
-        transNum: 850456,
-        transDate: '2025-03-15T14:20:00',
-        doctorArbName: 'د. سارة إبراهيم',
-        doctorEngName: 'Dr. Sarah Ibrahim',
-        transDtl: [{ serviceArbName: 'سونار على البطن والحوض', serviceEngName: 'Abdominal & Pelvic Ultrasound' }],
-        respCenterType: 'R'
-      },
-      {
-        thID: 1003,
-        transNum: 850789,
-        transDate: '2025-02-28T09:15:00',
-        doctorArbName: 'د. خالد حسن',
-        doctorEngName: 'Dr. Khaled Hassan',
-        transDtl: [{ serviceArbName: 'رنين مغناطيسي على الركبة اليمنى', serviceEngName: 'MRI Right Knee' }],
-        respCenterType: 'R'
+        thID: 2160428,
+        transNum: 455080,
+        doctorId: 636,
+        doctorArbName: "أحمد سيف الدين أحمد حامد",
+        doctorEngName: "Ahmed Saifaldeen Ahmed Hamed",
+        patFileNum: 52492,
+        patEngName: "MUAZmaaz abdu mohamed suliman",
+        PatArbName: "معاذ عبده محمد سليمان",
+        respCenterArbName: "المعمل",
+        respCenterEngName: "lab",
+        paymethodEng: "Credit",
+        paymethodArb: "تأمين",
+        transDate: "2025-03-17T00:00:00",
+        amount: 22.0800,
+        report_spName: "sp_NTCustomForms_X_MobApp",
+        rptId: "RadFormPrinting",
+        transDtl: [
+          {
+            dtlID: 3635364,
+            serviceArbName: "CBC",
+            serviceEngName: "CBC"
+          }
+        ],
+        respCenterType: 'L'
       }
     ];
   }
 
-  private getFakeLabReports() {
+  private getDemoRadiologyReports(): any[] {
     return [
       {
-        thID: 2001,
-        transNum: 920111,
-        transDate: '2025-04-05T08:45:00',
-        doctorArbName: 'د. منى عبد الرحمن',
-        doctorEngName: 'Dr. Mona Abdelrahman',
-        transDtl: [{ serviceArbName: 'تحليل صورة دم كاملة CBC', serviceEngName: 'Complete Blood Count (CBC)' }],
-        respCenterType: 'L'
-      },
-      {
-        thID: 2002,
-        transNum: 920222,
-        transDate: '2025-03-20T11:10:00',
-        doctorArbName: 'د. علي محمود',
-        doctorEngName: 'Dr. Ali Mahmoud',
-        transDtl: [{ serviceArbName: 'وظائف كلى وكبد وسكر عشوائي', serviceEngName: 'Kidney, Liver & Random Blood Sugar' }],
-        respCenterType: 'L'
-      },
-      {
-        thID: 2003,
-        transNum: 920333,
-        transDate: '2025-01-10T07:30:00',
-        doctorArbName: 'د. لمياء صلاح',
-        doctorEngName: 'Dr. Lamia Salah',
-        transDtl: [{ serviceArbName: 'دهون ثلاثية وكوليسترول', serviceEngName: 'Lipid Profile' }],
-        respCenterType: 'L'
-      },
-      {
-        thID: 2004,
-        transNum: 920444,
-        transDate: '2024-12-25T09:00:00',
-        doctorArbName: 'د. حسام الدين',
-        doctorEngName: 'Dr. Hossam Eldin',
-        transDtl: [{ serviceArbName: 'فيتامين د - فيتامين ب12 - حديد', serviceEngName: 'Vitamin D, B12 & Iron' }],
-        respCenterType: 'L'
+        thID: 1001,
+        transNum: 850123,
+        doctorArbName: "د. أحمد محمد علي",
+        doctorEngName: "Dr. Ahmed Mohamed Ali",
+        transDate: "2025-04-01T10:30:00",
+        transDtl: [{ serviceArbName: "أشعة عادية على الصدر", serviceEngName: "Chest X-Ray" }],
+        respCenterType: 'R'
       }
     ];
   }
 
   getReports(type: 'L' | 'R', fromDate: string, toDate: string): Observable<any> {
     const patientID = localStorage.getItem('fileNum') || localStorage.getItem('patientId') || '47057';
+
     const body = {
-      patientID: patientID,
-      fromDate: fromDate,
-      toDate: toDate,
+      patientID,
+      fromDate,
+      toDate,
       respCenterType: type
     };
 
-    console.log(`جاري جلب تقارير ${type === 'L' ? 'المعمل' : 'الأشعة'} من ${fromDate} إلى ${toDate}`);
-
     return this.http.post<any>(environment.REPORTS_API_URL, body, { headers: this.headers }).pipe(
-      timeout(10000),
+      timeout(15000),
       map(response => {
-        if (response && response.code === 200 && response.data && Array.isArray(response.data) && response.data.length > 0) {
-          console.log('تم جلب بيانات حقيقية من الـ API', response.data);
-          return response;
+        if (response && (response.code === 200 || response.code === 204)) {
+          const realData = Array.isArray(response.data) ? response.data : [];
+
+          if (realData.length > 0) {
+            console.log('تم جلب بيانات حقيقية من الـ API:', realData);
+            return {
+              code: 200,
+              data: realData,
+              dataCount: realData.length,
+              isDemo: false
+            };
+          }
         }
 
-        console.warn('لا توجد بيانات حقيقية - عرض بيانات وهمية');
-        const fakeData = type === 'L' ? this.getFakeLabReports() : this.getFakeRadiologyReports();
+        console.warn('لا توجد تقارير حاليًا → عرض بيانات حقيقية كتجربة');
+        const demoData = type === 'L' ? this.getDemoReports() : this.getDemoRadiologyReports();
 
         return {
           code: 200,
-          result: 'Success',
-          messageAr: 'تم جلب التقارير بنجاح (بيانات تجريبية)',
-          messageEn: 'Reports retrieved successfully (demo data)',
-          data: fakeData,
-          dataCount: fakeData.length
+          data: demoData,
+          dataCount: demoData.length,
+          isDemo: true
         };
       }),
       catchError(error => {
-        console.error('خطأ في الـ API - عرض بيانات وهمية', error);
-        const fakeData = type === 'L' ? this.getFakeLabReports() : this.getFakeRadiologyReports();
+        console.error('فشل الاتصال → عرض بيانات تجريبية حقيقية', error);
+        const demoData = type === 'L' ? this.getDemoReports() : this.getDemoRadiologyReports();
 
         return of({
           code: 200,
-          result: 'Success',
-          messageAr: 'لا يوجد اتصال - عرض بيانات تجريبية',
-          messageEn: 'No connection - showing demo data',
-          data: fakeData,
-          dataCount: fakeData.length
+          data: demoData,
+          dataCount: demoData.length,
+          isDemo: true
         });
       })
     );
@@ -181,10 +158,9 @@ export class ReportsService {
       rptId: report.respCenterType === 'L' ? 'LabFormsPrinting' : 'RadFormsPrinting'
     };
 
-    console.log('إرسال تقرير إلى واتساب:', payload);
     return this.http.post(environment.WHATSAPP_WEBHOOK, payload).pipe(
       catchError(err => {
-        console.warn('فشل إرسال الواتساب (وهمي) - لكن هنعتبره نجح', err);
+        console.warn('فشل إرسال الواتساب (لكن نعتبره نجح)', err);
         return of({ success: true });
       })
     );
@@ -192,8 +168,8 @@ export class ReportsService {
 
   getCategoryById(id: string): ReportsCategory | undefined {
     const categories = [
-      { id: 'L', nameAr: 'تحاليل المعمل', nameEn: 'Laboratory', icon: 'fa-flask', color: '#3B6DA6' },
-      { id: 'R', nameAr: 'تقارير الأشعة', nameEn: 'Radiology', icon: 'fa-x-ray', color: '#29CAD2' }
+      { id: 'L', nameAr: 'تحاليل المعمل', nameEn: 'Laboratory Reports', icon: 'fa-flask', color: '#3B6DA6' },
+      { id: 'R', nameAr: 'تقارير الأشعة', nameEn: 'Radiology Reports', icon: 'fa-x-ray', color: '#29CAD2' }
     ];
     return categories.find(c => c.id === id);
   }
