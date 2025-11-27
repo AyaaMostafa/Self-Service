@@ -30,11 +30,23 @@
 }
 
 .header {
-  padding: 18px 20px;
-  background: linear-gradient(135deg, #0f3360 0%, #0f3360 100%);
-  color: white;
+  padding: 2rem;
+  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  color: #ffffff;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
+  text-align: left; /* default to left for LTR */
+}
+
+/* set header alignment based on document direction (cover html[dir] and element dir) */
+html[dir="rtl"] .invoice-container .header,
+.prescriptions-page[dir="rtl"] .header {
+  text-align: right;
+}
+
+html[dir="ltr"] .invoice-container .header,
+.prescriptions-page[dir="ltr"] .header {
+  text-align: left;
 }
 
 .header h2 {
@@ -49,22 +61,39 @@
   opacity: 0.95;
 }
 
+/* make header content a column flexbox so children align correctly in RTL/LTR */
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* default LTR */
+}
+
+html[dir="rtl"] .invoice-container .header .header-content,
+.prescriptions-page[dir="rtl"] .header .header-content {
+  align-items: flex-end; /* align to right in RTL */
+}
+
+html[dir="ltr"] .invoice-container .header .header-content,
+.prescriptions-page[dir="ltr"] .header .header-content {
+  align-items: flex-start; /* align to left in LTR */
+}
+
 .invoice-container > :not(.header) {
   padding: 20px 24px 24px 24px;
 }
 
 .back-btn {
-  background: #e5e7eb;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
-  cursor: pointer;
-  font-size: 14px;
-  margin-bottom: 10px;
-  transition: background 0.3s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #ffffff;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .back-btn:hover {
@@ -75,6 +104,24 @@
   font-size: 16px;
 }
 
+/* header-top layout: position back button left for LTR, right for RTL */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* default for LTR */
+}
+
+html[dir="rtl"] .invoice-container .header .header-top,
+.prescriptions-page[dir="rtl"] .header .header-top {
+  justify-content: flex-end; /* move back button to right in RTL */
+}
+
+/* flip the chevron icon in RTL so it points to the correct direction */
+.prescriptions-page[dir="rtl"] .back-btn i,
+html[dir="rtl"] .invoice-container .back-btn i {
+  transform: rotate(180deg);
+}
+
 .patient-name {
   font-size: 18px;
   color: #fff; /* match header text */
@@ -83,6 +130,42 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* align patient name according to direction */
+html[dir="rtl"] .header .patient-name.text-center,
+.prescriptions-page[dir="rtl"] .header .patient-name.text-center {
+  justify-content: flex-end;
+  display: flex;
+  text-align: right;
+}
+
+html[dir="ltr"] .header .patient-name.text-center,
+.prescriptions-page[dir="ltr"] .header .patient-name.text-center {
+  justify-content: flex-start;
+  display: flex;
+  text-align: left;
+}
+
+/* new patient label style */
+.patient-label {
+  display: block;
+  font-size: 18px;
+  opacity: 0.95;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* card body to match sick-leave spacing */
+.card-body {
+  padding: 2rem;
 }
 
 .file-num {

@@ -73,6 +73,7 @@
   "PRESCRIPTIONS": {
     "TITLE": "Prescriptions",
     "DESC": "View pharmacy orders and prescription reports",
+    "BACK": "Back",
     "TABLE": {
       "REQUEST_NUM": "Request",
       "TRANS_DATE": "Transaction Date",
@@ -97,6 +98,7 @@
     "SEARCH": "Search",
     "LOADING": "Loading...",
     "NO_RESULTS": "No results",
+    "PATIENT_LABEL_BILINGUAL": "Patient Name :",
     "PATIENT_PLACEHOLDER": "Enter patient ID",
     "INVALID_DATE_RANGE": "Invalid date range"
   },

@@ -129,24 +129,61 @@ export class PrescriptionsComponent implements OnInit {
     this.isLoading = true;
     this.items = [];
 
-    this.service.fetchPrescriptions(this.model).subscribe({
+    // Normalize date fields to YYYY-MM-DD to avoid backend DateTime parsing errors
+    const payload: PrescriptionsRequest = {
+      ...this.model,
+      fromDate: this.normalizeDateForBackend(this.model.fromDate),
+      toDate: this.normalizeDateForBackend(this.model.toDate)
+    };
+
+    this.service.fetchPrescriptions(payload).subscribe({
       next: (resp) => {
         if (resp && (resp as any).code === 200) {
-          this.items = resp.data || [];
+          const data = (resp as any).data || [];
+          // If API returned an empty array, show the 'no-results' UI immediately
+          if (Array.isArray(data) && data.length === 0) {
+            this.items = [];
+            this.isLoading = false; // stop loader so template shows no-results
+            return;
+          }
+
+          this.items = data;
         } else if (resp) {
-          alert((resp as any).error_message || 'API returned an error');
+          const errMsg = (resp as any).error_message || this.translationService.translate('PRESCRIPTIONS.FETCH_FAIL') || 'API returned an error';
+          this.showToast(errMsg, 'warning');
         } else {
-          alert('Failed to fetch prescriptions');
+          const noDataMsg = this.translationService.translate('PRESCRIPTIONS_FORM.NO_RESULTS') || 'No data';
+          this.showToast(noDataMsg, 'warning');
         }
+        // Ensure loader is hidden after processing a successful response (non-empty)
+        this.isLoading = false;
       },
       error: (err) => {
         console.error(err);
-        alert('Network or server error');
+        const errMsg = this.translationService.translate('PRESCRIPTIONS.NETWORK_ERROR') || 'Network or server error';
+        this.showToast(errMsg, 'warning');
+        // Stop loader on error as well
+        this.isLoading = false;
       },
       complete: () => {
         this.isLoading = false;
       }
     });
+  }
+
+  private normalizeDateForBackend(dateStr: string): string {
+    if (!dateStr) return '';
+    // If the incoming string already looks like YYYY-MM-DD, return it trimmed
+    const isoLike = /^\d{4}-\d{2}-\d{2}$/;
+    if (isoLike.test(dateStr)) return dateStr;
+
+    // Parse and format using local date components (avoid timezone offsets)
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '';
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
   }
 
   onDateChange(): void {
