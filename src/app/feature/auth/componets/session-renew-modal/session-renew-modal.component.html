@@ -1,17 +1,17 @@
-<div class="backdrop" (click)="onLogout()"></div>
-<div class="modal" role="dialog" aria-modal="true">
-  <div class="card">
-    <h2>تأكيد استمرار الجلسة</h2>
-    <p class="desc">
-      لأسباب أمنية، يرجى تأكيد رغبتك في الاستمرار
-    </p>
+<!-- Modal Backdrop -->
+<div class="modal-backdrop" (click)="onLogout()"></div>
+<!-- Modal Container -->
+<div class="modal-container">
+  <div class="modal-card">
+    <h2 class="title">تأكيد استمرار الجلسة</h2>
+    <p class="subtitle">لأسباب أمنية، يرجى تأكيد رغبتك في الاستمرار</p>
     <div class="info">
       <p><strong>رقم الهوية:</strong> {{ identityNo }}</p>
       <p><strong>رقم الجوال:</strong> {{ phone }}</p>
     </div>
     <div class="actions">
-      <button class="btn logout" (click)="onLogout()">تسجيل الخروج</button>
-      <button class="btn continue" (click)="onContinue()">الاستمرار</button>
-    </div> 
+      <button class="login-btn logout" (click)="onLogout()">تسجيل الخروج</button>
+      <button class="login-btn continue" (click)="onContinue()">الاستمرار</button>
+    </div>
   </div>
 </div>
