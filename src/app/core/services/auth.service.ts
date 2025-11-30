@@ -37,11 +37,21 @@ export class AuthService {
 
   requestOtp(identityNo: string, telephone: string): Observable<any> {
     const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
-    return this.http.post<any>(this.config.getAuthEndpoint('loginWeb'), body).pipe(
+    const endpoint = this.config.getAuthEndpoint('loginWeb');
+
+    // Debug info: endpoint and request body
+    console.debug('[AuthService] requestOtp ->', { endpoint, body });
+
+    return this.http.post<any>(endpoint, body).pipe(
       timeout(20000),
       tap(res => this.printOtpIfExists(res)),
       catchError(err => {
-        const message = err.error?.messageEn || err.error?.messageAr || 'فشل إرسال الكود';
+        // Build more informative error message for debugging
+        const serverMsg = err?.error?.messageEn || err?.error?.messageAr || err?.error?.message || null;
+        const statusInfo = err?.status ? `status=${err.status}` : '';
+        const statusText = err?.statusText ? `statusText=${err.statusText}` : '';
+        const message = serverMsg || (statusInfo || statusText ? `${statusInfo} ${statusText}`.trim() : 'فشل إرسال الكود');
+        console.error('[AuthService] requestOtp failed ->', { endpoint, body, error: err });
         return throwError(() => new Error(message));
       })
     );

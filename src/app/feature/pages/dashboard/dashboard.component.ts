@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { Router } from '@angular/router';
@@ -26,6 +27,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   showLoginModal = false;
   userName = 'الزائر';
   isLoggedIn = false;
+  private langSub?: Subscription;
 
   constructor(
     private translationService: TranslationService,
@@ -33,7 +35,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     public authService: AuthService  // public for template access
   ) {
     this.currentLang = this.translationService.getCurrentLang();
-    this.translationService.currentLang$.subscribe(lang => {
+    this.langSub = this.translationService.currentLang$.subscribe(lang => {
       this.currentLang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     });
@@ -44,7 +46,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Cleanup if needed
+    if (this.langSub) this.langSub.unsubscribe();
   }
 
   checkLoginStatus(): void {
@@ -78,6 +80,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
       localStorage.removeItem('pendingRoute');
       this.router.navigate([pendingRoute]);
     }
+  }
+
+  onSessionContinue(): void {
+    // Ask the service to renew the session and then navigate to dashboard/home
+    this.authService.continueSession();
+    // Ensure the login modal is hidden if it was shown
+    this.showLoginModal = false;
+    // Navigate to the main dashboard route (root)
+    this.router.navigate(['/']);
   }
 
   goToMedicalApprovals() { this.navigateWithAuth('/medicalapprovals'); }

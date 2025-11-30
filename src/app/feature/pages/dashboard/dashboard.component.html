@@ -55,6 +55,6 @@
   *ngIf="authService.showRenewModal$ | async"
   [identityNo]="authService.getCurrentUser().identityNo"
   [phone]="formatPhone(authService.getCurrentUser().phone)"
-  (continue)="authService.continueSession()"
+  (continue)="onSessionContinue()"
   (logout)="authService.logout(); showLoginModal = true">
 </app-session-renew-modal>

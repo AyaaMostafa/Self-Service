@@ -7,9 +7,7 @@ import { environment } from '../../../environments/environment';
 export class ConfigService {
 
   private get authBaseUrl(): string {
-    if (typeof window !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      return 'https://localhost:7291/api/AuthorizationForWeb';
-    }
+    // Always use remote authorization endpoint (do not fall back to localhost)
     return 'https://appointment.rsys.life/api/AuthorizationForWeb';
   }
 
