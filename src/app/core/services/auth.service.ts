@@ -78,11 +78,10 @@ export class AuthService {
 
       this._isLoggedIn$.next(true);
 
-      this.showRenewModalSubject.next(true);
-
+      // DO NOT show modal immediately, only after 2 minutes via startSessionTimer
       this.startSessionTimer();
 
-      console.log('%cتسجيل الدخول ناجح - مودال التجديد مفتوح', 'color:#4caf50; font-size:16px; font-weight:bold;');
+      console.log('%cتسجيل الدخول ناجح - بدء مؤقت الجلسة (2 دقيقة)', 'color:#4caf50; font-size:16px; font-weight:bold;');
     }),
     catchError(err => {
       const message = err.error?.messageEn || err.error?.messageAr || 'الكود غير صحيح';
@@ -135,18 +134,19 @@ private saveLoginData(data: any): void {
 }
 
 continueSession(): void {
+  console.log('%c✅ User clicked Continue - hiding modal and renewing session', 'color:#4caf50; font-size:14px; font-weight:bold;');
   this.showRenewModalSubject.next(false);
   this.renewSession().subscribe({
     next: (res) => {
       const newToken = res?.data?.token;
       if (newToken) {
         localStorage.setItem('accessToken', newToken);
-        console.log('تم تجديد التوكن بنجاح');
+        console.log('%c✅ Token renewed successfully', 'color:#4caf50; font-weight:bold;');
       }
       this.startSessionTimer();
     },
     error: () => {
-      console.error('فشل تجديد الجلسة');
+      console.error('%c❌ Session renewal failed', 'color:#e74c3c; font-weight:bold;');
       this.logout();
     }
   });
@@ -165,10 +165,14 @@ continueSession(): void {
 private startSessionTimer(): void {
   if (this.sessionTimer) clearTimeout(this.sessionTimer);
 
+  console.log('%c⏱️ Session timer started - modal will appear in 2 minutes', 'color:#FFA500; font-size:14px; font-weight:bold;');
+
   this.sessionTimer = setTimeout(() => {
     if (this.accessToken) {
+      console.log('%c🔔 SESSION TIMEOUT - Showing renew modal', 'color:#e74c3c; font-size:16px; font-weight:bold; background:#ffe5e5; padding:8px;');
       this.showRenewModalSubject.next(true);
-      console.log('انتهت الجلسة - تم فتح مودال التجديد');
+    } else {
+      console.log('%cSession expired and no token found', 'color:#999;');
     }
   }, this.SESSION_DURATION);
 }

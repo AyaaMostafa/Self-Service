@@ -7,9 +7,11 @@ import { environment } from '../../../environments/environment';
 export class ConfigService {
 
   private get authBaseUrl(): string {
-    // Always use remote authorization endpoint (do not fall back to localhost)
-    return 'https://appointment.rsys.life/api/AuthorizationForWeb';
 
+    if (typeof window !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      return 'http://appointment.rsys.life:85/api/AuthorizationForWeb';
+    }
+    return 'http://appointment.rsys.life:85/api/AuthorizationForWeb';
   }
 
   readonly auth = {
