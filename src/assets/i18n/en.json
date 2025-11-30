@@ -8,6 +8,7 @@
     "INVOICES": { "TITLE": "Pay Invoices", "DESC": "View and pay all your medical invoices securely" },
     "APPOINTMENTS": { "TITLE": "Book Appointments", "DESC": "Book your appointment easily and quickly" }
   },
+
   "HOME": {
     "WELCOME": "Welcome back, {{name}}",
     "CHOOSE_SERVICE": "Choose the required service",
@@ -17,6 +18,7 @@
     "INVOICES": { "TITLE": "Invoices", "DESC": "Pay invoices and dues" },
     "APPOINTMENTS": { "TITLE": "Book Appointment", "DESC": "Book a check-up or surgery appointment" }
   },
+
   "LOGIN": {
     "TITLE": "Login",
     "SUBTITLE": "Enter your account details to access your medical services",
@@ -35,30 +37,37 @@
   },
 
   "REPORTS": {
-            "PATIENT_NAME": "Patient: {{name}}",
+    "PATIENT_NAME": "Patient: {{name}}",
+    "PATIENT_LABEL": "Patient Name",
+    "NO_REPORTS": "No reports found in this date range",
+    "CHOOSE_ANOTHER_RANGE": "Please choose another date range",
+
+    "TABLE": {
+      "TYPE": "Test Type",
+      "DATE": "Date",
+      "DOCTOR": "Doctor",
+      "DOWNLOAD": "Download"
+    },
 
     "CHOOSE_TYPE": "Choose Medical Report Type",
     "CHOOSE_TYPE_DESC": "Access your lab test reports or radiology results easily",
-      "FROM": "From",
-  "TO": "To",
+    "FROM": "From",
+    "TO": "To",
+
     "LAB": {
       "TITLE": "Lab Test Reports",
-      "DESC": "Blood tests, urine tests, hormones, and vitamins",
       "SUBTITLE": "All your laboratory test results"
     },
+
     "RADIOLOGY": {
       "TITLE": "Radiology Reports",
-      "DESC": "X-rays, ultrasound, MRI, and CT scans",
       "SUBTITLE": "All your medical imaging reports"
     },
 
     "DOWNLOAD": "Download Report",
-
     "TYPE": "Report Type",
-    "DATE": "Date",
-    "DOCTOR": "Doctor",
     "ACTIONS": "Actions",
-        "TODAY": "Search",
+    "TODAY": "Search",
 
     "BACK": "Back",
     "TITLE_MAIN": "Medical Reports",
@@ -86,11 +95,12 @@
     "NO_ITEMS": "No prescriptions found",
     "DOWNLOAD": "Download",
     "VIEW": "View",
-    "EXPORT_PDF": "Export as PDF"
-    ,"SEND_REPORT": "Send Report",
+    "EXPORT_PDF": "Export as PDF",
+    "SEND_REPORT": "Send Report",
     "SEND_SUCCESS": "Report sent successfully",
     "SEND_FAIL": "Failed to send report"
   },
+
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "Patient ID",
     "FROM_DATE": "From Date",
