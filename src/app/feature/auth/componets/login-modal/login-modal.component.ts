@@ -37,9 +37,6 @@ export class LoginModalComponent {
 
   private formatPhoneForApi(input: string): string {
     let clean = input.replace(/[^0-9]/g, '');
-    if (clean.startsWith('0') && clean.length === 10) {
-      clean = clean.substring(1); // 0500123456 → 500123456
-    }
     return clean;
   }
 

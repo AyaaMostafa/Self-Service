@@ -9,6 +9,7 @@ export class ConfigService {
   private get authBaseUrl(): string {
     // Always use remote authorization endpoint (do not fall back to localhost)
     return 'https://appointment.rsys.life/api/AuthorizationForWeb';
+
   }
 
   readonly auth = {
