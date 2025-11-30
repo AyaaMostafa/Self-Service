@@ -163,14 +163,14 @@
 }
 
 .continue {
-  background: linear-gradient(135deg, #29CAD2, #3B6DA6) !important;
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%) !important;
   color: white !important;
 }
 
 .continue:hover {
-  background: linear-gradient(135deg, #3B6DA6 0%, #29CAD2 100%) !important;
+  background: linear-gradient(135deg, #2d4575 0%, #3d5a8a 100%) !important;
   transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(68, 152, 186, 0.3);
+  box-shadow: 0 15px 35px rgba(34, 53, 103, 0.3);
 }
 
 .countdown {
