@@ -38,7 +38,7 @@
   </div>
 
   <div class="logout-btn-wrapper" *ngIf="isLoggedIn">
-    <button class="logout-btn" (click)="authService.logout(); showLoginModal = true">
+    <button class="logout-btn" (click)="authService.logout()">
       {{ 'LOGOUT' | translate }}
     </button>
   </div>

@@ -213,12 +213,14 @@ private isDateRangeValid(): boolean {
   const to = new Date(this.model.toDate);
   const today = new Date();
 
+  from.setHours(0, 0, 0, 0);
+  to.setHours(0, 0, 0, 0);
   today.setHours(0, 0, 0, 0);
 
   if (from > to) {
     this.showToast(
       this.translationService.translate('PRESCRIPTIONS_FORM.INVALID_RANGE') ||
-      'From Date must be less than To Date',
+      'From Date must be less than or equal To Date',
       'warning'
     );
     return false;
