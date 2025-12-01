@@ -35,10 +35,9 @@
   color: #ffffff;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
-  text-align: left; /* default to left for LTR */
+  text-align: left;
 }
 
-/* set header alignment based on document direction (cover html[dir] and element dir) */
 html[dir="rtl"] .invoice-container .header,
 .prescriptions-page[dir="rtl"] .header {
   text-align: right;
@@ -61,21 +60,20 @@ html[dir="ltr"] .invoice-container .header,
   opacity: 0.95;
 }
 
-/* make header content a column flexbox so children align correctly in RTL/LTR */
 .header-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* default LTR */
+  align-items: flex-start;
 }
 
 html[dir="rtl"] .invoice-container .header .header-content,
 .prescriptions-page[dir="rtl"] .header .header-content {
-  align-items: flex-end; /* align to right in RTL */
+  align-items: flex-end;
 }
 
 html[dir="ltr"] .invoice-container .header .header-content,
 .prescriptions-page[dir="ltr"] .header .header-content {
-  align-items: flex-start; /* align to left in LTR */
+  align-items: flex-start;
 }
 
 .invoice-container > :not(.header) {
@@ -104,19 +102,17 @@ html[dir="ltr"] .invoice-container .header .header-content,
   font-size: 16px;
 }
 
-/* header-top layout: position back button left for LTR, right for RTL */
 .header-top {
   display: flex;
   align-items: center;
-  justify-content: flex-start; /* default for LTR */
+  justify-content: flex-start;
 }
 
 html[dir="rtl"] .invoice-container .header .header-top,
 .prescriptions-page[dir="rtl"] .header .header-top {
-  justify-content: flex-end; /* move back button to right in RTL */
+  justify-content: flex-end;
 }
 
-/* flip the chevron icon in RTL so it points to the correct direction */
 .prescriptions-page[dir="rtl"] .back-btn i,
 html[dir="rtl"] .invoice-container .back-btn i {
   transform: rotate(180deg);
@@ -124,7 +120,7 @@ html[dir="rtl"] .invoice-container .back-btn i {
 
 .patient-name {
   font-size: 18px;
-  color: #fff; /* match header text */
+  color: #fff;
   margin: 10px 0;
   font-weight: 600;
   display: flex;
@@ -132,7 +128,6 @@ html[dir="rtl"] .invoice-container .back-btn i {
   gap: 8px;
 }
 
-/* align patient name according to direction */
 html[dir="rtl"] .header .patient-name.text-center,
 .prescriptions-page[dir="rtl"] .header .patient-name.text-center {
   justify-content: flex-end;
@@ -147,7 +142,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   text-align: left;
 }
 
-/* new patient label style */
 .patient-label {
   display: block;
   font-size: 18px;
@@ -163,7 +157,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   justify-content: center;
 }
 
-/* card body to match sick-leave spacing */
 .card-body {
   padding: 2rem;
 }
@@ -208,7 +201,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   background-color: #17a589;
 }
 
-/* Status labels */
 .status.paid {
   background: #c6f6d5;
   color: #2f855a;
@@ -230,7 +222,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   border-radius: 5px;
 }
 
-/* Form layout */
 .form-row {
   display: flex;
   gap: 12px;
@@ -274,7 +265,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   align-items: center;
 }
 
-/* keep the search button aligned with the input baseline */
 .form-field.form-actions {
   align-self: flex-end;
   display: flex;
@@ -315,7 +305,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   font-size: 15px;
 }
 
-/* Toast styles moved from inline JS */
 .toast {
   position: fixed;
   top: 50%;

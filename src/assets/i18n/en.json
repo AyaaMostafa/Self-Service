@@ -76,7 +76,7 @@
     "BACK": "Back",
     "TABLE": {
       "REQUEST_NUM": "Request",
-      "TRANS_DATE": "Transaction Date",
+      "TRANS_DATE": "Date",
       "PATIENT": "Patient",
       "DOCTOR_ENG": "Doctor (EN)",
       "DOCTOR_ARB": "Doctor (AR)",

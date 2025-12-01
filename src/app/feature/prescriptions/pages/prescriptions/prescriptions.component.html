@@ -30,11 +30,11 @@
         </div>
         <div class="form-field">
           <label>{{ 'PRESCRIPTIONS_FORM.FROM_DATE' | translate }}</label>
-          <input type="date" name="fromDate" [(ngModel)]="model.fromDate" (change)="onDateChange()" class="form-control" />
+          <input type="date" name="fromDate" [(ngModel)]="model.fromDate" [max]="getTodayForInput()" class="form-control" />
         </div>
         <div class="form-field">
           <label>{{ 'PRESCRIPTIONS_FORM.TO_DATE' | translate }}</label>
-          <input type="date" name="toDate" [(ngModel)]="model.toDate" (change)="onDateChange()" class="form-control" />
+          <input type="date" name="toDate" [(ngModel)]="model.toDate" [max]="getTodayForInput()" class="form-control" />
         </div>
         <div class="form-field form-actions">
           <button type="submit" [disabled]="isLoading" class="submit-btn">
@@ -73,6 +73,6 @@
       </tbody>
     </table>
     <div *ngIf="!isLoading && items.length === 0" class="no-results">{{ 'PRESCRIPTIONS_FORM.NO_RESULTS' | translate }}</div>
-    </div><!-- .card-body -->
+    </div>
   </div>
 </div>

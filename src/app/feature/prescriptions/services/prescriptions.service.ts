@@ -26,11 +26,7 @@ export class PrescriptionsService {
     if (authHeaderValue) headersConfig['Authorization'] = authHeaderValue;
 
     const headers = new HttpHeaders(headersConfig);
-
-    // debug: log outgoing request (remove in production)
-    console.debug('Prescriptions request ->', { url: this.API_URL, body: request, headers: headersConfig });
-
-    return this.http.post<PrescriptionsResponse>(this.API_URL, request, { headers, withCredentials: false }).pipe(
+   return this.http.post<PrescriptionsResponse>(this.API_URL, request, { headers, withCredentials: false }).pipe(
       map(resp => resp),
       catchError((error) => {
         console.error('Prescriptions API error', error);
