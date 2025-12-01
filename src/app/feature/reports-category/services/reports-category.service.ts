@@ -19,6 +19,8 @@ export interface ReportsCategory {
 })
 export class ReportsService {
 
+  private apiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans';
+
   private headers = new HttpHeaders({
     'Connection-Type': 'mobile',
     'Content-Type': 'application/json',
@@ -60,8 +62,9 @@ export class ReportsService {
     };
 
     console.log('[ReportsService] getReports called:', { type, fromDate, toDate, patientID });
+    console.log('[ReportsService] Calling API:', this.apiUrl);
 
-    return this.http.post<any>(environment.REPORTS_API_URL, body, { headers: this.headers }).pipe(
+    return this.http.post<any>(this.apiUrl, body, { headers: this.headers }).pipe(
       timeout(15000),
       map(response => {
         console.log('[ReportsService] API response received:', response);
@@ -69,15 +72,12 @@ export class ReportsService {
         if (response && (response.code === 200 || response.code === 204)) {
           const realData = Array.isArray(response.data) ? response.data : [];
 
-          // Filter data by respCenterType to ensure only correct type is shown
-          const filteredData = realData.filter((item: any) => item.respCenterType === type);
-
-          console.log(`[ReportsService] Filtered ${filteredData.length} records for type \"${type}\"`);
+          console.log(`[ReportsService] Received ${realData.length} records for type \"${type}\"`);
 
           return {
             code: response.code,
-            data: filteredData,
-            dataCount: filteredData.length,
+            data: realData,
+            dataCount: realData.length,
             isDemo: false
           };
         }
@@ -110,10 +110,10 @@ export class ReportsService {
       doctorId: report.doctorId || 0,
       doctorEngName: report.doctorEngName || report.doctorArbName || "Unknown Doctor",
       patFileNum: parseInt(localStorage.getItem('fileNum') || '47057', 10),
-      respCenterEngName: report.respCenterType === 'L' ? 'Laboratory' : 'Radiology',
+      respCenterEngName: report.respCenterEngName || 'Laboratory',
       transDate: report.transDate || new Date().toISOString(),
-      report_spName: report.respCenterType === 'L' ? 'sp_NTLabCustomForms' : 'sp_NTRadCustomForms',
-      rptId: report.respCenterType === 'L' ? 'LabFormsPrinting' : 'RadFormsPrinting'
+      report_spName: report.report_spName || 'sp_NTLabCustomForms',
+      rptId: report.rptId || 'LabFormsPrinting'
     };
 
     return this.http.post(environment.WHATSAPP_WEBHOOK, payload).pipe(

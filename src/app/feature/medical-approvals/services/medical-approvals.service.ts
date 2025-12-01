@@ -50,7 +50,7 @@ export class MedicalApprovalsService {
 
   private handleError = (error: HttpErrorResponse) => {
     let errorMessage = 'An unknown error occurred!';
-    
+
     if (error.error instanceof ErrorEvent) {
       errorMessage = `Error: ${error.error.message}`;
     } else {
@@ -77,8 +77,8 @@ export class MedicalApprovalsService {
           errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
       }
     }
-    
-    console.error('❌ API Error:', error);
+
+    console.error('API Error:', error);
     return throwError(() => errorMessage);
   };
 }

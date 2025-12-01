@@ -24,6 +24,7 @@ export class RadiologyReportsComponent implements OnInit {
   toDate = '';
   today = format(new Date(), 'yyyy-MM-dd');
   isLoading = false;
+  errorMessage = '';
   private readonly reportType: 'R' = 'R';
 
   constructor(
@@ -56,29 +57,44 @@ export class RadiologyReportsComponent implements OnInit {
 
   private fetchReports(fromDate: string, toDate: string) {
     this.isLoading = true;
+    this.errorMessage = '';
     console.log('[RadiologyReports] Fetching reports:', { type: this.reportType, fromDate, toDate });
+    
     this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
         console.log('[RadiologyReports] API Response:', res);
         this.reports = res.data || [];
         console.log('[RadiologyReports] Reports loaded:', this.reports.length, 'records');
         this.isLoading = false;
+        
+        if (this.reports.length === 0) {
+          this.errorMessage = 'لا توجد تقارير أشعة في هذا النطاق الزمني';
+        }
       },
       error: (err: any) => {
         console.error('[RadiologyReports] Error fetching reports:', err);
         this.reports = [];
         this.isLoading = false;
-        this.showToast(err.messageAr || 'فشل تحميل التقارير', 'warning');
+        this.errorMessage = err || 'فشل تحميل التقارير';
+        this.showToast(this.errorMessage, 'warning');
       }
     });
   }
 
   downloadReport(report: any) {
-    const payload = { ...report, respCenterType: 'R' };
+    const payload = { 
+      ...report, 
+      respCenterType: this.reportType 
+    };
     this.reportsService.sendReportToWhatsApp(payload).subscribe({
       next: () => this.showToast('تم إرسال تقرير الأشعة إلى واتسابك بنجاح!', 'success'),
       error: () => this.showToast('جاري المعالجة.. سيصلك التقرير قريبًا', 'warning')
     });
+  }
+
+  retryLoad(): void {
+    this.errorMessage = '';
+    this.loadToday();
   }
 
   private showToast(message: string, type: 'success' | 'warning' = 'success') {
