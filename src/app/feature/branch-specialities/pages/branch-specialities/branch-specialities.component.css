@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   background: #f8f9fa;
-  padding: 1rem 0.5rem;
+  padding: 1.5rem 0.5rem;
   box-sizing: border-box;
   font-family: "Cairo", sans-serif;
 }
@@ -23,10 +23,14 @@
 .specialities-header {
   background: linear-gradient(135deg, #223567 0%, #33447a 100%);
   color: #ffffff;
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.2rem;
   border-radius: 12px 12px 0 0;
   text-align: left;
+  margin: 0 auto;
   margin-bottom: 0;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
   box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
 }
 
@@ -43,7 +47,7 @@ html[dir="ltr"] .specialities-header,
 .specialities-header h2 {
   color: #fff;
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -51,41 +55,46 @@ html[dir="ltr"] .specialities-header,
 .loading-text,
 .no-results {
   text-align: center;
-  padding: 2rem 1rem;
+  padding: 3rem 1.5rem;
   color: #666;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   background: #ffffff;
   border-radius: 0 0 12px 12px;
   box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Card container for specialities grid - ultra compact */
 .specialities-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 8px;
-  padding: 12px;
+  gap: 12px;
+  padding: 16px;
   background: #ffffff;
   border-radius: 0 0 12px 12px;
   box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
   margin: 0 auto;
   width: 100%;
   max-width: 1200px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
   .specialities-container {
     grid-template-columns: repeat(2, 1fr);
-    padding: 8px;
-    gap: 6px;
+    padding: 12px;
+    gap: 10px;
   }
 }
 
 @media (max-width: 480px) {
   .specialities-container {
     grid-template-columns: 1fr;
-    padding: 6px;
-    gap: 4px;
+    padding: 10px;
+    gap: 8px;
   }
 }
 
@@ -111,10 +120,10 @@ html[dir="ltr"] .specialities-header,
 .specialty-card .card-header {
   background: linear-gradient(135deg, #223567 0%, #33447a 100%);
   color: #ffffff;
-  padding: 8px 10px;
+  padding: 10px 12px;
   font-weight: 600;
   font-size: 11px;
-  min-height: 30px;
+  min-height: 34px;
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -123,13 +132,13 @@ html[dir="ltr"] .specialities-header,
 }
 
 .specialty-card .card-body {
-  padding: 8px 10px;
+  padding: 10px 12px;
   flex: 1;
 }
 
 .specialty-card .card-title {
   color: #223567;
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
   font-size: 12px;
   font-weight: 700;
   word-break: break-word;
@@ -138,8 +147,8 @@ html[dir="ltr"] .specialities-header,
 .specialty-card .card-text {
   color: #555;
   font-size: 10px;
-  margin: 2px 0;
-  line-height: 1.3;
+  margin: 3px 0;
+  line-height: 1.4;
 }
 
 .specialty-card .card-text strong {
@@ -154,7 +163,7 @@ html[dir="ltr"] .specialities-header,
 }
 
 .branch-specialities-page li {
-  padding: 0.25rem 0;
+  padding: 0.5rem 0;
 }
 
 /* Button styling in card */
@@ -163,27 +172,17 @@ html[dir="ltr"] .specialities-header,
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  padding: 8px 16px;
+  padding: 10px 16px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
   transition: all 0.3s ease;
   width: 100%;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .specialty-card .btn:hover {
   background: linear-gradient(135deg, #2d4575 0%, #3d5a8a 100%);
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(34, 53, 103, 0.3);
-}
-
-/* List styles if used */
-.branch-specialities-page ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.branch-specialities-page li {
-  padding: 0.25rem 0;
 }
