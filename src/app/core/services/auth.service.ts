@@ -114,6 +114,7 @@ export class AuthService {
     localStorage.setItem('refreshToken', data?.refreshToken || '');
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('identityNo', patient.identityNo || '');
+    localStorage.setItem('doid', patient.doid || '');
     localStorage.setItem('phone', patient.telephone || '');
     localStorage.setItem('fileNum', patient.fileNum || '');
     localStorage.setItem('userNameAR', patient.nameAR || 'المستخدم');
