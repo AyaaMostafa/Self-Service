@@ -1,0 +1,32 @@
+<div class="branch-specialities-page">
+  <!-- Header -->
+  <div class="specialities-header">
+    <h2 translate>Branch Specialities</h2>
+  </div>
+
+  <!-- Loading state -->
+  <div class="loading-text" *ngIf="loading">
+    Loading specialities...
+  </div>
+
+  <!-- Specialities grid -->
+  <div class="specialities-container" *ngIf="!loading && specialities.length">
+    <div class="specialty-card" *ngFor="let s of specialities">
+      <div class="card-header">{{ s.engName }}</div>
+      <div class="card-body">
+        <h5 class="card-title">{{ s.arbName }}</h5>
+        <p class="card-text mb-1">
+          <strong translate>Code:</strong> {{ s.code }}
+        </p>
+        <p class="card-text" *ngIf="s.isVideoSession">
+          <strong translate>Video Session:</strong> {{ s.isVideoSession ? 'Yes' : 'No' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- No results state -->
+  <div class="no-results" *ngIf="!loading && specialities.length === 0">
+    No specialities found.
+  </div>
+</div>

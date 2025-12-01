@@ -28,8 +28,6 @@ export class PrescriptionsComponent implements OnInit {
     toDate: ''
   };
 
-  private dateChangeTimer: any = null;
-
   constructor(
     private service: PrescriptionsService,
     private router: Router,
@@ -47,7 +45,7 @@ export class PrescriptionsComponent implements OnInit {
     this.auth.isLoggedIn$.subscribe(logged => {
       if (logged) {
         this.readStoredPatientInfo();
-        this.loadPrescriptions();
+        //this.loadPrescriptions();
       }
     });
   }
@@ -57,14 +55,15 @@ export class PrescriptionsComponent implements OnInit {
     if (!this.model.fromDate) this.model.fromDate = today;
     if (!this.model.toDate) this.model.toDate = today;
 
-    // this.loadPrescriptions();
+    this.loadPrescriptions();
   }
   
   private readStoredPatientInfo(): void {
     try {
-      const id = localStorage.getItem('fileNum') || localStorage.getItem('fileNumber') || localStorage.getItem('patFileNum') || localStorage.getItem('patientFileNum') || '';
+      const id = localStorage.getItem('fileNum') || '';
+      const doid = localStorage.getItem('doid') || '';
       const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
-      if (id) this.model.patientId = id;
+      if (id) this.model.patientId = doid || id;
       if (name) this.patientName = name;
     } catch (e) {
       // ignore
@@ -72,7 +71,7 @@ export class PrescriptionsComponent implements OnInit {
   }
 
 
-  private getTodayForInput(): string {
+  getTodayForInput(): string {
     const d = new Date();
     const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -99,19 +98,39 @@ export class PrescriptionsComponent implements OnInit {
 
     this.isLoading = true;
     this.service.sendWebhookReport(payload).subscribe({
-      next: () => {
-        const okMsg = this.translationService.translate('PRESCRIPTIONS.SEND_SUCCESS') || 'Report sent successfully';
+      next: (resp: any) => {
+
+      if (resp?.code === 200 || resp?.success === true || resp === true || resp === 'OK') {
+        const okMsg =
+          this.translationService.translate('PRESCRIPTIONS.SEND_SUCCESS') ||
+          'Report sent successfully';
+
         this.showToast(okMsg, 'success');
-      },
-      error: (err) => {
-        console.error(err);
-        const errMsg = this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') || 'Failed to send report';
-        this.showToast(errMsg, 'warning');
-      },
-      complete: () => {
-        this.isLoading = false;
+      } else {
+        const err =
+          resp?.message ||
+          resp?.error_message ||
+          this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') ||
+          'Failed to send report';
+
+        this.showToast(err, 'warning');
       }
-    });
+
+      this.isLoading = false;
+    },
+
+    error: (err) => {
+      console.error(err);
+
+      const errMsg =
+        this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') ||
+        'Failed to send report';
+
+      this.showToast(errMsg, 'warning');
+
+      this.isLoading = false;
+    }
+  });
   }
 
   private showToast(message: string, type: 'success' | 'warning' = 'success') {
@@ -129,7 +148,6 @@ export class PrescriptionsComponent implements OnInit {
     this.isLoading = true;
     this.items = [];
 
-    // Normalize date fields to YYYY-MM-DD to avoid backend DateTime parsing errors
     const payload: PrescriptionsRequest = {
       ...this.model,
       fromDate: this.normalizeDateForBackend(this.model.fromDate),
@@ -140,10 +158,9 @@ export class PrescriptionsComponent implements OnInit {
       next: (resp) => {
         if (resp && (resp as any).code === 200) {
           const data = (resp as any).data || [];
-          // If API returned an empty array, show the 'no-results' UI immediately
           if (Array.isArray(data) && data.length === 0) {
             this.items = [];
-            this.isLoading = false; // stop loader so template shows no-results
+            this.isLoading = false;
             return;
           }
 
@@ -155,14 +172,13 @@ export class PrescriptionsComponent implements OnInit {
           const noDataMsg = this.translationService.translate('PRESCRIPTIONS_FORM.NO_RESULTS') || 'No data';
           this.showToast(noDataMsg, 'warning');
         }
-        // Ensure loader is hidden after processing a successful response (non-empty)
         this.isLoading = false;
       },
       error: (err) => {
         console.error(err);
         const errMsg = this.translationService.translate('PRESCRIPTIONS.NETWORK_ERROR') || 'Network or server error';
         this.showToast(errMsg, 'warning');
-        // Stop loader on error as well
+        // Stop loader on error
         this.isLoading = false;
       },
       complete: () => {
@@ -177,7 +193,6 @@ export class PrescriptionsComponent implements OnInit {
     const isoLike = /^\d{4}-\d{2}-\d{2}$/;
     if (isoLike.test(dateStr)) return dateStr;
 
-    // Parse and format using local date components (avoid timezone offsets)
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return '';
     const yyyy = d.getFullYear();
@@ -186,14 +201,49 @@ export class PrescriptionsComponent implements OnInit {
     return `${yyyy}-${mm}-${dd}`;
   }
 
-  onDateChange(): void {
-    if (this.dateChangeTimer) clearTimeout(this.dateChangeTimer);
-    this.dateChangeTimer = setTimeout(() => {
-      this.loadPrescriptions();
-    }, 300);
+  // onDateChange(): void {
+  //   if (this.dateChangeTimer) clearTimeout(this.dateChangeTimer);
+  //   this.dateChangeTimer = setTimeout(() => {
+  //     this.loadPrescriptions();
+  //   }, 300);
+  // }
+
+private isDateRangeValid(): boolean {
+  if (!this.model.fromDate || !this.model.toDate) return false;
+
+  const from = new Date(this.model.fromDate);
+  const to = new Date(this.model.toDate);
+  const today = new Date();
+
+  from.setHours(0, 0, 0, 0);
+  to.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
+  if (from > to) {
+    this.showToast(
+      this.translationService.translate('PRESCRIPTIONS_FORM.INVALID_RANGE') ||
+      'From Date must be less than or equal To Date',
+      'warning'
+    );
+    return false;
   }
 
+  if (from > today || to > today) {
+    this.showToast(
+      this.translationService.translate('PRESCRIPTIONS_FORM.NO_FUTURE') ||
+      'Dates cannot be in the future',
+      'warning'
+    );
+    return false;
+  }
+
+  return true;
+}
+
   onSubmit(form?: NgForm) {
+     if (!this.isDateRangeValid()) {
+    return;
+  }
     this.loadPrescriptions();
   }
 

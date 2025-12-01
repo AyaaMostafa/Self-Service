@@ -85,7 +85,7 @@
     "BACK": "Back",
     "TABLE": {
       "REQUEST_NUM": "Request",
-      "TRANS_DATE": "Transaction Date",
+      "TRANS_DATE": "Date",
       "PATIENT": "Patient",
       "DOCTOR_ENG": "Doctor (EN)",
       "DOCTOR_ARB": "Doctor (AR)",
@@ -265,5 +265,12 @@
     "STATUS": "Status",
     "NOTES": "Notes",
     "NOT_SPECIFIED": "Not Specified"
-  }
+  },
+    "Branch Specialities": "Branch Specialities",
+  "Code": "Code",
+  "Video Session": "Video Session",
+  "Branches": "Branches",
+  "Yes": "Yes",
+  "No": "No",
+  "NoSpecialitiesFound": "No specialities found."
 }

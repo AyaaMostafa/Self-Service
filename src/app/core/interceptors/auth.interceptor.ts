@@ -27,13 +27,19 @@ export class AuthInterceptor implements HttpInterceptor {
     const authToken = localStorage.getItem('accessToken');
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     
+    console.debug('[AuthInterceptor] Request:', request.url);
+    console.debug('[AuthInterceptor] Token exists:', !!authToken, 'Token length:', authToken?.length);
+    console.debug('[AuthInterceptor] isLoggedIn:', isLoggedIn);
+    
     if (authToken && authToken.trim() !== '' && isLoggedIn === 'true') {
       const authRequest = request.clone({
         headers: request.headers.set('Authorization', `Bearer ${authToken}`)
       });
+      console.debug('[AuthInterceptor] Bearer token attached to:', request.url);
       
       return next.handle(authRequest);
     }
+    console.debug('[AuthInterceptor] No Bearer token attached - conditions not met');
     return next.handle(request);
   }
 }

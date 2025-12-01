@@ -246,5 +246,12 @@
     "STATUS": "الحالة",
     "NOTES": "الملاحظات",
     "NOT_SPECIFIED": "غير محدد"
-  }
+  },
+  "Branch Specialities": "تخصصات الفرع",
+  "Code": "الكود",
+  "Video Session": "جلسة فيديو",
+  "Branches": "الفروع",
+  "Yes": "نعم",
+  "No": "لا",
+  "NoSpecialitiesFound": "لا توجد تخصصات."
 }
