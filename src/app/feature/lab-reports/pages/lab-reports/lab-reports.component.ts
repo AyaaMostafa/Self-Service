@@ -48,40 +48,6 @@ export class LabReportsComponent implements OnInit {
     this.fetchReports(this.today, this.today);
   }
 
-  formatDateInput(event: any, type: 'from' | 'to') {
-    let value = event.target.value.replace(/[^\d]/g, '');
-    if (value.length > 8) value = value.slice(0, 8);
-    if (value.length >= 5) value = value.slice(0, 4) + '-' + value.slice(4);
-    if (value.length >= 8) value = value.slice(0, 7) + '-' + value.slice(7);
-    if (type === 'from') this.fromDate = value;
-    if (type === 'to') this.toDate = value;
-  }
-
-  validateAndFormat(type: 'from' | 'to') {
-    const value = type === 'from' ? this.fromDate : this.toDate;
-    const cleaned = value.replace(/[^\d]/g, '');
-    if (cleaned.length === 8) {
-      const formatted = `${cleaned.slice(0,4)}-${cleaned.slice(4,6)}-${cleaned.slice(6,8)}`;
-      if (this.isValidDate(formatted)) {
-        if (type === 'from') this.fromDate = formatted;
-        if (type === 'to') this.toDate = formatted;
-        this.onDateRangeChange();
-        return;
-      }
-    }
-    if (type === 'from') this.fromDate = '';
-    if (type === 'to') this.toDate = '';
-  }
-
-  isValidDate(dateString: string): boolean {
-    const regex = /^\d{4}-\d{2}-\d{2}$/;
-    if (!regex.test(dateString)) return false;
-    const date = new Date(dateString);
-    const timestamp = date.getTime();
-    if (typeof timestamp !== 'number' || isNaN(timestamp)) return false;
-    return date.toISOString().startsWith(dateString);
-  }
-
   onDateRangeChange() {
     if (this.fromDate && this.toDate && this.fromDate <= this.toDate) {
       this.fetchReports(this.fromDate, this.toDate);
@@ -90,13 +56,16 @@ export class LabReportsComponent implements OnInit {
 
   private fetchReports(fromDate: string, toDate: string) {
     this.isLoading = true;
+    console.log('[LabReports] Fetching reports:', { type: this.reportType, fromDate, toDate });
     this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
+        console.log('[LabReports] API Response:', res);
         this.reports = res.data || [];
+        console.log('[LabReports] Reports loaded:', this.reports.length, 'records');
         this.isLoading = false;
       },
       error: (err: any) => {
-        console.error('خطأ في جلب تقارير المعمل:', err);
+        console.error('[LabReports] Error fetching reports:', err);
         this.reports = [];
         this.isLoading = false;
         this.showToast(err.messageAr || 'فشل تحميل التقارير', 'warning');

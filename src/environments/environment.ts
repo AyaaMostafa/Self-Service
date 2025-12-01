@@ -1,9 +1,10 @@
 export const environment = {
   production: false,
+  isProduction: false,
 
   // API Base URLs
   AUTH_API_URL: 'http://appointment.rsys.life:85/api/AuthorizationForWeb',
-   REPORTS_API_URL: 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans',
+  REPORTS_API_URL: 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans',
   WHATSAPP_WEBHOOK: 'https://automation.rsys.life/webhook/report',
   SICK_LEAVE_API_URL: 'https://saautomation.rsys.life/webhook/sickleaverequest',
   PHARMACY_API_URL: 'https://patientgateapi.rsys.life:551/api/Orders/PharmacyOrder',

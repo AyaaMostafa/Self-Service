@@ -34,7 +34,7 @@ export class ReportsService {
         nameAr: 'تحاليل المعمل',
         nameEn: 'Laboratory Reports',
         icon: 'fa-flask',
-        color: '#3B6DA6',
+        color: '#223567',
         route: '/reports/lab'
       },
       {
@@ -42,56 +42,11 @@ export class ReportsService {
         nameAr: 'تقارير الأشعة',
         nameEn: 'Radiology Reports',
         icon: 'fa-x-ray',
-        color: '#29CAD2',
+        color: '#33447a',
         route: '/reports/radiology'
       }
     ];
     return of(categories);
-  }
-
-  private getDemoReports(): any[] {
-    return [
-      {
-        thID: 2160428,
-        transNum: 455080,
-        doctorId: 636,
-        doctorArbName: "أحمد سيف الدين أحمد حامد",
-        doctorEngName: "Ahmed Saifaldeen Ahmed Hamed",
-        patFileNum: 52492,
-        patEngName: "MUAZmaaz abdu mohamed suliman",
-        PatArbName: "معاذ عبده محمد سليمان",
-        respCenterArbName: "المعمل",
-        respCenterEngName: "lab",
-        paymethodEng: "Credit",
-        paymethodArb: "تأمين",
-        transDate: "2025-03-17T00:00:00",
-        amount: 22.0800,
-        report_spName: "sp_NTCustomForms_X_MobApp",
-        rptId: "RadFormPrinting",
-        transDtl: [
-          {
-            dtlID: 3635364,
-            serviceArbName: "CBC",
-            serviceEngName: "CBC"
-          }
-        ],
-        respCenterType: 'L'
-      }
-    ];
-  }
-
-  private getDemoRadiologyReports(): any[] {
-    return [
-      {
-        thID: 1001,
-        transNum: 850123,
-        doctorArbName: "د. أحمد محمد علي",
-        doctorEngName: "Dr. Ahmed Mohamed Ali",
-        transDate: "2025-04-01T10:30:00",
-        transDtl: [{ serviceArbName: "أشعة عادية على الصدر", serviceEngName: "Chest X-Ray" }],
-        respCenterType: 'R'
-      }
-    ];
   }
 
   getReports(type: 'L' | 'R', fromDate: string, toDate: string): Observable<any> {
@@ -104,42 +59,45 @@ export class ReportsService {
       respCenterType: type
     };
 
+    console.log('[ReportsService] getReports called:', { type, fromDate, toDate, patientID });
+
     return this.http.post<any>(environment.REPORTS_API_URL, body, { headers: this.headers }).pipe(
       timeout(15000),
       map(response => {
+        console.log('[ReportsService] API response received:', response);
+
         if (response && (response.code === 200 || response.code === 204)) {
           const realData = Array.isArray(response.data) ? response.data : [];
 
-          if (realData.length > 0) {
-            console.log('تم جلب بيانات حقيقية من الـ API:', realData);
-            return {
-              code: 200,
-              data: realData,
-              dataCount: realData.length,
-              isDemo: false
-            };
-          }
+          // Filter data by respCenterType to ensure only correct type is shown
+          const filteredData = realData.filter((item: any) => item.respCenterType === type);
+
+          console.log(`[ReportsService] Filtered ${filteredData.length} records for type \"${type}\"`);
+
+          return {
+            code: response.code,
+            data: filteredData,
+            dataCount: filteredData.length,
+            isDemo: false
+          };
         }
 
-        console.warn('لا توجد تقارير حاليًا → عرض بيانات حقيقية كتجربة');
-        const demoData = type === 'L' ? this.getDemoReports() : this.getDemoRadiologyReports();
-
+        console.warn('[ReportsService] No data received, code:', response?.code);
         return {
-          code: 200,
-          data: demoData,
-          dataCount: demoData.length,
-          isDemo: true
+          code: response?.code || 204,
+          data: [],
+          dataCount: 0,
+          isDemo: false
         };
       }),
       catchError(error => {
-        console.error('فشل الاتصال → عرض بيانات تجريبية حقيقية', error);
-        const demoData = type === 'L' ? this.getDemoReports() : this.getDemoRadiologyReports();
-
+        console.error('[ReportsService] Error fetching reports:', error);
         return of({
-          code: 200,
-          data: demoData,
-          dataCount: demoData.length,
-          isDemo: true
+          code: 500,
+          data: [],
+          dataCount: 0,
+          isDemo: false,
+          error: error.message || 'Failed to fetch reports'
         });
       })
     );
@@ -168,8 +126,8 @@ export class ReportsService {
 
   getCategoryById(id: string): ReportsCategory | undefined {
     const categories = [
-      { id: 'L', nameAr: 'تحاليل المعمل', nameEn: 'Laboratory Reports', icon: 'fa-flask', color: '#3B6DA6' },
-      { id: 'R', nameAr: 'تقارير الأشعة', nameEn: 'Radiology Reports', icon: 'fa-x-ray', color: '#29CAD2' }
+      { id: 'L', nameAr: 'تحاليل المعمل', nameEn: 'Laboratory Reports', icon: 'fa-flask', color: '#223567' },
+      { id: 'R', nameAr: 'تقارير الأشعة', nameEn: 'Radiology Reports', icon: 'fa-x-ray', color: '#33447a' }
     ];
     return categories.find(c => c.id === id);
   }

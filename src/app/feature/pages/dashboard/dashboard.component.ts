@@ -28,11 +28,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
   userName = 'الزائر';
   isLoggedIn = false;
   private langSub?: Subscription;
+  private authSub?: Subscription;
 
   constructor(
     private translationService: TranslationService,
     private router: Router,
-    public authService: AuthService  // public for template access
+    public authService: AuthService
   ) {
     this.currentLang = this.translationService.getCurrentLang();
     this.langSub = this.translationService.currentLang$.subscribe(lang => {
@@ -43,17 +44,36 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.checkLoginStatus();
+     this.authSub = this.authService.isLoggedIn$.subscribe(status => {
+    this.isLoggedIn = status;
+
+    if (status) {
+      const user = this.authService.getCurrentUser();
+      this.userName = user.name || 'المستخدم';
+      this.showLoginModal = false;
+    } else {
+      this.userName = 'الزائر';
+    }
+  });
   }
 
   ngOnDestroy(): void {
     if (this.langSub) this.langSub.unsubscribe();
+    if (this.authSub) this.authSub.unsubscribe(); 
   }
 
   checkLoginStatus(): void {
-    this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-    this.userName = localStorage.getItem('patientName') || 'الزائر';
-    if (!this.isLoggedIn) this.showLoginModal = true;
+  const token = localStorage.getItem('accessToken');
+
+  if (token) {
+    this.isLoggedIn = true;
+    this.userName = localStorage.getItem('patientName') || 'المستخدم';
+  } else {
+    this.isLoggedIn = false;
+    this.userName = 'الزائر';
+    this.showLoginModal = false; 
   }
+}
 
   formatPhone(phone: string): string {
     if (!phone) return '';
@@ -83,11 +103,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   onSessionContinue(): void {
-    // Ask the service to renew the session and then navigate to dashboard/home
     this.authService.continueSession();
-    // Ensure the login modal is hidden if it was shown
     this.showLoginModal = false;
-    // Navigate to the main dashboard route (root)
     this.router.navigate(['/']);
   }
 

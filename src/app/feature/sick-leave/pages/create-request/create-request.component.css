@@ -7,13 +7,13 @@
 .card {
   background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(59, 109, 166, 0.1);
+  box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
   overflow: hidden;
-  border: 1px solid #E0F4F7;
+  border: 1px solid #dce2f0;
 }
 
 .card-header {
-  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%);
   color: #ffffff;
   padding: 2rem;
   text-align: center;
@@ -87,16 +87,16 @@
 }
 
 .request-form h3 {
-  color: #374151;
+  color: #223567;
   font-size: 1.25rem;
   margin: 1rem 0 0.5rem 0;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #E0F4F7;
+  border-bottom: 2px solid #dce2f0;
 }
 
 .document-info {
   background: #f8fafe;
-  border: 2px solid #E0F4F7;
+  border: 2px solid #dce2f0;
   border-radius: 8px;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -106,7 +106,7 @@
   margin-top: 0;
   font-size: 1.1rem;
   border-bottom: none;
-  color: #374151;
+  color: #223567;
 }
 
 .info-row {
@@ -117,7 +117,7 @@
 
 .info-field label {
   font-weight: 600;
-  color: #374151;
+  color: #223567;
   font-size: 0.875rem;
   display: block;
   margin-bottom: 0.25rem;
@@ -136,7 +136,7 @@
 
 .form-group label {
   font-weight: 600;
-  color: #374151;
+  color: #223567;
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
 }
@@ -148,7 +148,7 @@
 
 .form-control {
   padding: 0.75rem;
-  border: 2px solid #E0F4F7;
+  border: 2px solid #dce2f0;
   border-radius: 8px;
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -158,8 +158,8 @@
 
 .form-control:focus {
   outline: none;
-  border-color: #4498BA;
-  box-shadow: 0 0 0 3px rgba(68, 152, 186, 0.1);
+  border-color: #223567;
+  box-shadow: 0 0 0 3px rgba(34, 53, 103, 0.1);
 }
 
 .form-control:read-only {
@@ -214,32 +214,32 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%);
   color: #ffffff;
   font-weight: 600;
 }
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(68, 152, 186, 0.3);
-  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  box-shadow: 0 6px 16px rgba(34, 53, 103, 0.3);
+  background: linear-gradient(135deg, #1a2850 0%, #223567 100%);
 }
 
 .btn-success {
-  background: linear-gradient(135deg, #4498BA 0%, #29CAD2 100%);
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%);
   color: #ffffff;
   font-weight: 600;
 }
 
 .btn-success:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(68, 152, 186, 0.3);
-  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  box-shadow: 0 6px 16px rgba(34, 53, 103, 0.3);
+  background: linear-gradient(135deg, #1a2850 0%, #223567 100%);
 }
 
 .btn-secondary {
   background: #F5F5F5;
-  color: #3B6DA6;
+  color: #223567;
   border: 1px solid #D0D0D0;
   font-weight: 600;
 }
@@ -247,7 +247,7 @@
 .btn-secondary:hover:not(:disabled) {
   background: #E8E8E8;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(59, 109, 166, 0.1);
+  box-shadow: 0 4px 12px rgba(34, 53, 103, 0.1);
 }
 
 .alert {

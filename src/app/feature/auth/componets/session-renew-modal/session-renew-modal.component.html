@@ -5,13 +5,44 @@
   <div class="modal-card">
     <h2 class="title">تأكيد استمرار الجلسة</h2>
     <p class="subtitle">لأسباب أمنية، يرجى تأكيد رغبتك في الاستمرار</p>
-    <div class="info">
-      <p><strong>رقم الهوية:</strong> {{ identityNo }}</p>
-      <p><strong>رقم الجوال:</strong> {{ phone }}</p>
+
+    <!-- Initial State: User Info & Continue/Logout Buttons -->
+    <div *ngIf="!showOtpInput" class="initial-state">
+      <div class="info">
+        <p><strong>رقم الهوية:</strong> {{ identityNo }}</p>
+        <p><strong>رقم الجوال:</strong> {{ phone }}</p>
+      </div>
+      <div class="actions">
+        <button class="login-btn logout" (click)="onLogout()">تسجيل الخروج</button>
+        <button class="login-btn continue" (click)="onContinueClicked()">الاستمرار</button>
+      </div>
     </div>
-    <div class="actions">
-      <button class="login-btn logout" (click)="onLogout()">تسجيل الخروج</button>
-      <button class="login-btn continue" (click)="onContinue()">الاستمرار</button>
+
+    <!-- OTP Verification State -->
+    <div *ngIf="showOtpInput" class="otp-state">
+      <p class="otp-instruction">يرجى إدخال رمز التحقق (OTP) الذي تم إرساله لك</p>
+      <input
+        type="text"
+        class="otp-input"
+        [(ngModel)]="otpInput"
+        placeholder="أدخل الرمز المكون من 6 أرقام"
+        maxlength="6"
+        (keyup.enter)="verifyOtp()"
+      />
+      <div *ngIf="otpError" class="error-message">{{ otpError }}</div>
+      <div *ngIf="otpSuccess" class="success-message">{{ otpSuccess }}</div>
+
+      <div class="actions">
+        <button class="login-btn logout" (click)="onLogout()">تسجيل الخروج</button>
+        <button class="login-btn continue" (click)="verifyOtp()" [disabled]="!otpInput || otpInput.length < 6">
+          تحقق من الرمز
+        </button>
+      </div>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div class="countdown" *ngIf="countdownSeconds > 0">
+      سيتم تسجيل الخروج التلقائي خلال: <span class="countdown-value">{{ countdownSeconds }}</span> ثانية
     </div>
   </div>
 </div>

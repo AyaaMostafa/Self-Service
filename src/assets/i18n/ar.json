@@ -49,11 +49,12 @@
       "DOCTOR_ENG": "الطبيب (إنجليزي)",
       "DOCTOR_ARB": "الطبيب (عربي)",
       "REPORT": "التقرير"
-    }
-    ,"SEND_REPORT": "إرسال التقرير",
+    },
+    "SEND_REPORT": "إرسال التقرير",
     "SEND_SUCCESS": "تم إرسال التقرير بنجاح",
     "SEND_FAIL": "فشل إرسال التقرير"
   },
+
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "رقم المريض",
     "FROM_DATE": "من تاريخ",
@@ -63,6 +64,7 @@
     "NO_RESULTS": "لا توجد نتائج",
     "PATIENT_LABEL_BILINGUAL": " اسم المريض:"
   },
+
   "LOGOUT": "تسجيل الخروج",
 
   "INVOICES": {
@@ -91,45 +93,48 @@
   },
 
   "REPORTS": {
-        "PATIENT_NAME": "المريض: {{name}}",
-
+    "PATIENT_NAME": "المريض: {{name}}",
+    "PATIENT_LABEL": "اسم المريض",
+    "NO_REPORTS": "لا توجد تحاليل في هذا النطاق الزمني",
+    "CHOOSE_ANOTHER_RANGE": "يرجى اختيار نطاق تاريخي آخر",
+    "TABLE": {
+      "TYPE": "نوع التحليل",
+      "DATE": "التاريخ",
+      "DOCTOR": "الطبيب",
+      "DOWNLOAD": "تحميل"
+    },
     "CHOOSE_TYPE": "اختر نوع التقرير الطبي",
     "CHOOSE_TYPE_DESC": "يمكنك الوصول إلى تقارير التحاليل المعملية أو الأشعة بسهولة",
-      "FROM": "من",
-  "TO": "الي",
+    "FROM": "من",
+    "TO": "إلى",
     "LAB": {
       "TITLE": "التحاليل",
       "SUBTITLE": "جميع نتائج التحاليل الطبية الخاصة بك"
-
     },
-
     "RADIOLOGY": {
       "TITLE": "الأشعة",
       "SUBTITLE": "جميع تقارير الأشعة والتصوير الطبي"
     },
-
     "DOWNLOAD": "تحميل التقرير",
     "TYPE": "نوع التقرير",
-    "DATE": "التاريخ",
-    "DOCTOR": "الطبيب",
     "ACTIONS": "الإجراءات",
-    "TODAY": "بحث",
+    "TODAY": "بحث"
+  },
 
-    "SICKLEAVE": {
-      "BACK": "العودة",
-      "TITLE": "الإجازات المرضية",
-      "SUBTITLE": "طلب إجازة مرضية جديدة",
-      "START_DATE": "تاريخ البداية",
-      "END_DATE": "تاريخ النهاية",
-      "REASON": "سبب الإجازة المرضية",
-      "REASON_PLACEHOLDER": "أدخل تفاصيل الحالة الصحية",
-      "DOCTOR": "الطبيب المعالج",
-      "SELECT_DOCTOR": "اختر الطبيب",
-      "SUBMIT": "إرسال إلى منصة صحة",
-      "DOWNLOAD_PDF": "تحميل كـ PDF",
-      "REQUIRED": "هذا الحقل مطلوب",
-      "SUCCESS_MSG": "تم إرسال النموذج بنجاح"
-    }
+  "SICKLEAVE": {
+    "BACK": "العودة",
+    "TITLE": "الإجازات المرضية",
+    "SUBTITLE": "طلب إجازة مرضية جديدة",
+    "START_DATE": "تاريخ البداية",
+    "END_DATE": "تاريخ النهاية",
+    "REASON": "سبب الإجازة المرضية",
+    "REASON_PLACEHOLDER": "أدخل تفاصيل الحالة الصحية",
+    "DOCTOR": "الطبيب المعالج",
+    "SELECT_DOCTOR": "اختر الطبيب",
+    "SUBMIT": "إرسال إلى منصة صحة",
+    "DOWNLOAD_PDF": "تحميل كـ PDF",
+    "REQUIRED": "هذا الحقل مطلوب",
+    "SUCCESS_MSG": "تم إرسال النموذج بنجاح"
   },
 
   "MedicalApprovals": {
