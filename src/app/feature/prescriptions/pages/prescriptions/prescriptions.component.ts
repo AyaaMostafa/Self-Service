@@ -39,9 +39,9 @@ export class PrescriptionsComponent implements OnInit {
       this.currentLang = lang;
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     });
-    
+
     this.readStoredPatientInfo();
-    
+
     this.auth.isLoggedIn$.subscribe(logged => {
       if (logged) {
         this.readStoredPatientInfo();
@@ -57,14 +57,29 @@ export class PrescriptionsComponent implements OnInit {
 
     this.loadPrescriptions();
   }
-  
+
   private readStoredPatientInfo(): void {
     try {
-      const id = localStorage.getItem('fileNum') || '';
+      // Use pId as primary patient identifier, with fallback to fileNum and doid
+      const pId = localStorage.getItem('pId') || '';
+      const fileNum = localStorage.getItem('fileNum') || '';
       const doid = localStorage.getItem('doid') || '';
       const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
-      if (id) this.model.patientId = doid || id;
+      
+      if (pId) {
+        this.model.patientId = pId;
+      } else if (fileNum) {
+        this.model.patientId = fileNum;
+      } else if (doid) {
+        this.model.patientId = doid;
+      }
+      
       if (name) this.patientName = name;
+      
+      console.log('[PrescriptionsComponent] Patient info loaded:', {
+        patientId: this.model.patientId,
+        patientName: this.patientName
+      });
     } catch (e) {
       // ignore
     }

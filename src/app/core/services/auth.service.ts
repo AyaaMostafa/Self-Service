@@ -110,9 +110,12 @@ export class AuthService {
       return;
     }
 
+    const pId = patient.pId || patient.doid || patient.fileNum || '';
+
     localStorage.setItem('accessToken', token);
     localStorage.setItem('refreshToken', data?.refreshToken || '');
     localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('pId', pId.toString());
     localStorage.setItem('identityNo', patient.identityNo || '');
     localStorage.setItem('doid', patient.doid || '');
     localStorage.setItem('phone', patient.telephone || '');
@@ -120,6 +123,13 @@ export class AuthService {
     localStorage.setItem('userNameAR', patient.nameAR || 'المستخدم');
     localStorage.setItem('userNameEN', patient.nameEN || 'User');
     localStorage.setItem('patientName', patient.nameAR || patient.nameEN || 'المستخدم');
+
+    console.log('[AuthService] Login data saved:', {
+      pId,
+      doid: patient.doid,
+      fileNum: patient.fileNum,
+      identityNo: patient.identityNo
+    });
   }
 
   // RENEW SESSION
@@ -182,10 +192,12 @@ export class AuthService {
   // CURRENT USER
   getCurrentUser() {
     return {
+      pId: localStorage.getItem('pId') || '',
       identityNo: localStorage.getItem('identityNo') || '',
       phone: localStorage.getItem('phone') || '',
       name: localStorage.getItem('patientName') || '',
-      fileNum: localStorage.getItem('fileNum') || ''
+      fileNum: localStorage.getItem('fileNum') || '',
+      doid: localStorage.getItem('doid') || ''
     };
   }
 

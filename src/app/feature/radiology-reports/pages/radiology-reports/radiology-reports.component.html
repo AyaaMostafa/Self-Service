@@ -20,6 +20,14 @@
 
     <div class="card-body">
 
+      <div class="debug-ids" style="margin-bottom:12px; padding:8px; border-radius:8px; background:#f3f4f6; font-size:0.95rem;">
+        <strong>Debug IDs:</strong>
+        <div>pId: <code>{{ pIdLocal || '-' }}</code></div>
+        <div>fileNum: <code>{{ fileNumLocal || '-' }}</code></div>
+        <div>doid: <code>{{ doidLocal || '-' }}</code></div>
+        <div>usedPatientId: <code>{{ patientId || '-' }}</code></div>
+      </div>
+
       <form #f="ngForm" (ngSubmit)="onDateRangeChange()">
         <div class="form-row">
           <div class="form-field">
@@ -37,24 +45,14 @@
         </div>
       </form>
 
-      <!-- Error message -->
-      <div *ngIf="errorMessage && !isLoading" class="alert alert-warning">
-        <i class="fas fa-exclamation-triangle"></i>
-        {{ errorMessage }}
-        <button class="btn btn-secondary" (click)="retryLoad()" style="margin-top: 0.5rem;">
-          {{ 'REPORTS.RETRY' | translate }}
-        </button>
-      </div>
-
       <app-loading-spinner [isLoading]="isLoading" message="جاري تحميل تقارير الأشعة..." size="large"></app-loading-spinner>
 
-      <table class="reports-table" *ngIf="reports.length > 0 && !isLoading && !errorMessage">
+      <table class="reports-table" *ngIf="reports.length > 0 && !isLoading">
         <thead>
           <tr>
             <th>نوع الأشعة</th>
             <th>التاريخ</th>
             <th>الطبيب</th>
-            <th>المبلغ</th>
             <th>تحميل</th>
           </tr>
         </thead>
@@ -63,11 +61,12 @@
             <td>
               {{ currentLang === 'ar' ? (r.transDtl?.[0]?.serviceArbName || 'أشعة') : (r.transDtl?.[0]?.serviceEngName || 'Radiology') }}
             </td>
-            <td>{{ r.transDate?.split('T')[0] | date:'dd MMMM yyyy' }}</td>
-            <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
-            <td>{{ r.amount }} {{ r.paymethodArb }}</td>
             <td>
-              <button class="btn-download" (click)="downloadReport(r)" title="تحميل التقرير">
+              <span *ngIf="r.transDate">{{ r.transDate | date:'dd MMMM yyyy' }}</span>
+            </td>
+            <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
+            <td>
+              <button class="btn-download" (click)="downloadReport(r)">
                 <i class="fas fa-download"></i>
               </button>
             </td>
@@ -75,7 +74,7 @@
         </tbody>
       </table>
 
-      <div class="empty-state" *ngIf="reports.length === 0 && !isLoading && !errorMessage">
+      <div class="empty-state" *ngIf="reports.length === 0 && !isLoading">
         <i class="fas fa-x-ray"></i>
         <p>لا توجد تقارير أشعة في هذا النطاق الزمني</p>
         <small>يرجى اختيار نطاق تاريخي آخر</small>

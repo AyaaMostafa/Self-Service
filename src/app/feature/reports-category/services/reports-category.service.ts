@@ -1,9 +1,10 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { catchError, map, timeout } from 'rxjs/operators';
+import { Observable, of, from } from 'rxjs';
+import { catchError, map, timeout, concatMap, filter, take, defaultIfEmpty, switchMap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
+import { TransactionRequest, TransactionResponse } from '../model/transaction.model';
 
 export interface ReportsCategory {
   id: string;
@@ -18,14 +19,6 @@ export interface ReportsCategory {
   providedIn: 'root'
 })
 export class ReportsService {
-
-  private apiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans';
-
-  private headers = new HttpHeaders({
-    'Connection-Type': 'mobile',
-    'Content-Type': 'application/json',
-    'Authorization': environment.REPORTS_API_AUTH
-  });
 
   constructor(private http: HttpClient) { }
 
@@ -52,68 +45,82 @@ export class ReportsService {
   }
 
   getReports(type: 'L' | 'R', fromDate: string, toDate: string): Observable<any> {
-    const patientID = localStorage.getItem('fileNum') || localStorage.getItem('patientId') || '47057';
+    // Try pId first, then doid, then fileNum — return first non-empty result
+    const pId = localStorage.getItem('pId') || '';
+    const doid = localStorage.getItem('doid') || '';
+    const fileNum = localStorage.getItem('fileNum') || '';
 
-    const body = {
-      patientID,
-      fromDate,
-      toDate,
-      respCenterType: type
-    };
+    const candidates = Array.from(new Set([pId, doid, fileNum].filter(Boolean)));
+    if (candidates.length === 0) {
+      console.warn('[ReportsService] No patient ID found in localStorage');
+      return of({ code: 204, data: [], dataCount: 0, isDemo: false });
+    }
 
-    console.log('[ReportsService] getReports called:', { type, fromDate, toDate, patientID });
-    console.log('[ReportsService] Calling API:', this.apiUrl);
+    const headers = new HttpHeaders({
+      'Connection-Type': 'mobile',
+      'Content-Type': 'application/json',
+      'Authorization': environment.REPORTS_API_AUTH
+    });
 
-    return this.http.post<any>(this.apiUrl, body, { headers: this.headers }).pipe(
-      timeout(15000),
-      map(response => {
-        console.log('[ReportsService] API response received:', response);
+    console.log('[ReportsService] getReports candidates:', { type, fromDate, toDate, candidates });
 
-        if (response && (response.code === 200 || response.code === 204)) {
-          const realData = Array.isArray(response.data) ? response.data : [];
-
-          console.log(`[ReportsService] Received ${realData.length} records for type \"${type}\"`);
-
-          return {
-            code: response.code,
-            data: realData,
-            dataCount: realData.length,
-            isDemo: false
-          };
-        }
-
-        console.warn('[ReportsService] No data received, code:', response?.code);
-        return {
-          code: response?.code || 204,
-          data: [],
-          dataCount: 0,
-          isDemo: false
-        };
+    // iterate candidates sequentially until we find a non-empty response
+    return from(candidates).pipe(
+      concatMap(patientID => {
+        const body: TransactionRequest = { patientID, fromDate, toDate, respCenterType: type };
+        return this.http.post<TransactionResponse>(environment.REPORTS_API_URL, body, { headers }).pipe(
+          timeout(15000),
+          catchError(err => {
+            console.warn('[ReportsService] API call failed for patientID', patientID, err);
+            return of({ code: 500, data: [] } as TransactionResponse);
+          }),
+          map(response => ({ patientID, response }))
+        );
+      }),
+      // pick first response that has data array with length > 0
+      filter((res: any) => Array.isArray(res.response?.data) && res.response.data.length > 0),
+      take(1),
+      map((res: any) => {
+        const response = res.response as TransactionResponse;
+        const realData = Array.isArray(response.data) ? response.data : [];
+        // filter by center type loosely (case-insensitive)
+        const filteredData = realData.filter((item: any) => {
+          if (type === 'L') return /lab|laboratory|المعمل|المختبر/i.test(item.respCenterEngName || item.respCenterArbName || '');
+          if (type === 'R') return /rad|radiology|الأشعة/i.test(item.respCenterEngName || item.respCenterArbName || '');
+          return false;
+        });
+        console.log('[ReportsService] Returning filtered data for patientID', res.patientID, 'count', filteredData.length);
+        return { code: response.code, data: filteredData, dataCount: filteredData.length, isDemo: false };
+      }),
+      defaultIfEmpty(null),
+      switchMap(result => {
+        if (result) return of(result);
+        // no candidate returned data — return empty 204-like response
+        console.warn('[ReportsService] No data found for any candidate IDs');
+        return of({ code: 204, data: [], dataCount: 0, isDemo: false });
       }),
       catchError(error => {
-        console.error('[ReportsService] Error fetching reports:', error);
-        return of({
-          code: 500,
-          data: [],
-          dataCount: 0,
-          isDemo: false,
-          error: error.message || 'Failed to fetch reports'
-        });
+        console.error('[ReportsService] Error fetching reports sequence:', error);
+        return of({ code: 500, data: [], dataCount: 0, isDemo: false, error: error.message || 'Failed to fetch reports' });
       })
     );
   }
 
   sendReportToWhatsApp(report: any): Observable<any> {
+    const pId = parseInt(localStorage.getItem('pId') || '0', 10);
+    const fileNum = parseInt(localStorage.getItem('fileNum') || '0', 10);
+    const patFileNum = pId > 0 ? pId : fileNum;
+
     const payload = {
       thID: report.thID || 0,
       transNum: report.transNum || 0,
       doctorId: report.doctorId || 0,
       doctorEngName: report.doctorEngName || report.doctorArbName || "Unknown Doctor",
-      patFileNum: parseInt(localStorage.getItem('fileNum') || '47057', 10),
-      respCenterEngName: report.respCenterEngName || 'Laboratory',
+      patFileNum: patFileNum,
+      respCenterEngName: report.respCenterEngName || (report.respCenterType === 'L' ? 'Laboratory' : 'Radiology'),
       transDate: report.transDate || new Date().toISOString(),
-      report_spName: report.report_spName || 'sp_NTLabCustomForms',
-      rptId: report.rptId || 'LabFormsPrinting'
+      report_spName: report.report_spName || '',
+      rptId: report.rptId || ''
     };
 
     return this.http.post(environment.WHATSAPP_WEBHOOK, payload).pipe(

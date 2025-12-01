@@ -8,6 +8,7 @@ import { TranslationService } from '../../../../core/services/translation.servic
 import { ReportsService } from '../../../reports-category/services/reports-category.service';
 import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner.component';
 import { format } from 'date-fns';
+import { TransactionData } from '../../../reports-category/model/transaction.model';
 
 @Component({
   selector: 'app-lab-reports',
@@ -18,13 +19,13 @@ import { format } from 'date-fns';
 })
 export class LabReportsComponent implements OnInit {
   currentLang = 'ar';
-  reports: any[] = [];
-  patientName = localStorage.getItem('patientName') || localStorage.getItem('userNameAR') || 'المريض';
+  reports: TransactionData[] = [];
+  patientName = '';
+  patientId = '';
   fromDate = '';
   toDate = '';
   today = format(new Date(), 'yyyy-MM-dd');
   isLoading = false;
-  errorMessage = '';
   private readonly reportType: 'L' = 'L';
 
   constructor(
@@ -37,10 +38,34 @@ export class LabReportsComponent implements OnInit {
       this.currentLang = lang;
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     });
+    this.readStoredPatientInfo();
   }
 
   ngOnInit(): void {
     this.loadToday();
+  }
+
+  private readStoredPatientInfo(): void {
+    try {
+      const pId = localStorage.getItem('pId') || '';
+      const fileNum = localStorage.getItem('fileNum') || '';
+      const doid = localStorage.getItem('doid') || '';
+      const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
+      if (pId) {
+        this.patientId = pId;
+      } else if (fileNum) {
+        this.patientId = fileNum;
+      } else if (doid) {
+        this.patientId = doid;
+      }
+      if (name) this.patientName = name;
+      console.log('[LabReportsComponent] Patient info loaded:', {
+        patientId: this.patientId,
+        patientName: this.patientName
+      });
+    } catch (e) {
+      // ignore
+    }
   }
 
   loadToday() {
@@ -55,46 +80,46 @@ export class LabReportsComponent implements OnInit {
     }
   }
 
+  private normalizeDateForBackend(dateStr: string): string {
+    if (!dateStr) return '';
+    const isoLike = /^\d{4}-\d{2}-\d{2}$/;
+    if (isoLike.test(dateStr)) return dateStr;
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '';
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
   private fetchReports(fromDate: string, toDate: string) {
     this.isLoading = true;
-    this.errorMessage = '';
-    console.log('[LabReports] Fetching reports:', { type: this.reportType, fromDate, toDate });
-
-    this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
+    if (!this.patientId) this.readStoredPatientInfo();
+    const normFrom = this.normalizeDateForBackend(fromDate);
+    const normTo = this.normalizeDateForBackend(toDate);
+    console.log('[LabReports] Fetching reports:', { type: this.reportType, fromDate: normFrom, toDate: normTo, patientId: this.patientId });
+    this.reportsService.getReports(this.reportType, normFrom, normTo).subscribe({
       next: (res: any) => {
         console.log('[LabReports] API Response:', res);
         this.reports = res.data || [];
         console.log('[LabReports] Reports loaded:', this.reports.length, 'records');
         this.isLoading = false;
-
-        if (this.reports.length === 0) {
-          this.errorMessage = 'لا توجد تحاليل في هذا النطاق الزمني';
-        }
       },
       error: (err: any) => {
         console.error('[LabReports] Error fetching reports:', err);
         this.reports = [];
         this.isLoading = false;
-        this.errorMessage = err || 'فشل تحميل التقارير';
-        this.showToast(this.errorMessage, 'warning');
+        this.showToast(err.messageAr || 'فشل تحميل التقارير', 'warning');
       }
     });
   }
 
-  downloadReport(report: any) {
-    const payload = {
-      ...report,
-      respCenterType: this.reportType
-    };
+  downloadReport(report: TransactionData) {
+    const payload = { ...report, respCenterType: 'L' };
     this.reportsService.sendReportToWhatsApp(payload).subscribe({
       next: () => this.showToast('تم إرسال التحليل إلى واتسابك بنجاح!', 'success'),
       error: () => this.showToast('جاري المعالجة.. سيصلك التقرير قريبًا', 'warning')
     });
-  }
-
-  retryLoad(): void {
-    this.errorMessage = '';
-    this.loadToday();
   }
 
   private showToast(message: string, type: 'success' | 'warning' = 'success') {
