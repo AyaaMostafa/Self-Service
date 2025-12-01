@@ -60,9 +60,10 @@ export class PrescriptionsComponent implements OnInit {
   
   private readStoredPatientInfo(): void {
     try {
-      const id = localStorage.getItem('fileNum') || localStorage.getItem('fileNumber') || localStorage.getItem('patFileNum') || localStorage.getItem('patientFileNum') || '';
+      const id = localStorage.getItem('fileNum') || '';
+      const doid = localStorage.getItem('doid') || '';
       const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
-      if (id) this.model.patientId = id;
+      if (id) this.model.patientId = doid || id;
       if (name) this.patientName = name;
     } catch (e) {
       // ignore
@@ -206,6 +207,7 @@ export class PrescriptionsComponent implements OnInit {
   //     this.loadPrescriptions();
   //   }, 300);
   // }
+
 private isDateRangeValid(): boolean {
   if (!this.model.fromDate || !this.model.toDate) return false;
 

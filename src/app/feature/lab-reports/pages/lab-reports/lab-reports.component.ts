@@ -24,6 +24,7 @@ export class LabReportsComponent implements OnInit {
   toDate = '';
   today = format(new Date(), 'yyyy-MM-dd');
   isLoading = false;
+  errorMessage = '';
   private readonly reportType: 'L' = 'L';
 
   constructor(
@@ -56,29 +57,44 @@ export class LabReportsComponent implements OnInit {
 
   private fetchReports(fromDate: string, toDate: string) {
     this.isLoading = true;
+    this.errorMessage = '';
     console.log('[LabReports] Fetching reports:', { type: this.reportType, fromDate, toDate });
+
     this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
         console.log('[LabReports] API Response:', res);
         this.reports = res.data || [];
         console.log('[LabReports] Reports loaded:', this.reports.length, 'records');
         this.isLoading = false;
+
+        if (this.reports.length === 0) {
+          this.errorMessage = 'لا توجد تحاليل في هذا النطاق الزمني';
+        }
       },
       error: (err: any) => {
         console.error('[LabReports] Error fetching reports:', err);
         this.reports = [];
         this.isLoading = false;
-        this.showToast(err.messageAr || 'فشل تحميل التقارير', 'warning');
+        this.errorMessage = err || 'فشل تحميل التقارير';
+        this.showToast(this.errorMessage, 'warning');
       }
     });
   }
 
   downloadReport(report: any) {
-    const payload = { ...report, respCenterType: 'L' };
+    const payload = {
+      ...report,
+      respCenterType: this.reportType
+    };
     this.reportsService.sendReportToWhatsApp(payload).subscribe({
       next: () => this.showToast('تم إرسال التحليل إلى واتسابك بنجاح!', 'success'),
       error: () => this.showToast('جاري المعالجة.. سيصلك التقرير قريبًا', 'warning')
     });
+  }
+
+  retryLoad(): void {
+    this.errorMessage = '';
+    this.loadToday();
   }
 
   private showToast(message: string, type: 'success' | 'warning' = 'success') {
