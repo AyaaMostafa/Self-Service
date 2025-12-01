@@ -1,14 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { Doctor } from '../../sick-leave';
-import { ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { Doctor } from '../../branch-specialities/models/doctor';
 import { DoctorSpecialtyService } from '../../branch-specialities/services/doctor-specialty.service';
+import { BranchSpecialitiesService } from '../../branch-specialities';
 
 @Component({
   selector: 'app-doctors-of-specefic-speciality',
   standalone: true,
-  imports: [],
+  imports: [CommonModule, RouterModule, TranslateModule],
   templateUrl: './doctors-of-specefic-speciality.component.html',
-  styleUrl: './doctors-of-specefic-speciality.component.css'
+  styleUrls: ['./doctors-of-specefic-speciality.component.css']
 })
 export class DoctorsOfSpeceficSpecialityComponent implements OnInit {
 
@@ -17,15 +20,24 @@ export class DoctorsOfSpeceficSpecialityComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private specialtyService: DoctorSpecialtyService
+    private specialtyService: BranchSpecialitiesService
   ) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.specialtyService.getById(id).subscribe(res => {
-      this.doctors = res.data.doctors;
-      this.specialtyName = res.data.arbName;
+      if (res && res.data) {
+        this.doctors = res.data.doctors || [];
+        this.specialtyName = res.data.arbName || '';
+      } else {
+        this.doctors = [];
+        this.specialtyName = '';
+      }
+    }, err => {
+      console.error('Failed to load specialty details', err);
+      this.doctors = [];
+      this.specialtyName = '';
     });
   }
 

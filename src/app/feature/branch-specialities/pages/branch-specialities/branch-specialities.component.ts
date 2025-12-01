@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { ReactiveFormsModule } from "@angular/forms";
 import { TranslateModule } from "@ngx-translate/core";
+import { RouterModule } from '@angular/router';
 import { Specialty } from "../../models/specialty";
 import { BranchSpecialitiesService } from "../../services/branch-specialities.service";
 
@@ -11,7 +12,9 @@ import { BranchSpecialitiesService } from "../../services/branch-specialities.se
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    TranslateModule
+    TranslateModule,
+    // RouterModule is required for `routerLink` in the template
+    RouterModule
   ],
   templateUrl: './branch-specialities.component.html',
   styleUrls: ['./branch-specialities.component.css']

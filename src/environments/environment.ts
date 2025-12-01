@@ -8,7 +8,7 @@ export const environment = {
   WHATSAPP_WEBHOOK: 'https://automation.rsys.life/webhook/report',
   SICK_LEAVE_API_URL: 'https://saautomation.rsys.life/webhook/sickleaverequest',
   PHARMACY_API_URL: 'https://patientgateapi.rsys.life:551/api/Orders/PharmacyOrder',
-  DOCTOR_SPECIALITY_API: 'http://appointment.rsys.life:85/api/DoctorSpeciality/GetAll',
+  DOCTOR_SPECIALITY_API: 'http://appointment.rsys.life:85/api/DoctorSpeciality',
 
   // API Authentication
   PHARMACY_API_AUTH: 'Basic QUhDU2VjcmV0S2V5OlpHRjBZVzlqWldGdVFESXdNakk9',

@@ -166,6 +166,17 @@ html[dir="ltr"] .specialities-header,
   padding: 0.5rem 0;
 }
 
+/* Make card anchor fill the card and remove link styles */
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link:focus {
+  outline: none;
+}
+
 /* Button styling in card */
 .specialty-card .btn {
   background: linear-gradient(135deg, #223567 0%, #33447a 100%);

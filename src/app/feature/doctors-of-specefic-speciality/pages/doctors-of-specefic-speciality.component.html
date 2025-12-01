@@ -1,30 +1,21 @@
-<div class="container mt-4">
+<div class="branch-specialities-page">
+  <div class="specialities-header">
+    <h2>{{ specialtyName }}</h2>
+  </div>
 
-  <h2 class="mb-4 text-center">الأطباء في تخصص: {{ specialtyName }}</h2>
-
-  <div class="row">
-    <div class="col-md-4" *ngFor="let doctor of doctors">
-      <div class="card mb-4 shadow-sm">
-
-        <img 
-          [src]="doctor.imageURL || 'assets/images/doctor-placeholder.jpg'" 
-          class="card-img-top" 
-          alt="Doctor Image"
-        >
-
-        <div class="card-body">
-          <h5 class="card-title">{{ doctor.arbName }}</h5>
-          <p class="card-text text-muted">{{ doctor.engName }}</p>
-          <p class="card-text">
-            <strong>الفرع:</strong> {{ doctor.branchName }}
-          </p>
-          <p class="card-text">
-            <strong>الكود:</strong> {{ doctor.code }}
-          </p>
-        </div>
-
+  <div class="specialities-container" *ngIf="doctors.length">
+    <div class="specialty-card" *ngFor="let doctor of doctors">
+      <div class="card-header">{{specialtyName }}</div>
+      <div class="card-body">
+        <h5 class="card-title">{{ doctor.arbName }}</h5>
+        <p class="card-text mb-1"><strong translate>Branch:</strong> {{ doctor.branchName || '-' }}</p>
+        <p class="card-text mb-1"><strong translate>Code:</strong> {{ doctor['code'] || '-' }}</p>
+        <button class="btn-book-now">احجز الان</button>
       </div>
     </div>
   </div>
 
+  <div class="no-results" *ngIf="!doctors || doctors.length === 0">
+    No doctors found for this specialty.
+  </div>
 </div>

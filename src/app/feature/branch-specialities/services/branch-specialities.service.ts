@@ -24,7 +24,7 @@ export class BranchSpecialitiesService {
 
   fetchSpecialities(appId: number = 1, branchId: number = 1): Observable<ApiResponse<Specialty[]> | null> {
 
-    const url = `${this.API_URL}?appId=${appId}&branchId=${branchId}`;
+    const url = `${this.API_URL}/GetAll?appId=${appId}&branchId=${branchId}`;
 
     return this.http.get<ApiResponse<Specialty[]>>(url).pipe(
       catchError(err => {
@@ -33,4 +33,8 @@ export class BranchSpecialitiesService {
       })
     );
   }
+    getById(id: number) {
+    return this.http.get<ApiResponse<Specialty>>(
+      `${this.API_URL}/GetById/${id}`
+    );}
 }
