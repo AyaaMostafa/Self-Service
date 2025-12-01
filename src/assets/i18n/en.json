@@ -255,5 +255,12 @@
     "STATUS": "Status",
     "NOTES": "Notes",
     "NOT_SPECIFIED": "Not Specified"
-  }
+  },
+    "Branch Specialities": "Branch Specialities",
+  "Code": "Code",
+  "Video Session": "Video Session",
+  "Branches": "Branches",
+  "Yes": "Yes",
+  "No": "No",
+  "NoSpecialitiesFound": "No specialities found."
 }

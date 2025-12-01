@@ -95,6 +95,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
   goToSickLeave() { this.navigateWithAuth('/SickLeave'); }
   goToMedicalReports() { this.navigateWithAuth('/medicalreports'); }
   goToInvoices() { this.navigateWithAuth('/invoices'); }
-  goToSelectApproch() { this.navigateWithAuth('/SelectApproach'); }
+  goToSelectApproch() { this.navigateWithAuth('/Specialties'); }
   goToPrescriptions() { this.navigateWithAuth('/Prescriptions'); }
 }
