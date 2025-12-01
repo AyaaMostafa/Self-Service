@@ -104,6 +104,87 @@
   margin: 8px 0;
 }
 
+.initial-state {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.otp-state {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.otp-instruction {
+  font-size: 1rem;
+  color: #33447a;
+  margin: 16px 0 20px 0;
+  font-weight: 500;
+  text-align: center;
+}
+
+.otp-input {
+  width: 100%;
+  max-width: 300px;
+  height: 60px;
+  font-size: 1.8rem;
+  text-align: center;
+  letter-spacing: 8px;
+  border: 2px solid #dce2f0;
+  border-radius: 16px;
+  font-family: "Cairo", sans-serif;
+  font-weight: bold;
+  color: #223567;
+  margin: 0 auto 16px auto;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: #223567;
+  box-shadow: 0 0 0 4px rgba(34, 53, 103, 0.15);
+  background: #f8f9ff;
+}
+
+.otp-input::placeholder {
+  color: #bfc8e0;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin: 12px 0;
+  border-left: 4px solid #dc2626;
+  text-align: right;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+.success-message {
+  background: #d1fae5;
+  color: #10b981;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin: 12px 0;
+  border-left: 4px solid #10b981;
+  text-align: right;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .actions {
   display: flex;
   gap: 12px;
@@ -132,7 +213,7 @@
   color: #ffffff;
   border: none;
   border-radius: 18px !important;
-  font-size: 1.72rem;
+  font-size: 1.2rem;
   font-weight: bold;
   cursor: pointer;
   margin: 0 0 0 0;
@@ -143,14 +224,15 @@
 }
 
 .login-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #3B6DA6 0%, #4498BA 100%);
+  background: linear-gradient(135deg, #2d4575 0%, #3d5a8a 100%);
   transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(68, 152, 186, 0.3);
+  box-shadow: 0 15px 35px rgba(34, 53, 103, 0.3);
 }
 
 .login-btn:disabled {
   background: #cccccc;
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .logout {
@@ -158,8 +240,10 @@
   color: white !important;
 }
 
-.logout:hover {
+.logout:hover:not(:disabled) {
   background: #c0392b !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(231, 76, 60, 0.3);
 }
 
 .continue {
@@ -167,77 +251,60 @@
   color: white !important;
 }
 
-.continue:hover {
+.continue:hover:not(:disabled) {
   background: linear-gradient(135deg, #2d4575 0%, #3d5a8a 100%) !important;
   transform: translateY(-3px);
   box-shadow: 0 15px 35px rgba(34, 53, 103, 0.3);
 }
 
 .countdown {
-  color: #e74c3c;
+  color: #f59e0b;
   font-weight: bold;
   font-size: 1.1rem;
-  margin-top: 16px;
+  margin-top: 20px;
+  text-align: center;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.countdown-value {
+  color: #e74c3c;
+  font-size: 1.4rem;
+  margin: 0 6px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
 /* Responsive */
 @media (max-width: 480px) {
-  .card {
+  .modal-card {
     padding: 18px 14px;
     border-radius: 16px;
   }
-  h2 {
+  .title {
     font-size: 1.4rem;
     margin: 0 0 8px 0;
   }
-  .desc {
+  .subtitle {
     font-size: 1rem;
     margin: 0 0 16px 0;
   }
-  .btn {
+  .otp-input {
     height: 56px;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
+  }
+  .login-btn {
+    height: 56px;
+    font-size: 1.1rem;
     border-radius: 14px;
   }
-}
-
-@media (max-width: 360px) {
-  .card {
-    padding: 14px 12px;
-  }
-  h2 {
-    font-size: 1.25rem;
-  }
-  .desc {
-    font-size: 0.95rem;
-  }
-  .btn {
-    height: 50px;
-    font-size: 1.15rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .modal-container {
-    width: 96%;
-    left: 50%;
-    top: 50%;
-    max-width: 420px;
-  }
-  .modal-card {
-    padding: 18px 14px;
-    border-radius: 16px;
-  }
-  .title {
-    font-size: 1.4rem;
-  }
-  .subtitle {
+  .countdown {
     font-size: 1rem;
   }
-  .login-btn {
-    height: 56px;
-    font-size: 1.35rem;
-    border-radius: 14px;
+  .countdown-value {
+    font-size: 1.2rem;
   }
 }
 
@@ -248,8 +315,14 @@
   .title {
     font-size: 1.25rem;
   }
+  .otp-input {
+    height: 50px;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+  }
   .login-btn {
     height: 50px;
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 }
+

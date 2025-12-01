@@ -81,7 +81,6 @@ export class AuthService {
       // DO NOT show modal immediately, only after 2 minutes via startSessionTimer
       this.startSessionTimer();
 
-      console.log('%cتسجيل الدخول ناجح - بدء مؤقت الجلسة (2 دقيقة)', 'color:#4caf50; font-size:16px; font-weight:bold;');
     }),
     catchError(err => {
       const message = err.error?.messageEn || err.error?.messageAr || 'الكود غير صحيح';
@@ -101,11 +100,11 @@ export class AuthService {
 
     if (otp && !this.config.isProduction) {
       console.clear();
-      console.log(
-        `%cOTP: ${otp}%c تم نسخه تلقائيًا`,
-        'background:#1e88e5; color:white; font-size:28px; font-weight:bold; padding:12px 30px; border-radius:12px; letter-spacing:8px;',
-        'color:#4caf50; font-size:16px; margin-left:20px; font-weight:bold;'
-      );
+    console.log(
+  `%cOTP is: ${otp}`,
+  'color: white; font-size: 16px; font-weight: bold;'
+);
+
       navigator.clipboard.writeText(otp.toString()).catch(() => {});
     }
   }
@@ -115,7 +114,7 @@ private saveLoginData(data: any): void {
   const patient = data?.patient || {};
 
   if (!token) {
-    console.error('لم يتم العثور على التوكن في رد الـ API');
+    console.error('لم يتم العثور على التوكن في  الـ API');
     return;
   }
 
@@ -130,7 +129,6 @@ private saveLoginData(data: any): void {
   localStorage.setItem('userNameEN', patient.nameEN || 'User');
   localStorage.setItem('patientName', patient.nameAR || patient.nameEN || 'المستخدم');
 
-  console.log('%cتم حفظ بيانات تسجيل الدخول بنجاح', 'color:#4caf50; font-weight:bold;');
 }
 
 continueSession(): void {
@@ -141,12 +139,12 @@ continueSession(): void {
       const newToken = res?.data?.token;
       if (newToken) {
         localStorage.setItem('accessToken', newToken);
-        console.log('%c✅ Token renewed successfully', 'color:#4caf50; font-weight:bold;');
+        console.log('Token renewed successfully');
       }
       this.startSessionTimer();
     },
     error: () => {
-      console.error('%c❌ Session renewal failed', 'color:#e74c3c; font-weight:bold;');
+      console.error(' Session renewal failed');
       this.logout();
     }
   });
