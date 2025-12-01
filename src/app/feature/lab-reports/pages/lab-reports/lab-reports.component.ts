@@ -59,14 +59,14 @@ export class LabReportsComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
     console.log('[LabReports] Fetching reports:', { type: this.reportType, fromDate, toDate });
-    
+
     this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
         console.log('[LabReports] API Response:', res);
         this.reports = res.data || [];
         console.log('[LabReports] Reports loaded:', this.reports.length, 'records');
         this.isLoading = false;
-        
+
         if (this.reports.length === 0) {
           this.errorMessage = 'لا توجد تحاليل في هذا النطاق الزمني';
         }
@@ -82,9 +82,9 @@ export class LabReportsComponent implements OnInit {
   }
 
   downloadReport(report: any) {
-    const payload = { 
-      ...report, 
-      respCenterType: this.reportType 
+    const payload = {
+      ...report,
+      respCenterType: this.reportType
     };
     this.reportsService.sendReportToWhatsApp(payload).subscribe({
       next: () => this.showToast('تم إرسال التحليل إلى واتسابك بنجاح!', 'success'),

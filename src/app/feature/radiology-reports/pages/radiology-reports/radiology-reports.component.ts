@@ -59,14 +59,14 @@ export class RadiologyReportsComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
     console.log('[RadiologyReports] Fetching reports:', { type: this.reportType, fromDate, toDate });
-    
+
     this.reportsService.getReports(this.reportType, fromDate, toDate).subscribe({
       next: (res: any) => {
         console.log('[RadiologyReports] API Response:', res);
         this.reports = res.data || [];
         console.log('[RadiologyReports] Reports loaded:', this.reports.length, 'records');
         this.isLoading = false;
-        
+
         if (this.reports.length === 0) {
           this.errorMessage = 'لا توجد تقارير أشعة في هذا النطاق الزمني';
         }
@@ -82,9 +82,9 @@ export class RadiologyReportsComponent implements OnInit {
   }
 
   downloadReport(report: any) {
-    const payload = { 
-      ...report, 
-      respCenterType: this.reportType 
+    const payload = {
+      ...report,
+      respCenterType: this.reportType
     };
     this.reportsService.sendReportToWhatsApp(payload).subscribe({
       next: () => this.showToast('تم إرسال تقرير الأشعة إلى واتسابك بنجاح!', 'success'),
