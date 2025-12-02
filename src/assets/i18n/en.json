@@ -1,22 +1,14 @@
 {
-  "WELCOME": "Welcome, {{name}}",
-  "CHOOSE_SERVICE": "Choose the service you want to access!",
-  "SERVICES": {
-    "APPROVALS": { "TITLE": "Medical Approvals", "DESC": "View and pay all your medical bills securely" },
-    "SICK_LEAVE": { "TITLE": "Sick Leave", "DESC": "Request a sick leave and send it to the authorities" },
-    "REPORTS": { "TITLE": "Medical Reports", "DESC": "View and print all your medical reports" },
-    "INVOICES": { "TITLE": "Pay Invoices", "DESC": "View and pay all your medical invoices securely" },
-    "APPOINTMENTS": { "TITLE": "Book Appointments", "DESC": "Book your appointment easily and quickly" }
-  },
-
-  "HOME": {
+   "HOME": {
     "WELCOME": "Welcome back, {{name}}",
     "CHOOSE_SERVICE": "Choose the required service",
     "APPROVALS": { "TITLE": "Medical Approvals", "DESC": "Request treatment approval at government expense" },
     "SICK_LEAVE": { "TITLE": "Sick Leave", "DESC": "Issue an official sick leave certificate" },
     "REPORTS": { "TITLE": "Medical Reports", "DESC": "Print reports and lab tests" },
     "INVOICES": { "TITLE": "Invoices", "DESC": "Pay invoices and dues" },
-    "APPOINTMENTS": { "TITLE": "Book Appointment", "DESC": "Book a check-up or surgery appointment" }
+    "APPOINTMENTS": { "TITLE": "Book Appointment", "DESC": "Book a check-up or surgery appointment" },
+  "GUEST": "Guest"
+
   },
 
   "LOGIN": {
@@ -33,52 +25,62 @@
     "ERROR_REQUIRED": "This field is required",
     "ERROR_PATTERN": "Invalid format",
     "ALERT_INVALID_ID": "Please enter a valid ID before proceeding",
-    "SEND_OTP": "Send OTP"
+"SEND_OTP": "Send OTP",
+    "VERIFY_OTP": "Verify OTP",
+    "OTP_SENT_TO": "Code sent to {{phone}}",
+    "ENTER_OTP_LABEL": "Enter the OTP (6 digits)"
   },
 
+  "SESSION_RENEW": {
+    "TITLE": "Confirm session continuation",
+    "SUBTITLE": "For security, please confirm you want to continue",
+    "ID_LABEL": "Identity No.",
+    "PHONE_LABEL": "Mobile No.",
+    "CONTINUE": "Continue",
+    "LOGOUT": "Logout",
+    "OTP_INSTRUCTION": "Please enter the OTP sent to you",
+    "VERIFY_OTP": "Verify OTP",
+    "COUNTDOWN": "Auto logout in: {{seconds}} seconds",
+    "OTP_PLACEHOLDER": "Enter 6-digit code"
+  },
   "REPORTS": {
     "PATIENT_NAME": "Patient: {{name}}",
     "PATIENT_LABEL": "Patient Name",
     "NO_REPORTS": "No reports found in this date range",
     "CHOOSE_ANOTHER_RANGE": "Please choose another date range",
-
     "TABLE": {
       "TYPE": "Test Type",
       "DATE": "Date",
       "DOCTOR": "Doctor",
       "DOWNLOAD": "Download"
     },
-
+    "LOADING_LABS": "Loading lab reports...",
     "CHOOSE_TYPE": "Choose Medical Report Type",
     "CHOOSE_TYPE_DESC": "Access your lab test reports or radiology results easily",
     "FROM": "From",
     "TO": "To",
-
     "LAB": {
       "TITLE": "Lab Test Reports",
       "SUBTITLE": "All your laboratory test results"
     },
-
     "RADIOLOGY": {
       "TITLE": "Radiology Reports",
       "SUBTITLE": "All your medical imaging reports"
     },
-
     "DOWNLOAD": "Download Report",
     "TYPE": "Report Type",
     "ACTIONS": "Actions",
+    "LOADING_RADIOLOGY": "Loading radiology reports...",
     "TODAY": "Search",
-
     "BACK": "Back",
     "TITLE_MAIN": "Medical Reports",
     "SUBTITLE": "View and manage all your medical reports",
     "PRINT": "Print",
-    "DOWNLOAD_FULL": "Download",
+    "DOWNLOAD_FULL": "Download Full Report",
     "LAB_BLOOD": "Lab Report - Full Blood Test",
     "XRAY_CHEST": "X-Ray Report - Chest",
     "LAB_URINE": "Lab Report - Urine Analysis"
   },
-
   "PRESCRIPTIONS": {
     "TITLE": "Prescriptions",
     "DESC": "View pharmacy orders and prescription reports",
@@ -100,7 +102,6 @@
     "SEND_SUCCESS": "Report sent successfully",
     "SEND_FAIL": "Failed to send report"
   },
-
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "Patient ID",
     "FROM_DATE": "From Date",
@@ -112,9 +113,7 @@
     "PATIENT_PLACEHOLDER": "Enter patient ID",
     "INVALID_DATE_RANGE": "Invalid date range"
   },
-
   "LOGOUT": "Logout",
-
   "INVOICES": {
     "BACK": "Back",
     "TITLE": "Outstanding Invoices",
@@ -139,7 +138,6 @@
     "GENERAL": "General Medicine",
     "CURRENCY": "SAR"
   },
-
   "SICKLEAVE": {
     "BACK": "Back",
     "TITLE": "Sick Leave",
@@ -155,7 +153,6 @@
     "REQUIRED": "This field is required",
     "SUCCESS_MSG": "Form submitted successfully ✅"
   },
-
   "MedicalApprovals": {
     "BACK": "Back",
     "TITLE": "Medical Approvals",
@@ -177,7 +174,6 @@
     "DATE_2": "01 October 2025",
     "DATE_3": "25 December 2025"
   },
-
   "APPOINTMENT_SUMMARY": {
     "TITLE": "Appointment Summary",
     "CONFIRMED": "Booking confirmed successfully",
@@ -191,7 +187,6 @@
     "BACK_TO_MENU": "Back to Main Menu",
     "YOUR_QUEUE_NUMBER": "Your queue number"
   },
-
   "BOOKAPPOINTMENT": {
     "BACK": "Back",
     "TITLE": "Book an Appointment",
@@ -202,19 +197,16 @@
     "ARABIC": "Arabic",
     "ENGLISH": "English"
   },
-
   "NAVBAR": {
     "TITLE": "Remain Medical Group",
     "SUBTITLE": "Comprehensive Medical Services"
   },
-
   "FOOTER": {
     "TITLE": "Rayman Medical Group",
     "SUBTITLE": "We are committed to providing the best comprehensive medical services for your comfort and health.",
     "SCAN_CODE": "Scan the code to access our app easily",
     "COPYRIGHT": "© 2025 Rayman Medical Group - All Rights Reserved"
   },
-
   "SICK_LEAVE_PAGE": {
     "TITLE": "Previous Sick Leaves",
     "DESCRIPTION": "View previously registered sick leaves",
@@ -226,7 +218,6 @@
     "REG_DATE": "Registration Date",
     "CLICK_HINT": "Click to create a new request"
   },
-
   "CREATE_SICK_LEAVE": {
     "TITLE": "Create Sick Leave Request",
     "DESCRIPTION": "Fill in the required data and select submission type",
@@ -248,7 +239,6 @@
     "SUCCESS": "Request submitted successfully",
     "ERROR_FILL_FIELDS": "Please fill in all required fields"
   },
-
   "MEDICAL_APPROVALS_PAGE": {
     "TITLE": "Medical Approvals",
     "DESCRIPTION": "View status of previous medical approvals",
@@ -266,11 +256,14 @@
     "NOTES": "Notes",
     "NOT_SPECIFIED": "Not Specified"
   },
-    "Branch Specialities": "Branch Specialities",
+  "Branch Specialities": "Branch Specialities",
   "Code": "Code",
   "Video Session": "Video Session",
   "Branches": "Branches",
   "Yes": "Yes",
   "No": "No",
   "NoSpecialitiesFound": "No specialities found."
+  ,
+  "VISITOR": "Visitor",
+  "WELCOME_VISITOR": "Welcome back, Visitor"
 }

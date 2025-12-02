@@ -2,11 +2,12 @@ import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, ViewEncapsul
 import { AuthService } from '../../../../core/services/auth.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-session-renew-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './session-renew-modal.component.html',
   styleUrls: ['./session-renew-modal.component.css'],
   encapsulation: ViewEncapsulation.None
@@ -29,7 +30,6 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   private logoutTimeout: any;
 
   ngOnInit(): void {
-    console.log('%cSessionRenewModal opened', 'color:#29CAD2; font-size:14px; font-weight:bold;', { identityNo: this.identityNo, phone: this.phone });
     this.startCountdown();
   }
 
@@ -38,7 +38,6 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   }
 
   onContinueClicked() {
-    console.log('%cUser clicked Continue - showing OTP input', 'color:#29CAD2; font-size:12px;');
     this.showOtpInput = true;
     this.otpInput = '';
     this.otpError = '';
@@ -46,7 +45,6 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   }
 
   verifyOtp() {
-    console.log('%cVerifying OTP', 'color:#29CAD2; font-size:12px;');
     this.otpError = '';
     this.otpSuccess = '';
 
@@ -62,7 +60,6 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
 
     if (userOtp === savedOtp) {
       this.otpSuccess = 'تم التحقق بنجاح! تمت إعادة تفعيل الجلسة.';
-      console.log('%cOTP verified successfully (client-side session renewed)', 'color:#10b981; font-size:12px;');
       this.otpError = '';
 
       // Client-only session renew: do not call AutoRenew API. Just keep the user logged-in
@@ -84,7 +81,6 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   }
 
   onLogout() {
-    console.log('%cUser clicked Logout from Session Modal', 'color:#e74c3c; font-size:12px;');
     this.clearTimers();
     this.clearStorageData();
     // call auth logout if available and notify parent
@@ -97,23 +93,17 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   }
 
   private startCountdown() {
-    console.log('%cStarting 90-second countdown for auto-logout', 'color:#f59e0b; font-size:12px;');
-
     this.countdownInterval = setInterval(() => {
       this.countdownSeconds--;
-      console.log(`[SessionRenewModal] Countdown: ${this.countdownSeconds}s remaining`);
-
       if (this.countdownSeconds <= 0) {
         this.clearTimers();
-        console.log('%cAuto-logout triggered: session timeout', 'color:#e74c3c; font-size:12px;');
         this.clearStorageData();
         this.logout.emit();
       }
     }, 1000);
-
+    // Also set a safety logout timeout at 1.5 minutes (90 seconds)
     // Also set a safety logout timeout at 1.5 minutes (90 seconds)
     this.logoutTimeout = setTimeout(() => {
-      console.log('%cFallback auto-logout: 1.5 minute timeout reached', 'color:#e74c3c; font-size:12px;');
       this.clearTimers();
       this.clearStorageData();
       this.logout.emit();
@@ -130,11 +120,10 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   }
 
   private clearStorageData() {
-    console.log('%cClearing OTP and session data from localStorage', 'color:#f59e0b; font-size:12px;');
     localStorage.removeItem('loginOtp');
     localStorage.removeItem('sessionRenewToken');
     localStorage.removeItem('lastSessionRenewal');
-    console.log('[SessionRenewModal] Storage cleared: loginOtp, sessionRenewToken, lastSessionRenewal');
+    // storage cleared
   }
 }
 

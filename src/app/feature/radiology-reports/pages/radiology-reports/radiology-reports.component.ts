@@ -45,6 +45,10 @@ export class RadiologyReportsComponent implements OnInit {
     this.translationService.currentLang$.subscribe(lang => {
       this.currentLang = lang;
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      // update displayed patient name when language changes
+      const nameAR = localStorage.getItem('userNameAR') || '';
+      const nameEN = localStorage.getItem('userNameEN') || '';
+      this.patientName = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || '') : (nameEN || localStorage.getItem('patientName') || '');
     });
     this.readStoredPatientInfo();
   }
@@ -58,7 +62,9 @@ export class RadiologyReportsComponent implements OnInit {
       const pId = localStorage.getItem('pId') || '';
       const fileNum = localStorage.getItem('fileNum') || '';
       const doid = localStorage.getItem('doid') || '';
-      const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
+      const nameAR = localStorage.getItem('userNameAR') || '';
+      const nameEN = localStorage.getItem('userNameEN') || '';
+      const name = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || '') : (nameEN || localStorage.getItem('patientName') || '');
       // store raw ids for debugging
       this.pIdLocal = pId;
       this.fileNumLocal = fileNum;
@@ -113,10 +119,10 @@ export class RadiologyReportsComponent implements OnInit {
     if (!this.patientId) this.readStoredPatientInfo();
     const normFrom = this.normalizeDateForBackend(fromDate);
     const normTo = this.normalizeDateForBackend(toDate);
-    console.log('[RadiologyReports] Fetching reports:', { type: this.reportType, fromDate: normFrom, toDate: normTo, patientId: this.patientId });
+    // Fetching reports (silent)
     this.reportsService.getReports(this.reportType, normFrom, normTo).subscribe({
       next: (res: any) => {
-        console.log('[RadiologyReports] API Response:', res);
+        // API response (silent)
         this.reports = res.data || [];
         this.apiUsedPatientId = String(res?.patientID || '');
         this.apiReturnedIds = (this.reports || []).map(r => {
@@ -126,7 +132,7 @@ export class RadiologyReportsComponent implements OnInit {
         const storedIds = [this.pIdLocal, this.doidLocal, this.fileNumLocal].map(x => String(x || ''));
         this.apiUsedMatchesStored = storedIds.includes(this.apiUsedPatientId);
         this.apiReturnedContainsStoredFileNum = (this.reports || []).some(r => String(r.patFileNum || '') === String(this.fileNumLocal || '') || String(r.patFileNum || '') === String(this.doidLocal || ''));
-        console.log('[RadiologyReports] Reports loaded:', this.reports.length, 'records', { apiUsedPatientId: this.apiUsedPatientId, apiReturnedIds: this.apiReturnedIds });
+        // reports loaded (silent)
         this.isLoading = false;
       },
       error: (err: any) => {

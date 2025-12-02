@@ -1,27 +1,27 @@
 <div class="modal-backdrop"></div>
 <div class="modal-container">
   <div class="modal-card">
-    <h2 class="title">تأكيد استمرار الجلسة</h2>
-    <p class="subtitle">لأسباب أمنية، يرجى تأكيد رغبتك في الاستمرار</p>
+    <h2 class="title">{{ 'SESSION_RENEW.TITLE' | translate }}</h2>
+    <p class="subtitle">{{ 'SESSION_RENEW.SUBTITLE' | translate }}</p>
 
     <div *ngIf="!showOtpInput" class="initial-state">
       <div class="info">
-        <p><strong>رقم الهوية:</strong> {{ identityNo }}</p>
-        <p><strong>رقم الجوال:</strong> {{ phone }}</p>
+        <p><strong>{{ 'SESSION_RENEW.ID_LABEL' | translate }}:</strong> {{ identityNo }}</p>
+        <p><strong>{{ 'SESSION_RENEW.PHONE_LABEL' | translate }}:</strong> {{ phone }}</p>
       </div>
       <div class="actions">
-        <button class="login-btn logout" (click)="onLogout()">تسجيل الخروج</button>
-        <button class="login-btn continue" (click)="onContinueClicked()">الاستمرار</button>
+        <button class="login-btn logout" (click)="onLogout()">{{ 'SESSION_RENEW.LOGOUT' | translate }}</button>
+        <button class="login-btn continue" (click)="onContinueClicked()">{{ 'SESSION_RENEW.CONTINUE' | translate }}</button>
       </div>
     </div>
 
     <div *ngIf="showOtpInput" class="otp-state">
-      <p class="otp-instruction">يرجى إدخال رمز التحقق (OTP) الذي تم إرساله لك</p>
+      <p class="otp-instruction">{{ 'SESSION_RENEW.OTP_INSTRUCTION' | translate }}</p>
       <input
         type="text"
         class="otp-input"
         [(ngModel)]="otpInput"
-        placeholder="أدخل الرمز المكون من 6 أرقام"
+        placeholder="{{ 'SESSION_RENEW.OTP_PLACEHOLDER' | translate }}"
         maxlength="6"
         (keyup.enter)="verifyOtp()"
       />
@@ -29,15 +29,15 @@
       <div *ngIf="otpSuccess" class="success-message">{{ otpSuccess }}</div>
 
       <div class="actions">
-        <button class="login-btn logout" (click)="onLogout()">تسجيل الخروج</button>
+        <button class="login-btn logout" (click)="onLogout()">{{ 'SESSION_RENEW.LOGOUT' | translate }}</button>
         <button class="login-btn continue" (click)="verifyOtp()" [disabled]="!otpInput || otpInput.length < 6">
-          تحقق من الرمز
+          {{ 'SESSION_RENEW.VERIFY_OTP' | translate }}
         </button>
       </div>
     </div>
 
     <div class="countdown" *ngIf="countdownSeconds > 0">
-      سيتم تسجيل الخروج التلقائي خلال: <span class="countdown-value">{{ countdownSeconds }}</span> ثانية
+      {{ 'SESSION_RENEW.COUNTDOWN' | translate:{ seconds: countdownSeconds } }}
     </div>
   </div>
 </div>

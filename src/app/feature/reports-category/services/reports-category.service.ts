@@ -62,42 +62,28 @@ export class ReportsService {
       'Authorization': environment.REPORTS_API_AUTH
     });
 
-    console.log('[ReportsService] getReports candidates:', { type, fromDate, toDate, candidates });
+    // Use only the first valid candidate to avoid multiple API calls. This keeps the request single-shot.
+    const patientID = candidates[0];
+    const body: TransactionRequest = { patientID, fromDate, toDate, respCenterType: type };
 
-    return from(candidates).pipe(
-      concatMap(patientID => {
-        const body: TransactionRequest = { patientID, fromDate, toDate, respCenterType: type };
-        return this.http.post<TransactionResponse>(environment.REPORTS_API_URL, body, { headers }).pipe(
-          timeout(15000),
-          catchError(err => {
-            console.warn('[ReportsService] API call failed for patientID', patientID, err);
-            return of({ code: 500, data: [] } as TransactionResponse);
-          }),
-          map(response => ({ patientID, response }))
-        );
+    return this.http.post<TransactionResponse>(environment.REPORTS_API_URL, body, { headers }).pipe(
+      timeout(15000),
+      catchError(err => {
+        console.warn('[ReportsService] API call failed for patientID', patientID, err);
+        return of({ code: 500, data: [] } as TransactionResponse);
       }),
-      filter((res: any) => Array.isArray(res.response?.data) && res.response.data.length > 0),
-      take(1),
-      map((res: any) => {
-        const response = res.response as TransactionResponse;
+      map(response => {
         const realData = Array.isArray(response.data) ? response.data : [];
-        // filter by center type loosely (case-insensitive)
         const filteredData = realData.filter((item: any) => {
           if (type === 'L') return /lab|laboratory|المعمل|المختبر/i.test(item.respCenterEngName || item.respCenterArbName || '');
           if (type === 'R') return /rad|radiology|الأشعة/i.test(item.respCenterEngName || item.respCenterArbName || '');
           return false;
         });
-          console.log('[ReportsService] Returning filtered data for patientID', res.patientID, 'count', filteredData.length);
-          return { code: response.code, data: filteredData, dataCount: filteredData.length, isDemo: false, patientID: res.patientID };
-      }),
-      defaultIfEmpty(null),
-      switchMap(result => {
-        if (result) return of(result);
-        console.warn('[ReportsService] No data found for any candidate IDs');
-        return of({ code: 204, data: [], dataCount: 0, isDemo: false });
+
+        return { code: response.code, data: filteredData, dataCount: filteredData.length, isDemo: false, patientID };
       }),
       catchError(error => {
-        console.error('[ReportsService] Error fetching reports sequence:', error);
+        console.error('[ReportsService] Error fetching reports:', error);
         return of({ code: 500, data: [], dataCount: 0, isDemo: false, error: error.message || 'Failed to fetch reports' });
       })
     );

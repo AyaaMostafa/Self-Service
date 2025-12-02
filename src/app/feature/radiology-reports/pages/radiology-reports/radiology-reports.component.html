@@ -49,16 +49,20 @@
         </div>
       </form>
 
-      <app-loading-spinner [isLoading]="isLoading" message="جاري تحميل تقارير الأشعة..." size="large"></app-loading-spinner>
+<app-loading-spinner
+  [isLoading]="isLoading"
+  [message]="'REPORTS.LOADING_RADIOLOGY' | translate"
+  size="large">
+</app-loading-spinner>
 
       <table class="reports-table" *ngIf="reports.length > 0 && !isLoading">
         <thead>
-          <tr>
-            <th>نوع الأشعة</th>
-            <th>التاريخ</th>
-            <th>الطبيب</th>
-            <th>تحميل</th>
-          </tr>
+            <tr>
+      <th>{{ 'REPORTS.TABLE.TYPE' | translate }}</th>
+      <th>{{ 'REPORTS.TABLE.DATE' | translate }}</th>
+      <th>{{ 'REPORTS.TABLE.DOCTOR' | translate }}</th>
+      <th>{{ 'REPORTS.TABLE.DOWNLOAD' | translate }}</th>
+    </tr>
         </thead>
         <tbody>
           <tr *ngFor="let r of reports">
@@ -80,8 +84,7 @@
 
       <div class="empty-state" *ngIf="reports.length === 0 && !isLoading">
         <i class="fas fa-x-ray"></i>
-        <p>لا توجد تقارير أشعة في هذا النطاق الزمني</p>
-        <small>يرجى اختيار نطاق تاريخي آخر</small>
+<p>{{ 'REPORTS.NO_REPORTS' | translate }}</p>
       </div>
 
     </div>

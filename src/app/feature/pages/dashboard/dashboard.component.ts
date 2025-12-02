@@ -48,7 +48,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     if (status) {
       const user = this.authService.getCurrentUser();
-      this.userName = user.name || 'المستخدم';
+      this.userName = this.currentLang === 'ar' ? (user.nameAR || user.name || 'المستخدم') : (user.nameEN || user.name || 'User');
       this.showLoginModal = false;
     } else {
       this.userName = 'الزائر';
@@ -66,7 +66,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   if (token) {
     this.isLoggedIn = true;
-    this.userName = localStorage.getItem('patientName') || 'المستخدم';
+    const nameAR = localStorage.getItem('userNameAR') || '';
+    const nameEN = localStorage.getItem('userNameEN') || '';
+    this.userName = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || 'المستخدم') : (nameEN || localStorage.getItem('patientName') || 'User');
   } else {
     this.isLoggedIn = false;
     this.userName = 'الزائر';

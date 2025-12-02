@@ -1,7 +1,9 @@
 <div class="dashboard-container">
   <app-carousel></app-carousel>
   <br><br>
-  <h2 class="welcome-text">{{ 'HOME.WELCOME' | translate:{ name: userName } }}</h2>
+  <h2 class="welcome-text">
+  {{ 'HOME.WELCOME' | translate:{ name: (userName || ('HOME.GUEST' | translate)) } }}
+  </h2>
   <p class="sub-text">{{ 'HOME.CHOOSE_SERVICE' | translate }}</p>
 
   <div class="cards-grid" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
@@ -44,7 +46,6 @@
   </div>
 </div>
 
-<!-- Login Modal -->
 <app-login-modal
   *ngIf="showLoginModal"
   (close)="showLoginModal = false"

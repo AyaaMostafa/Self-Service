@@ -31,7 +31,6 @@ export class AuthService {
     const token = this.accessToken;
 
     if (token) {
-      console.log('[AuthService] Session restored from localStorage');
       this._isLoggedIn$.next(true);
       this.startSessionTimer();
     } else {
@@ -48,7 +47,7 @@ export class AuthService {
     const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
     const endpoint = this.config.getAuthEndpoint('loginWeb');
 
-    console.debug('[AuthService] requestOtp ->', { endpoint, body });
+    // minimal logging: OTP printing handled separately by printOtpIfExists
 
     return this.http.post<any>(endpoint, body).pipe(
       timeout(20000),
@@ -68,9 +67,8 @@ export class AuthService {
         if (otp) {
           try {
             localStorage.setItem('loginOtp', String(otp));
-            console.log('[AuthService] Saved loginOtp to localStorage for session renew flow');
           } catch (e) {
-            console.warn('[AuthService] Failed to save loginOtp to localStorage', e);
+            // ignore storage failures
           }
         }
       }),
@@ -102,7 +100,7 @@ export class AuthService {
       timeout(20000),
       tap((res: any) => {
         // Log raw response to help diagnose where refreshToken lives
-        console.debug('[AuthService] verifyOtp raw response ->', res);
+        // verifyOtp response logged only in dev by printOtpIfExists; avoid extra console noise
 
         const responseData = res?.data?.data || res?.data || res;
 
@@ -115,7 +113,7 @@ export class AuthService {
         this._isLoggedIn$.next(true);
         this.startSessionTimer();
 
-        console.log('[AuthService] User logged in successfully');
+        // user logged in
       }),
       catchError(err => {
         const message = err?.error?.messageEn || err?.error?.messageAr || 'الكود غير صحيح';
@@ -150,14 +148,7 @@ export class AuthService {
     localStorage.setItem('userNameEN', patient.nameEN || 'User');
     localStorage.setItem('patientName', patient.nameAR || patient.nameEN || 'المستخدم');
 
-    console.log('[AuthService] Login data saved:', {
-      pId,
-      doid: patient.doid,
-      fileNum: patient.fileNum,
-      identityNo: patient.identityNo,
-      hasRefreshToken: !!refresh,
-      refreshLength: (refresh || '').length
-    });
+    // login data saved (silent)
   }
 
   // RENEW SESSION
@@ -208,12 +199,7 @@ export class AuthService {
     const refreshToken = localStorage.getItem('refreshToken') || '';
     const identityNo = localStorage.getItem('identityNo') || '';
     const endpoint = this.config.getAuthEndpoint('AutoRenew');
-    console.debug('[AuthService] renewSession ->', { endpoint, hasRefreshToken: !!refreshToken, refreshTokenLength: refreshToken?.length, identityNo });
-
-    if (!refreshToken) {
-      console.warn('[AuthService] No refreshToken available in localStorage; AutoRenew will likely fail');
-      return throwError(() => new Error('No refresh token available'));
-    }
+    // Silent renewSession: we try multiple strategies internally; avoid noisy logs
 
     const accessToken = this.accessToken || '';
     const loginOtp = localStorage.getItem('loginOtp') || '';
@@ -255,7 +241,7 @@ export class AuthService {
       try {
         return strategies[i]().pipe(
           catchError(err => {
-            console.warn(`[AuthService] AutoRenew strategy ${i} failed`, err && err.status);
+            // strategy ${i} failed (silent)
             // if 401 try next strategy
             return runSequential(i + 1);
           })
@@ -302,6 +288,8 @@ export class AuthService {
       identityNo: localStorage.getItem('identityNo') || '',
       phone: localStorage.getItem('phone') || '',
       name: localStorage.getItem('patientName') || '',
+      nameAR: localStorage.getItem('userNameAR') || localStorage.getItem('patientName') || '',
+      nameEN: localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '',
       fileNum: localStorage.getItem('fileNum') || '',
       doid: localStorage.getItem('doid') || ''
     };
