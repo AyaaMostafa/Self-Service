@@ -7,12 +7,12 @@
     <ng-container *ngIf="!otpSent">
       <div class="input-group">
         <label class="input-label">{{ 'LOGIN.ID_OR_FILE' | translate }}</label>
-        <input type="text" class="input-field" [(ngModel)]="nationalId" maxlength="14" required autofocus  />
+        <input type="text" class="input-field" [(ngModel)]="nationalId" maxlength="10" required autofocus  />
       </div>
 
       <div class="input-group">
         <label class="input-label">{{ 'LOGIN.MOBILE' | translate }}</label>
-        <input type="text" class="input-field" [(ngModel)]="phone" (input)="onPhoneInput()" maxlength="14" required   />
+        <input type="text" class="input-field" [(ngModel)]="phone" (input)="onPhoneInput()" maxlength="10" required   />
       </div>
 
       <button class="login-btn" (click)="sendOtp()" [disabled]="!step1Valid || loading">

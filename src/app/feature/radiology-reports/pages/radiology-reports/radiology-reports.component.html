@@ -20,15 +20,20 @@
 
     <div class="card-body">
 
-      <div class="debug-ids" style="margin-bottom:12px; padding:8px; border-radius:8px; background:#f3f4f6; font-size:0.95rem;">
+      <div *ngIf="showDebug" class="debug-ids" style="margin-bottom:12px; padding:8px; border-radius:8px; background:#f3f4f6; font-size:0.95rem;">
         <strong>Debug IDs:</strong>
         <div>pId: <code>{{ pIdLocal || '-' }}</code></div>
         <div>fileNum: <code>{{ fileNumLocal || '-' }}</code></div>
         <div>doid: <code>{{ doidLocal || '-' }}</code></div>
-        <div>usedPatientId: <code>{{ patientId || '-' }}</code></div>
+        <div>storedPatientId: <code>{{ patientId || '-' }}</code></div>
+        <div>usedPatientId (API used): <code>{{ apiUsedPatientId || '-' }}</code></div>
+        <div style="margin-top:6px">apiReturnedIds:</div>
+        <ul style="margin:6px 0 0 12px; padding:0; list-style: disc;">
+          <li *ngFor="let id of apiReturnedIds"><code>{{ id }}</code></li>
+        </ul>
       </div>
 
-      <form #f="ngForm" (ngSubmit)="onDateRangeChange()">
+      <form #f="ngForm">
         <div class="form-row">
           <div class="form-field">
             <label>{{ 'REPORTS.FROM' | translate }}</label>
@@ -38,7 +43,6 @@
             <label>{{ 'REPORTS.TO' | translate }}</label>
             <input type="date" name="toDate" class="form-control simple-date-input" [(ngModel)]="toDate" (change)="onDateRangeChange()" />
           </div>
-          <!-- Search button intentionally removed to keep layout minimal -->
           <div class="form-field">
             <button type="button" class="btn-today-small" (click)="loadToday()">{{ 'REPORTS.TODAY' | translate }}</button>
           </div>

@@ -45,12 +45,12 @@ export class ReportsService {
   }
 
   getReports(type: 'L' | 'R', fromDate: string, toDate: string): Observable<any> {
-    // Try pId first, then doid, then fileNum — return first non-empty result
     const pId = localStorage.getItem('pId') || '';
     const doid = localStorage.getItem('doid') || '';
     const fileNum = localStorage.getItem('fileNum') || '';
 
-    const candidates = Array.from(new Set([pId, doid, fileNum].filter(Boolean)));
+    const rawCandidates = [doid, fileNum, pId];
+    const candidates = Array.from(new Set(rawCandidates.filter(v => v && String(v).toLowerCase() !== '0' && String(v).toLowerCase() !== 'null')));
     if (candidates.length === 0) {
       console.warn('[ReportsService] No patient ID found in localStorage');
       return of({ code: 204, data: [], dataCount: 0, isDemo: false });
@@ -64,7 +64,6 @@ export class ReportsService {
 
     console.log('[ReportsService] getReports candidates:', { type, fromDate, toDate, candidates });
 
-    // iterate candidates sequentially until we find a non-empty response
     return from(candidates).pipe(
       concatMap(patientID => {
         const body: TransactionRequest = { patientID, fromDate, toDate, respCenterType: type };
@@ -77,7 +76,6 @@ export class ReportsService {
           map(response => ({ patientID, response }))
         );
       }),
-      // pick first response that has data array with length > 0
       filter((res: any) => Array.isArray(res.response?.data) && res.response.data.length > 0),
       take(1),
       map((res: any) => {
@@ -89,13 +87,12 @@ export class ReportsService {
           if (type === 'R') return /rad|radiology|الأشعة/i.test(item.respCenterEngName || item.respCenterArbName || '');
           return false;
         });
-        console.log('[ReportsService] Returning filtered data for patientID', res.patientID, 'count', filteredData.length);
-        return { code: response.code, data: filteredData, dataCount: filteredData.length, isDemo: false };
+          console.log('[ReportsService] Returning filtered data for patientID', res.patientID, 'count', filteredData.length);
+          return { code: response.code, data: filteredData, dataCount: filteredData.length, isDemo: false, patientID: res.patientID };
       }),
       defaultIfEmpty(null),
       switchMap(result => {
         if (result) return of(result);
-        // no candidate returned data — return empty 204-like response
         console.warn('[ReportsService] No data found for any candidate IDs');
         return of({ code: 204, data: [], dataCount: 0, isDemo: false });
       }),

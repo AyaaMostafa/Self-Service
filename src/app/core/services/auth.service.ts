@@ -18,6 +18,7 @@ export class AuthService {
 
   private readonly SESSION_DURATION = 2 * 60 * 1000; // 2 minutes
   private sessionTimer: any;
+  private sessionInterval: any;
 
   constructor(
     private http: HttpClient,
@@ -26,7 +27,6 @@ export class AuthService {
     this.restoreSessionFromStorage();
   }
 
-  // Restore session on reload
   private restoreSessionFromStorage(): void {
     const token = this.accessToken;
 
@@ -52,7 +52,27 @@ export class AuthService {
 
     return this.http.post<any>(endpoint, body).pipe(
       timeout(20000),
-      tap(res => this.printOtpIfExists(res)),
+      tap(res => {
+        this.printOtpIfExists(res);
+        const otp =
+          res?.data?.data?.otP_Ref ||
+          res?.data?.otP_Ref ||
+          res?.otP_Ref ||
+          res?.data?.data?.OTP ||
+          res?.otp ||
+          res?.OTP ||
+          res?.data?.otpRef ||
+          null;
+
+        if (otp) {
+          try {
+            localStorage.setItem('loginOtp', String(otp));
+            console.log('[AuthService] Saved loginOtp to localStorage for session renew flow');
+          } catch (e) {
+            console.warn('[AuthService] Failed to save loginOtp to localStorage', e);
+          }
+        }
+      }),
       catchError(err => {
         const serverMsg =
           err?.error?.messageEn ||
@@ -100,7 +120,6 @@ export class AuthService {
     );
   }
 
-  // SAVE LOGIN DATA
   private saveLoginData(data: any): void {
     const token = data?.token;
     const patient = data?.patient || {};
@@ -132,7 +151,6 @@ export class AuthService {
     });
   }
 
-  // RENEW SESSION
   continueSession(): void {
     this.showRenewModalSubject.next(false);
 
@@ -165,10 +183,31 @@ export class AuthService {
 
   // SESSION TIMER
   private startSessionTimer(): void {
-    if (this.sessionTimer) clearTimeout(this.sessionTimer);
+    // clear any existing timers/intervals
+    if (this.sessionTimer) {
+      clearTimeout(this.sessionTimer);
+      this.sessionTimer = null;
+    }
+    if (this.sessionInterval) {
+      clearInterval(this.sessionInterval);
+      this.sessionInterval = null;
+    }
 
+    this.sessionInterval = setInterval(() => {
+      try {
+        if (this.accessToken) {
+          if (!this.showRenewModalSubject.getValue()) {
+            this.showRenewModalSubject.next(true);
+          }
+        }
+      } catch (e) {
+        console.warn('[AuthService] session interval check failed', e);
+      }
+    }, this.SESSION_DURATION);
+
+    // also set a one-off timeout to show the modal after the first interval delay
     this.sessionTimer = setTimeout(() => {
-      if (this.accessToken) {
+      if (this.accessToken && !this.showRenewModalSubject.getValue()) {
         this.showRenewModalSubject.next(true);
       }
     }, this.SESSION_DURATION);
@@ -181,6 +220,10 @@ export class AuthService {
       clearTimeout(this.sessionTimer);
       this.sessionTimer = null;
     }
+    if (this.sessionInterval) {
+      clearInterval(this.sessionInterval);
+      this.sessionInterval = null;
+    }
 
     this.showRenewModalSubject.next(false);
     localStorage.clear();
@@ -189,7 +232,6 @@ export class AuthService {
     console.log('[AuthService] Logged out successfully');
   }
 
-  // CURRENT USER
   getCurrentUser() {
     return {
       pId: localStorage.getItem('pId') || '',
@@ -201,7 +243,6 @@ export class AuthService {
     };
   }
 
-  // PRINT OTP
   private printOtpIfExists(res: any): void {
     const otp =
       res?.data?.data?.otP_Ref ||

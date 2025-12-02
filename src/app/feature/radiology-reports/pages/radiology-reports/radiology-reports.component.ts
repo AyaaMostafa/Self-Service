@@ -25,6 +25,11 @@ export class RadiologyReportsComponent implements OnInit {
   pIdLocal = '';
   fileNumLocal = '';
   doidLocal = '';
+  apiUsedPatientId = '';
+  apiReturnedIds: string[] = [];
+  apiUsedMatchesStored = true;
+  apiReturnedContainsStoredFileNum = false;
+  showDebug = false;
   fromDate = '';
   toDate = '';
   today = format(new Date(), 'yyyy-MM-dd');
@@ -113,7 +118,15 @@ export class RadiologyReportsComponent implements OnInit {
       next: (res: any) => {
         console.log('[RadiologyReports] API Response:', res);
         this.reports = res.data || [];
-        console.log('[RadiologyReports] Reports loaded:', this.reports.length, 'records');
+        this.apiUsedPatientId = String(res?.patientID || '');
+        this.apiReturnedIds = (this.reports || []).map(r => {
+          const dtlIds = (r.transDtl || []).map((d: any) => d.dtlID).join(',');
+          return `thID:${r.thID} transNum:${r.transNum} patFileNum:${r.patFileNum} dtlIDs:${dtlIds}`;
+        });
+        const storedIds = [this.pIdLocal, this.doidLocal, this.fileNumLocal].map(x => String(x || ''));
+        this.apiUsedMatchesStored = storedIds.includes(this.apiUsedPatientId);
+        this.apiReturnedContainsStoredFileNum = (this.reports || []).some(r => String(r.patFileNum || '') === String(this.fileNumLocal || '') || String(r.patFileNum || '') === String(this.doidLocal || ''));
+        console.log('[RadiologyReports] Reports loaded:', this.reports.length, 'records', { apiUsedPatientId: this.apiUsedPatientId, apiReturnedIds: this.apiReturnedIds });
         this.isLoading = false;
       },
       error: (err: any) => {
