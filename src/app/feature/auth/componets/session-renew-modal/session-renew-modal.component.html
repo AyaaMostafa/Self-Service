@@ -1,12 +1,9 @@
-<!-- Modal Backdrop -->
-<div class="modal-backdrop" (click)="onLogout()"></div>
-<!-- Modal Container -->
+<div class="modal-backdrop"></div>
 <div class="modal-container">
   <div class="modal-card">
     <h2 class="title">تأكيد استمرار الجلسة</h2>
     <p class="subtitle">لأسباب أمنية، يرجى تأكيد رغبتك في الاستمرار</p>
 
-    <!-- Initial State: User Info & Continue/Logout Buttons -->
     <div *ngIf="!showOtpInput" class="initial-state">
       <div class="info">
         <p><strong>رقم الهوية:</strong> {{ identityNo }}</p>
@@ -18,7 +15,6 @@
       </div>
     </div>
 
-    <!-- OTP Verification State -->
     <div *ngIf="showOtpInput" class="otp-state">
       <p class="otp-instruction">يرجى إدخال رمز التحقق (OTP) الذي تم إرساله لك</p>
       <input
@@ -40,7 +36,6 @@
       </div>
     </div>
 
-    <!-- Countdown Timer -->
     <div class="countdown" *ngIf="countdownSeconds > 0">
       سيتم تسجيل الخروج التلقائي خلال: <span class="countdown-value">{{ countdownSeconds }}</span> ثانية
     </div>

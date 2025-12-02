@@ -7,7 +7,7 @@ import { TranslationService } from '../../../core/services/translation.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { CarouselComponent } from '../../../core/components/carousel/carousel.component';
 import { LoginModalComponent } from '../../auth/componets/login-modal/login-modal.component';
-import { SessionRenewModalComponent } from '../../auth/componets/session-renew-modal/session-renew-modal.component';
+// SessionRenewModalComponent is rendered globally in AppComponent; not imported here
 
 @Component({
   selector: 'app-dashboard',
@@ -16,8 +16,7 @@ import { SessionRenewModalComponent } from '../../auth/componets/session-renew-m
     CommonModule,
     TranslateModule,
     CarouselComponent,
-    LoginModalComponent,
-    SessionRenewModalComponent
+    LoginModalComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
@@ -59,7 +58,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.langSub) this.langSub.unsubscribe();
-    if (this.authSub) this.authSub.unsubscribe(); 
+    if (this.authSub) this.authSub.unsubscribe();
   }
 
   checkLoginStatus(): void {
@@ -71,7 +70,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   } else {
     this.isLoggedIn = false;
     this.userName = 'الزائر';
-    this.showLoginModal = false; 
+    this.showLoginModal = false;
   }
 }
 

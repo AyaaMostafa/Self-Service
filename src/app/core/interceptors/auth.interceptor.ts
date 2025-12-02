@@ -8,7 +8,7 @@ export class AuthInterceptor implements HttpInterceptor {
   constructor() {}
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    
+
     // Exclude APIs that use Basic Auth instead of Bearer token
     const medicalDocumentApiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/MedicalDocument';
     const patientApprovalsApiUrl = 'https://patientgateapi.rsys.life:551/api/Authorization/PatientApprovals';
@@ -18,25 +18,31 @@ export class AuthInterceptor implements HttpInterceptor {
     const isPatientApprovalsApi = request.url.includes(patientApprovalsApiUrl);
     const isPrescriptiomApi = request.url.includes(prescriptionsApiUrl);
     const isSendReportApi = request.url.includes(sendReportApiUrl);
-    
+
     if (isMedicalDocumentApi|| isPatientApprovalsApi || isPrescriptiomApi || isSendReportApi) {
       return next.handle(request);
     }
-    
+
     // Get the auth token from local storage
     const authToken = localStorage.getItem('accessToken');
     const isLoggedIn = localStorage.getItem('isLoggedIn');
-    
+    const isAutoRenew = request.url.includes('/AutoRenew');
+
     console.debug('[AuthInterceptor] Request:', request.url);
     console.debug('[AuthInterceptor] Token exists:', !!authToken, 'Token length:', authToken?.length);
     console.debug('[AuthInterceptor] isLoggedIn:', isLoggedIn);
-    
+
+    if (isAutoRenew) {
+      console.debug('[AuthInterceptor] Skipping attaching Bearer token for AutoRenew request');
+      return next.handle(request);
+    }
+
     if (authToken && authToken.trim() !== '' && isLoggedIn === 'true') {
       const authRequest = request.clone({
         headers: request.headers.set('Authorization', `Bearer ${authToken}`)
       });
       console.debug('[AuthInterceptor] Bearer token attached to:', request.url);
-      
+
       return next.handle(authRequest);
     }
     console.debug('[AuthInterceptor] No Bearer token attached - conditions not met');

@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, ViewEncapsulation, inject } from '@angular/core';
+import { AuthService } from '../../../../core/services/auth.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -15,6 +16,8 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   @Input() phone: string = '';
   @Output() continue = new EventEmitter<void>();
   @Output() logout = new EventEmitter<void>();
+
+  private auth = inject(AuthService);
 
   // OTP & State Management
   showOtpInput = false;
@@ -58,14 +61,22 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
     }
 
     if (userOtp === savedOtp) {
-      this.otpSuccess = 'تم التحقق بنجاح! يتم إعادة توجيهك الآن...';
-      console.log('%cOTP verified successfully', 'color:#10b981; font-size:12px;');
-      this.clearTimers();
+      this.otpSuccess = 'تم التحقق بنجاح! تمت إعادة تفعيل الجلسة.';
+      console.log('%cOTP verified successfully (client-side session renewed)', 'color:#10b981; font-size:12px;');
+      this.otpError = '';
 
-      // Emit continue after 1 second to show success message
-      setTimeout(() => {
-        this.continue.emit();
-      }, 1000);
+      // Client-only session renew: do not call AutoRenew API. Just keep the user logged-in
+      // and restart the session timer. This honors the user's request to avoid AutoRenew.
+      try {
+        this.auth.applyRenewedToken(null);
+        this.auth.hideRenewModal();
+        this.clearTimers();
+        setTimeout(() => this.continue.emit(), 400);
+      } catch (e) {
+        console.error('[SessionRenewModal] applyRenewedToken failed', e);
+        this.otpError = 'حدث خطأ داخلي. يرجى تسجيل الخروج ثم تسجيل الدخول مجدداً.';
+        this.otpSuccess = '';
+      }
     } else {
       this.otpError = 'رمز التحقق غير صحيح. يرجى المحاولة مجددًا.';
       console.warn('[SessionRenewModal] OTP mismatch - user entered: ' + userOtp + ', expected: ' + savedOtp);
@@ -76,6 +87,12 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
     console.log('%cUser clicked Logout from Session Modal', 'color:#e74c3c; font-size:12px;');
     this.clearTimers();
     this.clearStorageData();
+    // call auth logout if available and notify parent
+    try {
+      if (this.auth && typeof this.auth.logout === 'function') this.auth.logout();
+    } catch (e) {
+      console.warn('[SessionRenewModal] auth.logout failed', e);
+    }
     this.logout.emit();
   }
 

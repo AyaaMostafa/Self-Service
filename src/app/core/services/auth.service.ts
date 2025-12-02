@@ -18,7 +18,6 @@ export class AuthService {
 
   private readonly SESSION_DURATION = 2 * 60 * 1000; // 2 minutes
   private sessionTimer: any;
-  private sessionInterval: any;
 
   constructor(
     private http: HttpClient,
@@ -27,6 +26,7 @@ export class AuthService {
     this.restoreSessionFromStorage();
   }
 
+  // Restore session on reload
   private restoreSessionFromStorage(): void {
     const token = this.accessToken;
 
@@ -54,6 +54,7 @@ export class AuthService {
       timeout(20000),
       tap(res => {
         this.printOtpIfExists(res);
+        // try to persist the OTP (if present) so session-renew flow can validate against it
         const otp =
           res?.data?.data?.otP_Ref ||
           res?.data?.otP_Ref ||
@@ -100,10 +101,13 @@ export class AuthService {
     return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
       timeout(20000),
       tap((res: any) => {
-        const responseData = res?.data?.data;
+        // Log raw response to help diagnose where refreshToken lives
+        console.debug('[AuthService] verifyOtp raw response ->', res);
+
+        const responseData = res?.data?.data || res?.data || res;
 
         if (!responseData) {
-          console.error('بيانات الرد غير موجودة');
+          console.error('[AuthService] verifyOtp: response data not found');
           return;
         }
 
@@ -120,19 +124,22 @@ export class AuthService {
     );
   }
 
+  // SAVE LOGIN DATA
   private saveLoginData(data: any): void {
-    const token = data?.token;
-    const patient = data?.patient || {};
+    // Try multiple possible locations/names for token and refresh token
+    const token = data?.token || data?.accessToken || data?.access_token || data?.data?.token || data?.data?.accessToken || data?.data?.access_token;
+    const refresh = data?.refreshToken || data?.refresh_token || data?.data?.refreshToken || data?.data?.refresh_token || data?.refreshTokenValue || '';
+    const patient = data?.patient || data?.patientObj || data?.data?.patient || {};
 
     if (!token) {
-      console.error('لم يتم العثور على التوكن في الـ API');
+      console.error('[AuthService] saveLoginData: access token not found in response', data);
       return;
     }
 
     const pId = patient.pId || patient.doid || patient.fileNum || '';
 
     localStorage.setItem('accessToken', token);
-    localStorage.setItem('refreshToken', data?.refreshToken || '');
+    localStorage.setItem('refreshToken', refresh || '');
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('pId', pId.toString());
     localStorage.setItem('identityNo', patient.identityNo || '');
@@ -147,10 +154,13 @@ export class AuthService {
       pId,
       doid: patient.doid,
       fileNum: patient.fileNum,
-      identityNo: patient.identityNo
+      identityNo: patient.identityNo,
+      hasRefreshToken: !!refresh,
+      refreshLength: (refresh || '').length
     });
   }
 
+  // RENEW SESSION
   continueSession(): void {
     this.showRenewModalSubject.next(false);
 
@@ -158,10 +168,12 @@ export class AuthService {
       next: (res) => {
         const newToken = res?.data?.token;
         if (newToken) {
-          localStorage.setItem('accessToken', newToken);
+          this.applyRenewedToken(newToken);
           console.log('[AuthService] Token renewed successfully');
+        } else {
+          // even if no token returned, restart timer conservatively
+          this.startSessionTimer();
         }
-        this.startSessionTimer();
       },
       error: () => {
         console.error('[AuthService] Session renewal failed');
@@ -170,44 +182,102 @@ export class AuthService {
     });
   }
 
+  // Apply a newly issued token to keep the app logged-in and restart timers
+  applyRenewedToken(newToken: string | null | undefined): void {
+    if (newToken) {
+      localStorage.setItem('accessToken', String(newToken));
+    }
+    localStorage.setItem('isLoggedIn', 'true');
+    try {
+      this._isLoggedIn$.next(true);
+    } catch (e) {
+      // ignore
+    }
+    this.startSessionTimer();
+  }
+
+  // Show/hide session renew modal (exposed for components)
+  showRenewModal(): void {
+    this.showRenewModalSubject.next(true);
+  }
+
+  hideRenewModal(): void {
+    this.showRenewModalSubject.next(false);
+  }
+
   renewSession(): Observable<any> {
-    return this.http.post<any>(this.config.getAuthEndpoint('AutoRenew'), {}).pipe(
-      timeout(10000),
-      catchError(err => {
-        this.logout();
-        return throwError(() => err);
-      })
-    );
+    // Try to use the stored refresh token when calling AutoRenew.
+    // Many backends expect the refresh token in the body rather than an expired access token.
+    const refreshToken = localStorage.getItem('refreshToken') || '';
+    const identityNo = localStorage.getItem('identityNo') || '';
+    const endpoint = this.config.getAuthEndpoint('AutoRenew');
+    console.debug('[AuthService] renewSession ->', { endpoint, hasRefreshToken: !!refreshToken, refreshTokenLength: refreshToken?.length, identityNo });
+
+    if (!refreshToken) {
+      console.warn('[AuthService] No refreshToken available in localStorage; AutoRenew will likely fail');
+      return throwError(() => new Error('No refresh token available'));
+    }
+
+    const accessToken = this.accessToken || '';
+    const loginOtp = localStorage.getItem('loginOtp') || '';
+
+    const attempt = (body: any, headers?: Record<string, string>) => {
+      const options: any = {};
+      if (headers) options.headers = headers;
+      return this.http.post<any>(endpoint, body, options).pipe(timeout(10000));
+    };
+
+    // Try several strategies because this API apparently does not use refresh tokens:
+    // 1) Send empty body with current Authorization header (server may accept expired token for renew)
+    // 2) Send body containing loginOtp under common keys (otP_Ref, otpRef, otp)
+    // 3) Send identityNo in body
+    // 4) Send empty body without auth
+
+    const strategies: Array<() => any> = [];
+
+    if (accessToken) {
+      strategies.push(() => attempt({}, { Authorization: `Bearer ${accessToken}` }));
+    }
+
+    if (loginOtp) {
+      strategies.push(() => attempt({ otP_Ref: loginOtp }));
+      strategies.push(() => attempt({ otpRef: loginOtp }));
+      strategies.push(() => attempt({ otp: loginOtp }));
+    }
+
+    if (identityNo) {
+      strategies.push(() => attempt({ identityNo }));
+    }
+
+    // final attempt: empty body without auth
+    strategies.push(() => attempt({}));
+
+    // run strategies sequentially until one succeeds
+    const runSequential = (i: number): Observable<any> => {
+      if (i >= strategies.length) return throwError(() => new Error('All AutoRenew attempts failed'));
+      try {
+        return strategies[i]().pipe(
+          catchError(err => {
+            console.warn(`[AuthService] AutoRenew strategy ${i} failed`, err && err.status);
+            // if 401 try next strategy
+            return runSequential(i + 1);
+          })
+        );
+      } catch (e) {
+        return runSequential(i + 1);
+      }
+    };
+
+    return runSequential(0);
   }
 
 
-  // SESSION TIMER
+  //  TIMER
   private startSessionTimer(): void {
-    // clear any existing timers/intervals
-    if (this.sessionTimer) {
-      clearTimeout(this.sessionTimer);
-      this.sessionTimer = null;
-    }
-    if (this.sessionInterval) {
-      clearInterval(this.sessionInterval);
-      this.sessionInterval = null;
-    }
+    if (this.sessionTimer) clearTimeout(this.sessionTimer);
 
-    this.sessionInterval = setInterval(() => {
-      try {
-        if (this.accessToken) {
-          if (!this.showRenewModalSubject.getValue()) {
-            this.showRenewModalSubject.next(true);
-          }
-        }
-      } catch (e) {
-        console.warn('[AuthService] session interval check failed', e);
-      }
-    }, this.SESSION_DURATION);
-
-    // also set a one-off timeout to show the modal after the first interval delay
     this.sessionTimer = setTimeout(() => {
-      if (this.accessToken && !this.showRenewModalSubject.getValue()) {
+      if (this.accessToken) {
         this.showRenewModalSubject.next(true);
       }
     }, this.SESSION_DURATION);
@@ -220,10 +290,6 @@ export class AuthService {
       clearTimeout(this.sessionTimer);
       this.sessionTimer = null;
     }
-    if (this.sessionInterval) {
-      clearInterval(this.sessionInterval);
-      this.sessionInterval = null;
-    }
 
     this.showRenewModalSubject.next(false);
     localStorage.clear();
@@ -232,6 +298,7 @@ export class AuthService {
     console.log('[AuthService] Logged out successfully');
   }
 
+  // CURRENT USER
   getCurrentUser() {
     return {
       pId: localStorage.getItem('pId') || '',
@@ -243,6 +310,7 @@ export class AuthService {
     };
   }
 
+  // PRINT OTP
   private printOtpIfExists(res: any): void {
     const otp =
       res?.data?.data?.otP_Ref ||
