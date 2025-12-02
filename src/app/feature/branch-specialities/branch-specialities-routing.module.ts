@@ -7,6 +7,11 @@ const routes: Routes = [
     path: '',
     component: BranchSpecialitiesComponent
   }
+  ,
+  {
+    path: ':id',
+    loadComponent: () => import('../doctors-of-specefic-speciality/pages/doctors-of-specefic-speciality.component').then(m => m.DoctorsOfSpeceficSpecialityComponent)
+  }
 ];
 
 @NgModule({

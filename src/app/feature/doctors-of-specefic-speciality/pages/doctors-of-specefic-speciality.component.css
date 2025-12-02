@@ -1,0 +1,154 @@
+/* Reuse branch-specialities styling for consistent look */
+.branch-specialities-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+  padding: 1.5rem 0.5rem;
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+
+.specialities-header {
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%);
+  color: #ffffff;
+  padding: 1rem 1.2rem;
+  border-radius: 12px 12px 0 0;
+  text-align: left;
+  margin: 0 auto;
+  margin-bottom: 0;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
+}
+
+.specialities-header h2 {
+  color: #fff;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.loading-text,
+.no-results {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #666;
+  font-size: 0.95rem;
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.specialities-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .specialities-container {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .specialities-container {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 8px;
+  }
+}
+
+.specialty-card {
+  background: #ffffff;
+  border: 1px solid #dce2f0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(34, 53, 103, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.specialty-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 53, 103, 0.1);
+  border-color: #223567;
+}
+
+.specialty-card .card-header {
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%);
+  color: #ffffff;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 11px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.specialty-card .card-body {
+  padding: 10px 12px;
+  flex: 1;
+}
+
+.specialty-card .card-title {
+  color: #223567;
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.specialty-card .card-text {
+  color: #555;
+  font-size: 10px;
+  margin: 3px 0;
+  line-height: 1.4;
+}
+
+.specialty-card .card-text strong {
+  color: #223567;
+  font-weight: 600;
+}
+
+/* Book now button */
+.btn-book-now {
+  background: linear-gradient(135deg, #223567 0%, #594a9e 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-book-now:hover {
+  background: linear-gradient(135deg, #181a19 0%, #9ba3a1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(32, 201, 151, 0.3);
+}

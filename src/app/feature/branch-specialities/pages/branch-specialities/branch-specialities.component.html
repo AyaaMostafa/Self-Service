@@ -11,18 +11,20 @@
 
   <!-- Specialities grid -->
   <div class="specialities-container" *ngIf="!loading && specialities.length">
-    <div class="specialty-card" *ngFor="let s of specialities">
-      <div class="card-header">{{ s.engName }}</div>
-      <div class="card-body">
-        <h5 class="card-title">{{ s.arbName }}</h5>
-        <p class="card-text mb-1">
-          <strong translate>Code:</strong> {{ s.code }}
-        </p>
-        <p class="card-text" *ngIf="s.isVideoSession">
-          <strong translate>Video Session:</strong> {{ s.isVideoSession ? 'Yes' : 'No' }}
-        </p>
+    <a class="card-link" *ngFor="let s of specialities" [routerLink]="['/Specialties', s.id]">
+      <div class="specialty-card">
+        <div class="card-header">{{ s.engName }}</div>
+        <div class="card-body">
+          <h5 class="card-title">{{ s.arbName }}</h5>
+          <p class="card-text mb-1">
+            <strong translate>Code:</strong> {{ s.code }}
+          </p>
+          <p class="card-text" *ngIf="s.isVideoSession">
+            <strong translate>Video Session:</strong> {{ s.isVideoSession ? 'Yes' : 'No' }}
+          </p>
+        </div>
       </div>
-    </div>
+    </a>
   </div>
 
   <!-- No results state -->

@@ -7,6 +7,7 @@ import { PrescriptionsRequest, PrescriptionItem } from '../../model/prescription
 import { Router } from '@angular/router';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { AuthService } from '../../../../core/services/auth.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-prescriptions',
@@ -45,7 +46,6 @@ export class PrescriptionsComponent implements OnInit {
     this.auth.isLoggedIn$.subscribe(logged => {
       if (logged) {
         this.readStoredPatientInfo();
-        //this.loadPrescriptions();
       }
     });
   }
@@ -97,7 +97,7 @@ export class PrescriptionsComponent implements OnInit {
   sendWebhookFor(item: PrescriptionItem): void {
     if (!item) {
       const msg = this.translationService.translate('PRESCRIPTIONS_FORM.NO_RESULTS') || 'No data';
-      this.showToast(msg, 'warning');
+      this.showAlert(msg, 'warning');
       return;
     }
 
@@ -114,50 +114,37 @@ export class PrescriptionsComponent implements OnInit {
     this.isLoading = true;
     this.service.sendWebhookReport(payload).subscribe({
       next: (resp: any) => {
-
-      if (resp?.code === 200 || resp?.success === true || resp === true || resp === 'OK') {
-        const okMsg =
-          this.translationService.translate('PRESCRIPTIONS.SEND_SUCCESS') ||
-          'Report sent successfully';
-
-        this.showToast(okMsg, 'success');
-      } else {
-        const err =
-          resp?.message ||
-          resp?.error_message ||
-          this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') ||
-          'Failed to send report';
-
-        this.showToast(err, 'warning');
+        if (resp?.status === 200 || resp?.code === 200 || resp?.success === true || resp === true || resp === 'OK') {
+          const okMsg = this.translationService.translate('PRESCRIPTIONS.SEND_SUCCESS') || 'Report sent successfully';
+          this.showAlert(okMsg, 'success');
+        } else {
+          const err = resp?.message || resp?.error_message || this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') || 'Failed to send report';
+          this.showAlert(err, 'error');
+        }
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        const errMsg = this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') || 'Failed to send report';
+        this.showAlert(errMsg, 'error');
+        this.isLoading = false;
       }
-
-      this.isLoading = false;
-    },
-
-    error: (err) => {
-      console.error(err);
-
-      const errMsg =
-        this.translationService.translate('PRESCRIPTIONS.SEND_FAIL') ||
-        'Failed to send report';
-
-      this.showToast(errMsg, 'warning');
-
-      this.isLoading = false;
-    }
-  });
+    });
   }
 
-  private showToast(message: string, type: 'success' | 'warning' = 'success') {
-    const toast = document.createElement('div');
-    toast.className = `toast ${type === 'success' ? 'toast-success' : 'toast-warning'}`;
-    toast.innerText = message;
-    document.body.appendChild(toast);
-
-    setTimeout(() => {
-      if (toast.parentNode) document.body.removeChild(toast);
-    }, 3000);
+  private showAlert(message: string, type: 'success' | 'error' | 'warning' | 'info' = 'info'): void {
+    Swal.fire({
+      icon: type,
+      title: message,
+      toast: true,
+      position: 'top',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true
+    });
   }
+
+
 
   private loadPrescriptions(): void {
     this.isLoading = true;
@@ -178,22 +165,20 @@ export class PrescriptionsComponent implements OnInit {
             this.isLoading = false;
             return;
           }
-
           this.items = data;
         } else if (resp) {
           const errMsg = (resp as any).error_message || this.translationService.translate('PRESCRIPTIONS.FETCH_FAIL') || 'API returned an error';
-          this.showToast(errMsg, 'warning');
+          this.showAlert(errMsg, 'error');
         } else {
           const noDataMsg = this.translationService.translate('PRESCRIPTIONS_FORM.NO_RESULTS') || 'No data';
-          this.showToast(noDataMsg, 'warning');
+          this.showAlert(noDataMsg, 'info');
         }
         this.isLoading = false;
       },
       error: (err) => {
         console.error(err);
         const errMsg = this.translationService.translate('PRESCRIPTIONS.NETWORK_ERROR') || 'Network or server error';
-        this.showToast(errMsg, 'warning');
-        // Stop loader on error
+        this.showAlert(errMsg, 'error');
         this.isLoading = false;
       },
       complete: () => {
@@ -216,44 +201,35 @@ export class PrescriptionsComponent implements OnInit {
     return `${yyyy}-${mm}-${dd}`;
   }
 
-  // onDateChange(): void {
-  //   if (this.dateChangeTimer) clearTimeout(this.dateChangeTimer);
-  //   this.dateChangeTimer = setTimeout(() => {
-  //     this.loadPrescriptions();
-  //   }, 300);
-  // }
+  private isDateRangeValid(): boolean {
+    if (!this.model.fromDate || !this.model.toDate) return false;
 
-private isDateRangeValid(): boolean {
-  if (!this.model.fromDate || !this.model.toDate) return false;
+    const from = new Date(this.model.fromDate);
+    const to = new Date(this.model.toDate);
+    const today = new Date();
 
-  const from = new Date(this.model.fromDate);
-  const to = new Date(this.model.toDate);
-  const today = new Date();
+    from.setHours(0, 0, 0, 0);
+    to.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
 
-  from.setHours(0, 0, 0, 0);
-  to.setHours(0, 0, 0, 0);
-  today.setHours(0, 0, 0, 0);
+    if (from > to) {
+      this.showAlert(
+        this.translationService.translate('PRESCRIPTIONS_FORM.INVALID_RANGE') || 'From Date must be less than or equal To Date',
+        'warning'
+      );
+      return false;
+    }
 
-  if (from > to) {
-    this.showToast(
-      this.translationService.translate('PRESCRIPTIONS_FORM.INVALID_RANGE') ||
-      'From Date must be less than or equal To Date',
-      'warning'
-    );
-    return false;
+    if (from > today || to > today) {
+      this.showAlert(
+        this.translationService.translate('PRESCRIPTIONS_FORM.NO_FUTURE') || 'Dates cannot be in the future',
+        'warning'
+      );
+      return false;
+    }
+
+    return true;
   }
-
-  if (from > today || to > today) {
-    this.showToast(
-      this.translationService.translate('PRESCRIPTIONS_FORM.NO_FUTURE') ||
-      'Dates cannot be in the future',
-      'warning'
-    );
-    return false;
-  }
-
-  return true;
-}
 
   onSubmit(form?: NgForm) {
      if (!this.isDateRangeValid()) {
