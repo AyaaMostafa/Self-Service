@@ -196,7 +196,6 @@ export class AuthService {
     this.startSessionTimer();
   }
 
-  // Show/hide session renew modal (exposed for components)
   showRenewModal(): void {
     this.showRenewModalSubject.next(true);
   }
@@ -206,8 +205,6 @@ export class AuthService {
   }
 
   renewSession(): Observable<any> {
-    // Try to use the stored refresh token when calling AutoRenew.
-    // Many backends expect the refresh token in the body rather than an expired access token.
     const refreshToken = localStorage.getItem('refreshToken') || '';
     const identityNo = localStorage.getItem('identityNo') || '';
     const endpoint = this.config.getAuthEndpoint('AutoRenew');
