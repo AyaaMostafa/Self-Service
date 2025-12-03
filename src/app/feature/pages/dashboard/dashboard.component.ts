@@ -24,7 +24,7 @@ import { LoginModalComponent } from '../../auth/componets/login-modal/login-moda
 export class DashboardComponent implements OnInit, OnDestroy {
   currentLang = 'ar';
   showLoginModal = false;
-  userName = 'الزائر';
+  userName = '';
   isLoggedIn = false;
   private langSub?: Subscription;
   private authSub?: Subscription;
@@ -43,15 +43,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.checkLoginStatus();
-     this.authSub = this.authService.isLoggedIn$.subscribe(status => {
+    this.authSub = this.authService.isLoggedIn$.subscribe(status => {
     this.isLoggedIn = status;
 
     if (status) {
       const user = this.authService.getCurrentUser();
-      this.userName = this.currentLang === 'ar' ? (user.nameAR || user.name || 'المستخدم') : (user.nameEN || user.name || 'User');
+      this.userName = this.currentLang === 'ar' ? (user.nameAR || user.name || '') : (user.nameEN || user.name || '');
       this.showLoginModal = false;
     } else {
-      this.userName = 'الزائر';
+      this.userName = '';
     }
   });
   }
@@ -64,14 +64,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
   checkLoginStatus(): void {
   const token = localStorage.getItem('accessToken');
 
-  if (token) {
+    if (token) {
     this.isLoggedIn = true;
     const nameAR = localStorage.getItem('userNameAR') || '';
     const nameEN = localStorage.getItem('userNameEN') || '';
-    this.userName = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || 'المستخدم') : (nameEN || localStorage.getItem('patientName') || 'User');
+    this.userName = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || '') : (nameEN || localStorage.getItem('patientName') || '');
   } else {
     this.isLoggedIn = false;
-    this.userName = 'الزائر';
+    this.userName = '';
     this.showLoginModal = false;
   }
 }
