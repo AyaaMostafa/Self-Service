@@ -12,25 +12,28 @@
   },
 
 
-  "LOGIN": {
-    "TITLE": "Login",
-    "SUBTITLE": "Enter your account details to access your medical services",
-    "ID_OR_FILE": "National ID or Medical File Number",
-    "MOBILE": "Mobile Number",
-    "EMAIL": "Email",
-    "PASSWORD": "Password",
-    "REMEMBER_ME": "Remember me",
-    "BTN_LOGIN": "Sign In",
-    "NO_ACCOUNT": "Don't have an account?",
-    "REGISTER_LINK": "Click here to register a new patient",
-    "ERROR_REQUIRED": "This field is required",
-    "ERROR_PATTERN": "Invalid format",
-    "ALERT_INVALID_ID": "Please enter a valid ID before proceeding",
-"SEND_OTP": "Send OTP",
-    "VERIFY_OTP": "Verify OTP",
-    "OTP_SENT_TO": "Code sent to {{phone}}",
-    "ENTER_OTP_LABEL": "Enter the OTP (6 digits)"
-  },
+ "LOGIN": {
+  "TITLE": "Login",
+  "SUBTITLE": "Enter your account details to access your medical services",
+  "ID_OR_FILE": "National ID or Medical File Number",
+  "MOBILE": "Mobile Number",
+  "EMAIL": "Email",
+  "PASSWORD": "Password",
+  "REMEMBER_ME": "Remember me",
+  "BTN_LOGIN": "Sign In",
+  "NO_ACCOUNT": "Don't have an account?",
+  "REGISTER_LINK": "Click here to register a new patient",
+  "ERROR_REQUIRED": "This field is required",
+  "ERROR_PATTERN": "Invalid format",
+  "ALERT_INVALID_ID": "Please enter a valid ID before proceeding",
+  "ERROR_NATIONAL_ID": "National ID must be between 10 and 14 digits",
+  "ERROR_PHONE": "Mobile number must start with 010, 011, 012, or 015 and be 11 digits",
+  "SEND_OTP": "Send OTP",
+  "BACK_TO_ENTER_MOBILE": "Back to enter your data",
+  "OTP_SENT_TO": "Code sent to {{phone}}",
+  "ENTER_OTP_LABEL": "Enter the OTP (6 digits)",
+  "VERIFY_OTP": "Verify OTP"
+},
 
   "SESSION_RENEW": {
     "TITLE": "Confirm session continuation",

@@ -45,9 +45,14 @@
         <span *ngIf="!loading">{{ 'LOGIN.VERIFY_OTP' | translate }}</span>
       </button>
 
-      <button type="button" class="login-btn secondary" (click)="backToStep1()" style="margin-top: 10px;">
-        العودة لإدخال الجوال
-      </button>
+      <button
+  type="button"
+  class="login-btn secondary"
+  (click)="backToStep1()"
+  style="margin-top: 10px;"
+>
+  {{ 'LOGIN.BACK_TO_ENTER_MOBILE' | translate }}
+</button>
     </ng-container>
 
     <p class="register-text" *ngIf="!otpSent">
