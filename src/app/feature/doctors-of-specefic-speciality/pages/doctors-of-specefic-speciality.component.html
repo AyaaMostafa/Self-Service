@@ -5,12 +5,23 @@
 
   <div class="specialities-container" *ngIf="doctors.length">
     <div class="specialty-card" *ngFor="let doctor of doctors">
-      <div class="card-header">{{specialtyName }}</div>
+      <div class="card-header">{{ specialtyName }}</div>
+
+      <!-- media area -->
+      <div class="card-media" *ngIf="doctor.imageURL; else noImg">
+        <img [src]="doctor.imageURL" [alt]="currentLanguage === 'ar' ? doctor.arbName : doctor.engName" />
+      </div>
+      <ng-template #noImg>
+        <div class="card-media placeholder"></div>
+      </ng-template>
+
       <div class="card-body">
-        <h5 class="card-title">{{ doctor.arbName }}</h5>
-        <p class="card-text mb-1"><strong translate>Branch:</strong> {{ doctor.branchName || '-' }}</p>
-        <p class="card-text mb-1"><strong translate>Code:</strong> {{ doctor['code'] || '-' }}</p>
-        <button class="btn-book-now">احجز الان</button>
+        <h5 class="card-title">{{ currentLanguage === 'ar' ? doctor.arbName : doctor.engName }}</h5>
+        <p class="card-text mb-1"><strong>{{ 'Code' | translate }}</strong>: {{ doctor['code'] || '-' }}</p>
+        <p class="card-text about" *ngIf="(currentLanguage === 'ar' ? doctor.doctorAbout_AR : doctor.doctorAbout_EN)">
+          {{ currentLanguage === 'ar' ? (doctor.doctorAbout_AR || '') : (doctor.doctorAbout_EN || '') }}
+        </p>
+        <button class="btn-book-now">{{ currentLanguage === 'ar' ? 'احجز الان' : 'Book Now' }}</button>
       </div>
     </div>
   </div>

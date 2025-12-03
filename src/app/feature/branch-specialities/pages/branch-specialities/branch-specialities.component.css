@@ -25,7 +25,7 @@
   color: #ffffff;
   padding: 1rem 1.2rem;
   border-radius: 12px 12px 0 0;
-  text-align: left;
+  text-align: center;
   margin: 0 auto;
   margin-bottom: 0;
   max-width: 1200px;
@@ -34,14 +34,12 @@
   box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
 }
 
+/* Force center alignment regardless of document direction */
 html[dir="rtl"] .specialities-header,
-.branch-specialities-page[dir="rtl"] .specialities-header {
-  text-align: right;
-}
-
+.branch-specialities-page[dir="rtl"] .specialities-header,
 html[dir="ltr"] .specialities-header,
 .branch-specialities-page[dir="ltr"] .specialities-header {
-  text-align: left;
+  text-align: center;
 }
 
 .specialities-header h2 {

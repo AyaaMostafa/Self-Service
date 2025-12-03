@@ -2,6 +2,8 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { ReactiveFormsModule } from "@angular/forms";
 import { TranslateModule } from "@ngx-translate/core";
+import { Subscription } from 'rxjs';
+import { TranslationService } from '../../../../core/services/translation.service';
 import { RouterModule } from '@angular/router';
 import { Specialty } from "../../models/specialty";
 import { BranchSpecialitiesService } from "../../services/branch-specialities.service";
@@ -23,13 +25,24 @@ export class BranchSpecialitiesComponent implements OnInit {
 
   specialities: Specialty[] = [];
   loading = false;
+  currentLanguage: string = 'en';
+  private langSub?: Subscription;
 
   constructor(
     private svc: BranchSpecialitiesService,
+    private translationService: TranslationService
   ) {}
 
   ngOnInit(): void {
+    this.currentLanguage = this.translationService.getCurrentLang();
+    this.langSub = this.translationService.currentLang$.subscribe(lang => {
+      this.currentLanguage = lang;
+    });
     this.load();
+  }
+
+  ngOnDestroy(): void {
+    this.langSub?.unsubscribe();
   }
 
   load(): void {
