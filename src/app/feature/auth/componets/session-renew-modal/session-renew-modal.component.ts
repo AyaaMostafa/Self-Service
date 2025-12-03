@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, ViewEncapsulation, inject } from '@angular/core';
 import { AuthService } from '../../../../core/services/auth.service';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -19,6 +20,7 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   @Output() logout = new EventEmitter<void>();
 
   private auth = inject(AuthService);
+  private router = inject(Router);
 
   // OTP & State Management
   showOtpInput = false;
@@ -81,14 +83,7 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
   }
 
   onLogout() {
-    this.clearTimers();
-    this.clearStorageData();
-    // call auth logout if available and notify parent
-    try {
-      if (this.auth && typeof this.auth.logout === 'function') this.auth.logout();
-    } catch (e) {
-      console.warn('[SessionRenewModal] auth.logout failed', e);
-    }
+    this.performLogoutAndRedirect();
     this.logout.emit();
   }
 
@@ -96,17 +91,13 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
     this.countdownInterval = setInterval(() => {
       this.countdownSeconds--;
       if (this.countdownSeconds <= 0) {
-        this.clearTimers();
-        this.clearStorageData();
-        this.logout.emit();
+        this.performLogoutAndRedirect();
       }
     }, 1000);
     // Also set a safety logout timeout at 1.5 minutes (90 seconds)
     // Also set a safety logout timeout at 1.5 minutes (90 seconds)
     this.logoutTimeout = setTimeout(() => {
-      this.clearTimers();
-      this.clearStorageData();
-      this.logout.emit();
+      this.performLogoutAndRedirect();
     }, 90000); // 90 seconds = 1.5 minutes
   }
 
@@ -124,6 +115,42 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
     localStorage.removeItem('sessionRenewToken');
     localStorage.removeItem('lastSessionRenewal');
     // storage cleared
+  }
+
+  private async performLogoutAndRedirect() {
+    try {
+      this.clearTimers();
+      this.clearStorageData();
+
+      // Call auth.logout which clears local/session storage
+      if (this.auth && typeof this.auth.logout === 'function') {
+        try {
+          this.auth.logout();
+        } catch (e) {
+          console.warn('[SessionRenewModal] auth.logout failed', e);
+        }
+      }
+
+      // Attempt to clear browser caches (if available)
+      try {
+        const win: any = window as any;
+        if (win.caches && typeof win.caches.keys === 'function') {
+          const keys = await win.caches.keys();
+          await Promise.all(keys.map((k: string) => win.caches.delete(k)));
+        }
+      } catch (e) {
+        // ignore cache-clear failures
+      }
+
+      // Navigate to dashboard/root so user sees login screen
+      try {
+        await this.router.navigate(['/']);
+      } catch (e) {
+        // ignore navigation failures
+      }
+    } catch (err) {
+      console.error('[SessionRenewModal] performLogoutAndRedirect failed', err);
+    }
   }
 }
 
