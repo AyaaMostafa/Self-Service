@@ -1,0 +1,80 @@
+<div class="prescriptions-page">
+  <div class="invoice-container">
+    <div class="header">
+      <div class="header-top">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-chevron-left"></i>
+          {{ 'TRANSACTIONS.BACK' | translate }}
+        </button>
+      </div>
+      <div class="header-content">
+        <div class="patient-name text-center" *ngIf="displayPatientName || model.patientID">
+          <span class="patient-label">{{ 'TRANSACTIONS_FORM.PATIENT_LABEL_BILINGUAL' | translate }}</span>
+          <div class="patient-info">
+            {{ displayPatientName }}
+            <span class="file-num" *ngIf="model.patientID">#{{ model.patientID }}</span>
+          </div>
+        </div>
+        <h2>{{ 'TRANSACTIONS.TITLE' | translate }}</h2>
+        <p>{{ 'TRANSACTIONS.DESC' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+    <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+      <div class="form-row">
+        <div class="form-field grow" hidden>
+          <label>{{ 'TRANSACTIONS_FORM.PATIENT_ID' | translate }}</label>
+          <input name="patientID" [(ngModel)]="model.patientID" disabled class="form-control" />
+        </div>
+        <div class="form-field">
+          <label>{{ 'TRANSACTIONS_FORM.FROM_DATE' | translate }}</label>
+          <input type="date" name="fromDate" [(ngModel)]="model.fromDate" [max]="getTodayForInput()" class="form-control" />
+        </div>
+        <div class="form-field">
+          <label>{{ 'TRANSACTIONS_FORM.TO_DATE' | translate }}</label>
+          <input type="date" name="toDate" [(ngModel)]="model.toDate" [max]="getTodayForInput()" class="form-control" />
+        </div>
+        <div class="form-field form-actions">
+          <button type="submit" [disabled]="isLoading" class="submit-btn">
+            {{ 'TRANSACTIONS_FORM.SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="isLoading" class="loading-text">{{ 'TRANSACTIONS_FORM.LOADING' | translate }}</div>
+
+    <table class="invoice-table" *ngIf="items.length">
+      <thead>
+        <tr>
+          <th>{{ 'TRANSACTIONS.TABLE.TRANS_NUM' | translate }}</th>
+          <th>{{ 'TRANSACTIONS.TABLE.TRANS_DATE' | translate }}</th>
+          <th>{{ 'TRANSACTIONS.TABLE.PATIENT' | translate }}</th>
+          <th>{{ currentLang === 'ar' ? ('TRANSACTIONS.TABLE.DOCTOR_ARB' | translate) : ('TRANSACTIONS.TABLE.DOCTOR_ENG' | translate) }}</th>
+          <th>{{ currentLang === 'ar' ? ('TRANSACTIONS.TABLE.RESP_CENTER_ARB' | translate) : ('TRANSACTIONS.TABLE.RESP_CENTER' | translate) }}</th>
+          <th>{{ currentLang === 'ar' ? ('TRANSACTIONS.TABLE.PAYMETHOD_ARB' | translate) : ('TRANSACTIONS.TABLE.PAYMETHOD' | translate) }}</th>
+          <th>{{ 'TRANSACTIONS.TABLE.AMOUNT' | translate }}</th>
+          <th>{{ 'TRANSACTIONS.SEND_REPORT' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let it of items">
+          <td>{{ it.transNum }}</td>
+          <td>{{ it.transDate | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ currentLang === 'ar' ? (it.PatArbName || it.patEngName) : (it.patEngName || it.PatArbName) }}</td>
+          <td>{{ currentLang === 'ar' ? (it.doctorArbName || it.doctorEngName) : (it.doctorEngName || it.doctorArbName) }}</td>
+          <td>{{ currentLang === 'ar' ? (it.respCenterArbName || it.respCenterEngName) : (it.respCenterEngName || it.respCenterArbName) }}</td>
+          <td>{{ currentLang === 'ar' ? (it.paymethodArb || it.paymethodEng) : (it.paymethodEng || it.paymethodArb) }}</td>
+          <td>{{ it.amount }}</td>
+          <td>
+            <button class="send-btn" (click)="sendWebhookFor(it)" [disabled]="isLoading">{{ 'TRANSACTIONS.SEND_REPORT' | translate }}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!isLoading && items.length === 0" class="no-results">{{ 'TRANSACTIONS_FORM.NO_RESULTS' | translate }}</div>
+    </div>
+  </div>
+</div>

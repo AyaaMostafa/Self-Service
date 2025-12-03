@@ -8,10 +8,11 @@
         </button>
       </div>
       <div class="header-content">
-        <div class="patient-name text-center" *ngIf="patientName || model.patientId">
+        <div class="patient-name text-center" *ngIf="displayPatientName || model.patientId">
           <span class="patient-label">{{ 'PRESCRIPTIONS_FORM.PATIENT_LABEL_BILINGUAL' | translate }}</span>
           <div class="patient-info">
-            {{ patientName }}
+            {{ displayPatientName }}
+              <span class="file-num" *ngIf="model.patientId">#{{ model.patientId }}</span>
           </div>
         </div>
         <h2>{{ 'PRESCRIPTIONS.TITLE' | translate }}</h2>
@@ -51,8 +52,7 @@
           <th>{{ 'PRESCRIPTIONS.TABLE.REQUEST_NUM' | translate }}</th>
           <th>{{ 'PRESCRIPTIONS.TABLE.TRANS_DATE' | translate }}</th>
           <th>{{ 'PRESCRIPTIONS.TABLE.PATIENT' | translate }}</th>
-          <th>{{ 'PRESCRIPTIONS.TABLE.DOCTOR_ENG' | translate }}</th>
-          <th>{{ 'PRESCRIPTIONS.TABLE.DOCTOR_ARB' | translate }}</th>
+          <th>{{ currentLang === 'ar' ? ('PRESCRIPTIONS.TABLE.DOCTOR_ARB' | translate) : ('PRESCRIPTIONS.TABLE.DOCTOR_ENG' | translate) }}</th>
           <!-- <th>{{ 'PRESCRIPTIONS.TABLE.REPORT' | translate }}</th> -->
           <th>{{ 'PRESCRIPTIONS.SEND_REPORT' | translate }}</th>
         </tr>
@@ -62,8 +62,7 @@
           <td>{{ it.requestNum }}</td>
           <td>{{ it.transDate | date: 'yyyy-MM-dd' }}</td>
           <td>{{ it.patientName }}</td>
-          <td>{{ it.doctorEngName }}</td>
-          <td>{{ it.doctorArbName }}</td>
+          <td>{{ currentLang === 'ar' ? (it.doctorArbName || it.doctorEngName) : (it.doctorEngName || it.doctorArbName) }}</td>
           <!-- <td *ngIf="it.rptId">{{ it.rptId }}</td> -->
           <td>
             <button class="send-btn" (click)="sendWebhookFor(it)" [disabled]="isLoading">{{ 'PRESCRIPTIONS.SEND_REPORT' | translate }}</button>

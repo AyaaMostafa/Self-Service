@@ -21,6 +21,8 @@ export class PrescriptionsComponent implements OnInit {
   items: PrescriptionItem[] = [];
   currentLang = 'ar';
   patientName = '';
+  patientNameAR = '';
+  patientNameEN = '';
 
   model: PrescriptionsRequest = {
     patientId: '',
@@ -60,29 +62,21 @@ export class PrescriptionsComponent implements OnInit {
 
   private readStoredPatientInfo(): void {
     try {
-      // Use pId as primary patient identifier, with fallback to fileNum and doid
-      const pId = localStorage.getItem('pId') || '';
-      const fileNum = localStorage.getItem('fileNum') || '';
+      const id = localStorage.getItem('fileNum') || '';
       const doid = localStorage.getItem('doid') || '';
-      const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
-      
-      if (pId) {
-        this.model.patientId = pId;
-      } else if (fileNum) {
-        this.model.patientId = fileNum;
-      } else if (doid) {
-        this.model.patientId = doid;
-      }
-      
-      if (name) this.patientName = name;
-      
-      console.log('[PrescriptionsComponent] Patient info loaded:', {
-        patientId: this.model.patientId,
-        patientName: this.patientName
-      });
+      const nameAR = localStorage.getItem('userNameAR') || localStorage.getItem('patientName') || '';
+      const nameEN = localStorage.getItem('userNameEN') || localStorage.getItem('userName') || localStorage.getItem('patientName') || '';
+      if (id) this.model.patientId = doid || id;
+      this.patientNameAR = nameAR;
+      this.patientNameEN = nameEN;
+      this.patientName = this.patientNameAR || this.patientNameEN || '';
     } catch (e) {
       // ignore
     }
+  }
+
+  get displayPatientName(): string {
+    return this.currentLang === 'ar' ? (this.patientNameAR || this.patientNameEN || this.patientName) : (this.patientNameEN || this.patientNameAR || this.patientName);
   }
 
 

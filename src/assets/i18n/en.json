@@ -10,7 +10,7 @@
   "GUEST": "Guest"
 
   },
-  
+
 
   "LOGIN": {
     "TITLE": "Login",
@@ -102,6 +102,40 @@
     "SEND_REPORT": "Send Report",
     "SEND_SUCCESS": "Report sent successfully",
     "SEND_FAIL": "Failed to send report"
+  },
+  "TRANSACTIONS": {
+    "TITLE": "Transactions",
+    "DESC": "View all financial transactions",
+    "BACK": "Back",
+    "TABLE": {
+      "TRANS_NUM": "Transaction No.",
+      "TRANS_DATE": "Date",
+      "PATIENT": "Patient",
+      "DOCTOR_ENG": "Doctor (EN)",
+      "DOCTOR_ARB": "Doctor (AR)",
+      "RESP_CENTER": "Center",
+      "RESP_CENTER_ARB": "المركز (AR)",
+      "PAYMETHOD": "Payment Method",
+      "PAYMETHOD_ARB": "طريقة الدفع",
+      "AMOUNT": "Amount"
+    },
+    "SEND_REPORT": "Print",
+    "SEND_SUCCESS": "Report sent successfully",
+    "SEND_FAIL": "Failed to send report",
+    "FETCH_FAIL": "Failed to fetch transactions",
+    "NETWORK_ERROR": "Network or server error"
+  },
+  "TRANSACTIONS_FORM": {
+    "PATIENT_ID": "Patient ID",
+    "FROM_DATE": "From Date",
+    "TO_DATE": "To Date",
+    "SEARCH": "Search",
+    "LOADING": "Loading...",
+    "NO_RESULTS": "No results",
+    "PATIENT_LABEL_BILINGUAL": "Patient Name :",
+    "PATIENT_PLACEHOLDER": "Enter patient ID",
+    "INVALID_RANGE": "From Date must be less than or equal To Date",
+    "NO_FUTURE": "Dates cannot be in the future"
   },
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "Patient ID",
@@ -203,7 +237,7 @@
     "SUBTITLE": "Comprehensive Medical Services"
   },
   "FOOTER": {
-    "TITLE": "Rayman Medical Group",
+    "TITLE": "Remain Medical Group",
     "SUBTITLE": "We are committed to providing the best comprehensive medical services for your comfort and health.",
     "SCAN_CODE": "Scan the code to access our app easily",
     "COPYRIGHT": "© 2025 Rayman Medical Group - All Rights Reserved"

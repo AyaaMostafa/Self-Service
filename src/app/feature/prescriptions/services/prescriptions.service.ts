@@ -11,7 +11,7 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class PrescriptionsService {
   private readonly API_URL = environment.PHARMACY_API_URL;
-  private readonly AUTH_HEADER = environment.PHARMACY_API_AUTH || '';
+  private readonly AUTH_HEADER = environment.API_AUTH || '';
 
   constructor(private http: HttpClient, private auth: AuthService) { }
 

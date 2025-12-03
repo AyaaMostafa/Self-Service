@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { InvoicesComponent } from './components/pages/invoices/invoices.component';
 import { RegisterPatientComponent } from './components/pages/register-patient/register-patient.component';
 import { MedicalReportsComponent } from './components/pages/medical-reports/medical-reports.component';
 import { AppointmentSummaryComponent } from './components/appointment-summary/appointment-summary.component';
@@ -13,7 +12,6 @@ export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'registerpatient', component: RegisterPatientComponent },
-  { path: 'invoices', component: InvoicesComponent },
    { path: 'medicalreports', component: ReportsCategoryComponent },
   { path: 'medicalreports/lab', component: LabReportsComponent },
   { path: 'medicalreports/radiology', component: RadiologyReportsComponent },
@@ -30,6 +28,10 @@ export const routes: Routes = [
   {
     path: 'Prescriptions',
     loadChildren: () => import('./feature/prescriptions/prescriptions.module').then(m => m.PrescriptionsModule)
+  },
+  {
+    path: 'Transactions',
+    loadChildren: () => import('./feature/transactions/transactions.module').then(m => m.TransactionsModule)
   },
     {
     path: 'Specialties',
