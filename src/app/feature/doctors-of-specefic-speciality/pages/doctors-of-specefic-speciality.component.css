@@ -55,9 +55,9 @@ html[dir="ltr"] .specialities-header,
 
 .specialities-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  padding: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 28px;
   background: #ffffff;
   border-radius: 0 0 12px 12px;
   box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
@@ -86,14 +86,14 @@ html[dir="ltr"] .specialities-header,
 .specialty-card {
   background: #ffffff;
   border: 1px solid #dce2f0;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(34, 53, 103, 0.08);
+  box-shadow: 0 4px 12px rgba(34, 53, 103, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 320px;
+  min-height: 380px;
 }
 
 .specialty-card:hover {
@@ -125,7 +125,7 @@ html[dir="ltr"] .specialities-header,
 /* Media area styles */
 .card-media {
   width: 100%;
-  height: 160px;
+  height: 220px;
   overflow: hidden;
   background: #f2f4f8;
   display: block;
@@ -143,8 +143,8 @@ html[dir="ltr"] .specialities-header,
 .specialty-card .card-title {
   color: #223567;
   margin: 0 0 6px 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 800;
   word-break: break-word;
 }
 
@@ -178,14 +178,14 @@ html[dir="ltr"] .specialities-header,
   background: linear-gradient(135deg, #223567 0%, #594a9e 100%);
   color: #ffffff;
   border: none;
-  border-radius: 6px;
-  padding: 8px 14px;
+  border-radius: 8px;
+  padding: 10px 16px;
   cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   transition: all 0.3s ease;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .btn-book-now:hover {
