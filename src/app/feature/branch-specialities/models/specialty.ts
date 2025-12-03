@@ -5,6 +5,7 @@ export interface Specialty {
   code: string;
   engName: string;
   arbName: string;
+  imageUrl: string;
   isVideoSession: boolean;
   branchIds: number[];
   doctors: Doctor[];

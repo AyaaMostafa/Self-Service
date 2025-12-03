@@ -13,16 +13,17 @@
   <div class="specialities-container" *ngIf="!loading && specialities.length">
     <a class="card-link" *ngFor="let s of specialities" [routerLink]="['/Specialties', s.id]">
       <div class="specialty-card">
-        <div class="card-header">{{ currentLanguage === 'ar' ? s.arbName : s.engName }}</div>
+        <!-- Image area -->
+        <div class="card-image" *ngIf="s.imageUrl; else noImage">
+          <img [src]="s.imageUrl" [alt]="currentLanguage === 'ar' ? s.arbName : s.engName" />
+        </div>
+        <ng-template #noImage>
+          <div class="card-image placeholder"></div>
+        </ng-template>
+
+        <!-- Title area -->
         <div class="card-body">
           <h5 class="card-title">{{ currentLanguage === 'ar' ? s.arbName : s.engName }}</h5>
-          <p class="card-text mb-1">
-            <strong translate>Code:</strong> {{ s.code }}
-          </p>
-          <p class="card-text" *ngIf="s.isVideoSession">
-            <strong translate>Video Session:</strong>
-            {{ currentLanguage === 'ar' ? (s.isVideoSession ? 'نعم' : 'لا') : (s.isVideoSession ? 'Yes' : 'No') }}
-          </p>
         </div>
       </div>
     </a>
