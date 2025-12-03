@@ -60,26 +60,11 @@ export class PrescriptionsComponent implements OnInit {
 
   private readStoredPatientInfo(): void {
     try {
-      // Use pId as primary patient identifier, with fallback to fileNum and doid
-      const pId = localStorage.getItem('pId') || '';
-      const fileNum = localStorage.getItem('fileNum') || '';
+      const id = localStorage.getItem('fileNum') || '';
       const doid = localStorage.getItem('doid') || '';
       const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
-      
-      if (pId) {
-        this.model.patientId = pId;
-      } else if (fileNum) {
-        this.model.patientId = fileNum;
-      } else if (doid) {
-        this.model.patientId = doid;
-      }
-      
+      if (id) this.model.patientId = doid || id;
       if (name) this.patientName = name;
-      
-      console.log('[PrescriptionsComponent] Patient info loaded:', {
-        patientId: this.model.patientId,
-        patientName: this.patientName
-      });
     } catch (e) {
       // ignore
     }
