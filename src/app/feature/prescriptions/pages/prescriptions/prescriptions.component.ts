@@ -21,6 +21,8 @@ export class PrescriptionsComponent implements OnInit {
   items: PrescriptionItem[] = [];
   currentLang = 'ar';
   patientName = '';
+  patientNameAR = '';
+  patientNameEN = '';
 
   model: PrescriptionsRequest = {
     patientId: '',
@@ -62,12 +64,19 @@ export class PrescriptionsComponent implements OnInit {
     try {
       const id = localStorage.getItem('fileNum') || '';
       const doid = localStorage.getItem('doid') || '';
-      const name = localStorage.getItem('userNameAR') || localStorage.getItem('userName') || localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
+      const nameAR = localStorage.getItem('userNameAR') || localStorage.getItem('patientName') || '';
+      const nameEN = localStorage.getItem('userNameEN') || localStorage.getItem('userName') || localStorage.getItem('patientName') || '';
       if (id) this.model.patientId = doid || id;
-      if (name) this.patientName = name;
+      this.patientNameAR = nameAR;
+      this.patientNameEN = nameEN;
+      this.patientName = this.patientNameAR || this.patientNameEN || '';
     } catch (e) {
       // ignore
     }
+  }
+
+  get displayPatientName(): string {
+    return this.currentLang === 'ar' ? (this.patientNameAR || this.patientNameEN || this.patientName) : (this.patientNameEN || this.patientNameAR || this.patientName);
   }
 
 
