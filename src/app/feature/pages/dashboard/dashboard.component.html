@@ -17,15 +17,15 @@
       <h3>{{ 'HOME.SICK_LEAVE.TITLE' | translate }}</h3>
       <p>{{ 'HOME.SICK_LEAVE.DESC' | translate }}</p>
     </div>
+    <div class="service-card" (click)="goToTransactions()">
+      <i class="bi bi-list-check icon icon-transactions" aria-hidden="true"></i>
+      <h3>{{ 'TRANSACTIONS.TITLE' | translate }}</h3>
+      <p>{{ 'TRANSACTIONS.DESC' | translate }}</p>
+    </div>
     <div class="service-card" (click)="goToMedicalReports()">
       <i class="bi bi-file-medical icon icon-reports" aria-hidden="true"></i>
       <h3>{{ 'HOME.REPORTS.TITLE' | translate }}</h3>
       <p>{{ 'HOME.REPORTS.DESC' | translate }}</p>
-    </div>
-    <div class="service-card" (click)="goToInvoices()">
-      <i class="bi bi-credit-card-2-front icon icon-invoices" aria-hidden="true"></i>
-      <h3>{{ 'HOME.INVOICES.TITLE' | translate }}</h3>
-      <p>{{ 'HOME.INVOICES.DESC' | translate }}</p>
     </div>
     <div class="service-card" (click)="goToPrescriptions()">
       <i class="bi bi-prescription icon icon-prescriptions" aria-hidden="true"></i>

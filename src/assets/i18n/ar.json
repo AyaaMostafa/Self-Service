@@ -97,6 +97,40 @@
     "SEND_SUCCESS": "تم إرسال التقرير بنجاح",
     "SEND_FAIL": "فشل إرسال التقرير"
   },
+  "TRANSACTIONS": {
+    "TITLE": "المعاملات",
+    "DESC": "عرض جميع المعاملات المالية",
+    "BACK": "رجوع",
+    "TABLE": {
+      "TRANS_NUM": "رقم المعاملة",
+      "TRANS_DATE": "التاريخ",
+      "PATIENT": "المريض",
+      "DOCTOR_ENG": "الطبيب (إنجليزي)",
+      "DOCTOR_ARB": "الطبيب (عربي)",
+      "RESP_CENTER": "المركز",
+      "RESP_CENTER_ARB": "المركز (عربي)",
+      "PAYMETHOD": "طريقة الدفع",
+      "PAYMETHOD_ARB": "طريقة الدفع (AR)",
+      "AMOUNT": "المبلغ"
+    },
+    "SEND_REPORT": "طباعه",
+    "SEND_SUCCESS": "تم إرسال التقرير بنجاح",
+    "SEND_FAIL": "فشل إرسال التقرير",
+    "FETCH_FAIL": "فشل جلب المعاملات",
+    "NETWORK_ERROR": "خطأ في الشبكة أو الخادم"
+  },
+  "TRANSACTIONS_FORM": {
+    "PATIENT_ID": "رقم المريض",
+    "FROM_DATE": "من تاريخ",
+    "TO_DATE": "إلى تاريخ",
+    "SEARCH": "بحث",
+    "LOADING": "جارٍ التحميل...",
+    "NO_RESULTS": "لا توجد نتائج",
+    "PATIENT_LABEL_BILINGUAL": " اسم المريض:",
+    "PATIENT_PLACEHOLDER": "أدخل رقم المريض",
+    "INVALID_RANGE": "يجب أن يكون تاريخ البداية أقل من أو يساوي تاريخ النهاية",
+    "NO_FUTURE": "التواريخ لا يمكن أن تكون في المستقبل"
+  },
   "PRESCRIPTIONS_FORM": {
     "PATIENT_ID": "رقم المريض",
     "FROM_DATE": "من تاريخ",

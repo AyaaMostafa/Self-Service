@@ -40,7 +40,7 @@ export class MedicalApprovalsComponent implements OnInit {
 
   loadApprovals(): void {
     // Get patient ID from localStorage (using identityNo as patientId)
-    const patientId = localStorage.getItem('identityNo') || '';
+    const patientId = localStorage.getItem('doid') || '';
     
     if (!patientId) {
       this.errorMessage = this.translationService.translate('MEDICAL_APPROVALS_PAGE.NO_FILE_NUM');
@@ -53,12 +53,10 @@ export class MedicalApprovalsComponent implements OnInit {
 
     this.approvalsService.getPatientApprovals(patientId).subscribe({
       next: (response) => {
-        console.log('✅ Approvals loaded:', response);
         this.approvals = response.data || [];
         this.isLoading = false;
       },
       error: (error) => {
-        console.error('❌ Error loading approvals:', error);
         this.errorMessage = error;
         this.isLoading = false;
       }

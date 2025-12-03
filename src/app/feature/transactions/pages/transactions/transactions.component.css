@@ -1,0 +1,96 @@
+.prescriptions-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f8f9fa;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.prescriptions-page[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.prescriptions-page[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+.file-num {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-inline-start: 8px;
+}
+.invoice-container {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 8px 24px rgba(34, 53, 103, 0.1);
+  font-family: "Cairo", sans-serif;
+  border: 1px solid #dce2f0;
+}
+
+.header {
+  padding: 2rem;
+  background: linear-gradient(135deg, #223567 0%, #33447a 100%);
+  color: #ffffff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  text-align: left;
+}
+
+.header h2 {
+  color: #fff;
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.header p { margin: 0; opacity: 0.95; }
+
+.header-content { display: flex; flex-direction: column; align-items: flex-start; }
+.header-top { display: flex; align-items: center; justify-content: flex-start; }
+.back-btn { background: rgba(255, 255, 255, 0.2); border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; color: #ffffff; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+.patient-name { font-size: 18px; color: #fff; margin: 10px 0; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.card-body { padding: 2rem; }
+.invoice-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.invoice-table th, .invoice-table td { text-align: center; padding: 12px 10px; border-bottom: 1px solid #dce2f0; font-size: 14px; }
+.form-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+.form-field { display: flex; flex-direction: column; flex: 1 1 100%; }
+
+/* ensure inputs expand to fill their form-field container */
+.form-field input,
+.form-field select,
+.form-field textarea,
+.form-field .form-control {
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-field input[type="date"] { padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; }
+.form-actions { display: flex; gap: 8px; align-items: center; }
+.submit-btn, .send-btn { background: linear-gradient(135deg, #223567 0%, #33447a 100%); color: #ffffff; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.3s ease; }
+.submit-btn:hover, .send-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(34, 53, 103, 0.3); }
+.loading-text, .no-results { text-align: center; padding: 50px 20px; color: #666; font-size: 15px; }
+
+@media (max-width: 768px) {
+  .invoice-container { padding: 20px; }
+  .header h2 { font-size: 22px; }
+  .invoice-table th, .invoice-table td { font-size: 13px; padding: 8px 6px; }
+}
+
+/* Desktop: place the three form fields (from, to, actions) in one row */
+@media (min-width: 769px) {
+  .form-row { display: flex; gap: 12px; align-items: flex-end; }
+  .form-row .form-field { flex: 1 1 calc((100% - 24px) / 3); min-width: 0; }
+  .form-row .form-field.form-actions { flex: 0 0 160px; display: flex; align-items: center; justify-content: flex-start; }
+  .form-row .form-field.form-actions .submit-btn { width: 100%; }
+}

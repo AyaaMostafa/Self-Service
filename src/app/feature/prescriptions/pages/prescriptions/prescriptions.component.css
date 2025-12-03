@@ -233,6 +233,16 @@ html[dir="ltr"] .header .patient-name.text-center,
 .form-field {
   display: flex;
   flex-direction: column;
+  flex: 1 1 100%; /* allow each form-field to grow and occupy full row */
+}
+
+/* ensure inputs expand to fill their form-field container */
+.form-field input,
+.form-field select,
+.form-field textarea,
+.form-field .form-control {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .input-with-badge { position: relative; }
@@ -319,4 +329,12 @@ html[dir="ltr"] .header .patient-name.text-center,
     font-size: 13px;
     padding: 8px 6px;
   }
+}
+
+/* Desktop: place the three form fields (from, to, actions) in one row */
+@media (min-width: 769px) {
+  .form-row { display: flex; gap: 12px; align-items: flex-end; }
+  .form-row .form-field { flex: 1 1 calc((100% - 24px) / 3); min-width: 0; }
+  .form-row .form-field.form-actions { flex: 0 0 160px; display: flex; align-items: center; justify-content: flex-start; }
+  .form-row .form-field.form-actions .submit-btn { width: 100%; }
 }
