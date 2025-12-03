@@ -20,54 +20,61 @@
 
     <div class="card-body">
 
-      <form #f="ngForm" (ngSubmit)="onDateRangeChange()">
+      <div *ngIf="showDebug" class="debug-ids" style="margin-bottom:12px; padding:8px; border-radius:8px; background:#f3f4f6; font-size:0.95rem;">
+        <strong>Debug IDs:</strong>
+        <div>pId: <code>{{ pIdLocal || '-' }}</code></div>
+        <div>fileNum: <code>{{ fileNumLocal || '-' }}</code></div>
+        <div>doid: <code>{{ doidLocal || '-' }}</code></div>
+        <div>usedPatientId (API used): <code>{{ apiUsedPatientId || '-' }}</code></div>
+        <div style="margin-top:6px">apiReturnedIds:</div>
+        <ul style="margin:6px 0 0 12px; padding:0; list-style: disc;">
+          <li *ngFor="let id of apiReturnedIds"><code>{{ id }}</code></li>
+        </ul>
+      </div>
+
+
+      <form #f="ngForm">
         <div class="form-row">
           <div class="form-field">
             <label>{{ 'REPORTS.FROM' | translate }}</label>
-            <input type="date" name="fromDate" class="form-control simple-date-input" [(ngModel)]="fromDate" (change)="onDateRangeChange()" />
+            <input type="date" name="fromDate" class="form-control simple-date-input" [(ngModel)]="fromDate" (change)="onDateRangeChange('from')" [max]="getTodayForInput()" />
           </div>
           <div class="form-field">
             <label>{{ 'REPORTS.TO' | translate }}</label>
-            <input type="date" name="toDate" class="form-control simple-date-input" [(ngModel)]="toDate" (change)="onDateRangeChange()" />
+            <input type="date" name="toDate" class="form-control simple-date-input" [(ngModel)]="toDate" (change)="onDateRangeChange('to')" [max]="getTodayForInput()" />
           </div>
-          <!-- Search button intentionally removed to keep layout minimal -->
           <div class="form-field">
             <button type="button" class="btn-today-small" (click)="loadToday()">{{ 'REPORTS.TODAY' | translate }}</button>
           </div>
         </div>
       </form>
 
-      <!-- Error message -->
-      <div *ngIf="errorMessage && !isLoading" class="alert alert-warning">
-        <i class="fas fa-exclamation-triangle"></i>
-        {{ errorMessage }}
-        <button class="btn btn-secondary" (click)="retryLoad()" style="margin-top: 0.5rem;">
-          {{ 'REPORTS.RETRY' | translate }}
-        </button>
-      </div>
+<app-loading-spinner
+  [isLoading]="isLoading"
+  [message]="'REPORTS.LOADING_LABS' | translate"
+  size="large">
+</app-loading-spinner>
 
-      <app-loading-spinner [isLoading]="isLoading" message="جاري تحميل التحاليل المخبرية..." size="large"></app-loading-spinner>
-
-      <table class="reports-table" *ngIf="reports.length > 0 && !isLoading && !errorMessage">
+      <table class="reports-table" *ngIf="reports.length > 0 && !isLoading">
         <thead>
           <tr>
-            <th>نوع التحليل</th>
-            <th>التاريخ</th>
-            <th>الطبيب</th>
-            <th>المبلغ</th>
-            <th>تحميل</th>
-          </tr>
+      <th>{{ 'REPORTS.TABLE.TYPE' | translate }}</th>
+      <th>{{ 'REPORTS.TABLE.DATE' | translate }}</th>
+      <th>{{ 'REPORTS.TABLE.DOCTOR' | translate }}</th>
+      <th>{{ 'REPORTS.TABLE.DOWNLOAD' | translate }}</th>
+    </tr>
         </thead>
         <tbody>
           <tr *ngFor="let r of reports">
             <td>
               {{ currentLang === 'ar' ? (r.transDtl?.[0]?.serviceArbName || 'تحليل مخبري') : (r.transDtl?.[0]?.serviceEngName || 'Lab Test') }}
             </td>
-            <td>{{ r.transDate?.split('T')[0] | date:'dd MMMM yyyy' }}</td>
-            <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
-            <td>{{ r.amount }} {{ r.paymethodArb }}</td>
             <td>
-              <button class="btn-download" (click)="downloadReport(r)" title="تحميل التقرير">
+              <span *ngIf="r.transDate">{{ r.transDate | date:'dd MMMM yyyy' }}</span>
+            </td>
+            <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
+            <td>
+              <button class="btn-download" (click)="downloadReport(r)">
                 <i class="fas fa-download"></i>
               </button>
             </td>
@@ -75,10 +82,9 @@
         </tbody>
       </table>
 
-      <div class="empty-state" *ngIf="reports.length === 0 && !isLoading && !errorMessage">
+      <div class="empty-state" *ngIf="reports.length === 0 && !isLoading">
         <i class="fas fa-file-medical"></i>
-        <p>لا توجد تحاليل في هذا النطاق الزمني</p>
-        <small>يرجى اختيار نطاق تاريخي آخر</small>
+<p>{{ 'REPORTS.NO_REPORTS' | translate }}</p>
       </div>
 
     </div>

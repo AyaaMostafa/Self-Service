@@ -1,3 +1,10 @@
 <app-navbar></app-navbar>
 <router-outlet></router-outlet>
 <app-footer></app-footer>
+
+<app-session-renew-modal
+	*ngIf="authService.showRenewModal$ | async"
+	[identityNo]="authService.getCurrentUser().identityNo"
+	[phone]="formatPhone(authService.getCurrentUser().phone)"
+	(logout)="authService.logout()">
+</app-session-renew-modal>

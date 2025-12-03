@@ -7,27 +7,27 @@
     <ng-container *ngIf="!otpSent">
       <div class="input-group">
         <label class="input-label">{{ 'LOGIN.ID_OR_FILE' | translate }}</label>
-        <input type="text" class="input-field" [(ngModel)]="nationalId" maxlength="14" required autofocus  />
+        <input type="text" class="input-field" [(ngModel)]="nationalId" maxlength="10" required autofocus  />
       </div>
 
       <div class="input-group">
         <label class="input-label">{{ 'LOGIN.MOBILE' | translate }}</label>
-        <input type="text" class="input-field" [(ngModel)]="phone" (input)="onPhoneInput()" maxlength="14" required   />
+        <input type="text" class="input-field" [(ngModel)]="phone" (input)="onPhoneInput()" maxlength="10" required   />
       </div>
 
       <button class="login-btn" (click)="sendOtp()" [disabled]="!step1Valid || loading">
         <span *ngIf="loading">جاري الإرسال...</span>
-        <span *ngIf="!loading">{{ 'SEND_OTP' | translate }}</span>
+  <span *ngIf="!loading">{{ 'LOGIN.SEND_OTP' | translate }}</span>
       </button>
     </ng-container>
 
     <ng-container *ngIf="otpSent">
       <p class="phone-hint">
-        تم إرسال الكود إلى <strong>{{ phone }}</strong>
+        {{ 'LOGIN.OTP_SENT_TO' | translate:{ phone: phone } }}
       </p>
 
       <div class="input-group">
-        <label class="input-label">أدخل رمز التحقق (6 أرقام)</label>
+        <label class="input-label">{{ 'LOGIN.ENTER_OTP_LABEL' | translate }}</label>
         <input
           type="text"
           class="input-field text-center"

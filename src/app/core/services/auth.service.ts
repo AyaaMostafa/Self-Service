@@ -31,7 +31,6 @@ export class AuthService {
     const token = this.accessToken;
 
     if (token) {
-      console.log('[AuthService] Session restored from localStorage');
       this._isLoggedIn$.next(true);
       this.startSessionTimer();
     } else {
@@ -48,11 +47,31 @@ export class AuthService {
     const body = { identityNo: identityNo.trim(), telephone: telephone.trim() };
     const endpoint = this.config.getAuthEndpoint('loginWeb');
 
-    console.debug('[AuthService] requestOtp ->', { endpoint, body });
+    // minimal logging: OTP printing handled separately by printOtpIfExists
 
     return this.http.post<any>(endpoint, body).pipe(
       timeout(20000),
-      tap(res => this.printOtpIfExists(res)),
+      tap(res => {
+        this.printOtpIfExists(res);
+        // try to persist the OTP (if present) so session-renew flow can validate against it
+        const otp =
+          res?.data?.data?.otP_Ref ||
+          res?.data?.otP_Ref ||
+          res?.otP_Ref ||
+          res?.data?.data?.OTP ||
+          res?.otp ||
+          res?.OTP ||
+          res?.data?.otpRef ||
+          null;
+
+        if (otp) {
+          try {
+            localStorage.setItem('loginOtp', String(otp));
+          } catch (e) {
+            // ignore storage failures
+          }
+        }
+      }),
       catchError(err => {
         const serverMsg =
           err?.error?.messageEn ||
@@ -80,10 +99,13 @@ export class AuthService {
     return this.http.post<any>(this.config.getAuthEndpoint('VerifyOtpWeb'), body).pipe(
       timeout(20000),
       tap((res: any) => {
-        const responseData = res?.data?.data;
+        // Log raw response to help diagnose where refreshToken lives
+        // verifyOtp response logged only in dev by printOtpIfExists; avoid extra console noise
+
+        const responseData = res?.data?.data || res?.data || res;
 
         if (!responseData) {
-          console.error('بيانات الرد غير موجودة');
+          console.error('[AuthService] verifyOtp: response data not found');
           return;
         }
 
@@ -91,7 +113,7 @@ export class AuthService {
         this._isLoggedIn$.next(true);
         this.startSessionTimer();
 
-        console.log('[AuthService] User logged in successfully');
+        // user logged in
       }),
       catchError(err => {
         const message = err?.error?.messageEn || err?.error?.messageAr || 'الكود غير صحيح';
@@ -102,17 +124,22 @@ export class AuthService {
 
   // SAVE LOGIN DATA
   private saveLoginData(data: any): void {
-    const token = data?.token;
-    const patient = data?.patient || {};
+    // Try multiple possible locations/names for token and refresh token
+    const token = data?.token || data?.accessToken || data?.access_token || data?.data?.token || data?.data?.accessToken || data?.data?.access_token;
+    const refresh = data?.refreshToken || data?.refresh_token || data?.data?.refreshToken || data?.data?.refresh_token || data?.refreshTokenValue || '';
+    const patient = data?.patient || data?.patientObj || data?.data?.patient || {};
 
     if (!token) {
-      console.error('لم يتم العثور على التوكن في الـ API');
+      console.error('[AuthService] saveLoginData: access token not found in response', data);
       return;
     }
 
+    const pId = patient.pId || patient.doid || patient.fileNum || '';
+
     localStorage.setItem('accessToken', token);
-    localStorage.setItem('refreshToken', data?.refreshToken || '');
+    localStorage.setItem('refreshToken', refresh || '');
     localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('pId', pId.toString());
     localStorage.setItem('identityNo', patient.identityNo || '');
     localStorage.setItem('doid', patient.doid || '');
     localStorage.setItem('phone', patient.telephone || '');
@@ -120,6 +147,8 @@ export class AuthService {
     localStorage.setItem('userNameAR', patient.nameAR || 'المستخدم');
     localStorage.setItem('userNameEN', patient.nameEN || 'User');
     localStorage.setItem('patientName', patient.nameAR || patient.nameEN || 'المستخدم');
+
+    // login data saved (silent)
   }
 
   // RENEW SESSION
@@ -130,10 +159,12 @@ export class AuthService {
       next: (res) => {
         const newToken = res?.data?.token;
         if (newToken) {
-          localStorage.setItem('accessToken', newToken);
+          this.applyRenewedToken(newToken);
           console.log('[AuthService] Token renewed successfully');
+        } else {
+          // even if no token returned, restart timer conservatively
+          this.startSessionTimer();
         }
-        this.startSessionTimer();
       },
       error: () => {
         console.error('[AuthService] Session renewal failed');
@@ -142,18 +173,89 @@ export class AuthService {
     });
   }
 
+  // Apply a newly issued token to keep the app logged-in and restart timers
+  applyRenewedToken(newToken: string | null | undefined): void {
+    if (newToken) {
+      localStorage.setItem('accessToken', String(newToken));
+    }
+    localStorage.setItem('isLoggedIn', 'true');
+    try {
+      this._isLoggedIn$.next(true);
+    } catch (e) {
+      // ignore
+    }
+    this.startSessionTimer();
+  }
+
+  showRenewModal(): void {
+    this.showRenewModalSubject.next(true);
+  }
+
+  hideRenewModal(): void {
+    this.showRenewModalSubject.next(false);
+  }
+
   renewSession(): Observable<any> {
-    return this.http.post<any>(this.config.getAuthEndpoint('AutoRenew'), {}).pipe(
-      timeout(10000),
-      catchError(err => {
-        this.logout();
-        return throwError(() => err);
-      })
-    );
+    const refreshToken = localStorage.getItem('refreshToken') || '';
+    const identityNo = localStorage.getItem('identityNo') || '';
+    const endpoint = this.config.getAuthEndpoint('AutoRenew');
+    // Silent renewSession: we try multiple strategies internally; avoid noisy logs
+
+    const accessToken = this.accessToken || '';
+    const loginOtp = localStorage.getItem('loginOtp') || '';
+
+    const attempt = (body: any, headers?: Record<string, string>) => {
+      const options: any = {};
+      if (headers) options.headers = headers;
+      return this.http.post<any>(endpoint, body, options).pipe(timeout(10000));
+    };
+
+    // Try several strategies because this API apparently does not use refresh tokens:
+    // 1) Send empty body with current Authorization header (server may accept expired token for renew)
+    // 2) Send body containing loginOtp under common keys (otP_Ref, otpRef, otp)
+    // 3) Send identityNo in body
+    // 4) Send empty body without auth
+
+    const strategies: Array<() => any> = [];
+
+    if (accessToken) {
+      strategies.push(() => attempt({}, { Authorization: `Bearer ${accessToken}` }));
+    }
+
+    if (loginOtp) {
+      strategies.push(() => attempt({ otP_Ref: loginOtp }));
+      strategies.push(() => attempt({ otpRef: loginOtp }));
+      strategies.push(() => attempt({ otp: loginOtp }));
+    }
+
+    if (identityNo) {
+      strategies.push(() => attempt({ identityNo }));
+    }
+
+    // final attempt: empty body without auth
+    strategies.push(() => attempt({}));
+
+    // run strategies sequentially until one succeeds
+    const runSequential = (i: number): Observable<any> => {
+      if (i >= strategies.length) return throwError(() => new Error('All AutoRenew attempts failed'));
+      try {
+        return strategies[i]().pipe(
+          catchError(err => {
+            // strategy ${i} failed (silent)
+            // if 401 try next strategy
+            return runSequential(i + 1);
+          })
+        );
+      } catch (e) {
+        return runSequential(i + 1);
+      }
+    };
+
+    return runSequential(0);
   }
 
 
-  // SESSION TIMER
+  //  TIMER
   private startSessionTimer(): void {
     if (this.sessionTimer) clearTimeout(this.sessionTimer);
 
@@ -182,10 +284,14 @@ export class AuthService {
   // CURRENT USER
   getCurrentUser() {
     return {
+      pId: localStorage.getItem('pId') || '',
       identityNo: localStorage.getItem('identityNo') || '',
       phone: localStorage.getItem('phone') || '',
       name: localStorage.getItem('patientName') || '',
-      fileNum: localStorage.getItem('fileNum') || ''
+      nameAR: localStorage.getItem('userNameAR') || localStorage.getItem('patientName') || '',
+      nameEN: localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '',
+      fileNum: localStorage.getItem('fileNum') || '',
+      doid: localStorage.getItem('doid') || ''
     };
   }
 

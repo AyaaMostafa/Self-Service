@@ -1,9 +1,10 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { catchError, map, timeout } from 'rxjs/operators';
+import { Observable, of, from } from 'rxjs';
+import { catchError, map, timeout, concatMap, filter, take, defaultIfEmpty, switchMap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
+import { TransactionRequest, TransactionResponse } from '../model/transaction.model';
 
 export interface ReportsCategory {
   id: string;
@@ -18,14 +19,6 @@ export interface ReportsCategory {
   providedIn: 'root'
 })
 export class ReportsService {
-
-  private apiUrl = 'https://patientgateapi.rsys.life:551/api/Transactions/GetSpecificTrans';
-
-  private headers = new HttpHeaders({
-    'Connection-Type': 'mobile',
-    'Content-Type': 'application/json',
-    'Authorization': environment.REPORTS_API_AUTH
-  });
 
   constructor(private http: HttpClient) { }
 
@@ -52,68 +45,65 @@ export class ReportsService {
   }
 
   getReports(type: 'L' | 'R', fromDate: string, toDate: string): Observable<any> {
-    const patientID = localStorage.getItem('fileNum') || localStorage.getItem('patientId') || '47057';
+    const pId = localStorage.getItem('pId') || '';
+    const doid = localStorage.getItem('doid') || '';
+    const fileNum = localStorage.getItem('fileNum') || '';
 
-    const body = {
-      patientID,
-      fromDate,
-      toDate,
-      respCenterType: type
-    };
+    const rawCandidates = [doid, fileNum, pId];
+    const candidates = Array.from(new Set(rawCandidates.filter(v => v && String(v).toLowerCase() !== '0' && String(v).toLowerCase() !== 'null')));
+    if (candidates.length === 0) {
+      console.warn('[ReportsService] No patient ID found in localStorage');
+      return of({ code: 204, data: [], dataCount: 0, isDemo: false });
+    }
 
-    console.log('[ReportsService] getReports called:', { type, fromDate, toDate, patientID });
-    console.log('[ReportsService] Calling API:', this.apiUrl);
+    const headers = new HttpHeaders({
+      'Connection-Type': 'mobile',
+      'Content-Type': 'application/json',
+      'Authorization': environment.REPORTS_API_AUTH
+    });
 
-    return this.http.post<any>(this.apiUrl, body, { headers: this.headers }).pipe(
+    // Use only the first valid candidate to avoid multiple API calls. This keeps the request single-shot.
+    const patientID = candidates[0];
+    const body: TransactionRequest = { patientID, fromDate, toDate, respCenterType: type };
+
+    return this.http.post<TransactionResponse>(environment.REPORTS_API_URL, body, { headers }).pipe(
       timeout(15000),
+      catchError(err => {
+        console.warn('[ReportsService] API call failed for patientID', patientID, err);
+        return of({ code: 500, data: [] } as TransactionResponse);
+      }),
       map(response => {
-        console.log('[ReportsService] API response received:', response);
+        const realData = Array.isArray(response.data) ? response.data : [];
+        const filteredData = realData.filter((item: any) => {
+          if (type === 'L') return /lab|laboratory|المعمل|المختبر/i.test(item.respCenterEngName || item.respCenterArbName || '');
+          if (type === 'R') return /rad|radiology|الأشعة/i.test(item.respCenterEngName || item.respCenterArbName || '');
+          return false;
+        });
 
-        if (response && (response.code === 200 || response.code === 204)) {
-          const realData = Array.isArray(response.data) ? response.data : [];
-
-          console.log(`[ReportsService] Received ${realData.length} records for type \"${type}\"`);
-
-          return {
-            code: response.code,
-            data: realData,
-            dataCount: realData.length,
-            isDemo: false
-          };
-        }
-
-        console.warn('[ReportsService] No data received, code:', response?.code);
-        return {
-          code: response?.code || 204,
-          data: [],
-          dataCount: 0,
-          isDemo: false
-        };
+        return { code: response.code, data: filteredData, dataCount: filteredData.length, isDemo: false, patientID };
       }),
       catchError(error => {
         console.error('[ReportsService] Error fetching reports:', error);
-        return of({
-          code: 500,
-          data: [],
-          dataCount: 0,
-          isDemo: false,
-          error: error.message || 'Failed to fetch reports'
-        });
+        return of({ code: 500, data: [], dataCount: 0, isDemo: false, error: error.message || 'Failed to fetch reports' });
       })
     );
   }
 
   sendReportToWhatsApp(report: any): Observable<any> {
+    const pId = parseInt(localStorage.getItem('pId') || '0', 10);
+    const fileNum = parseInt(localStorage.getItem('fileNum') || '0', 10);
+    const patFileNum = pId > 0 ? pId : fileNum;
+
     const payload = {
       thID: report.thID || 0,
       transNum: report.transNum || 0,
       doctorId: report.doctorId || 0,
       doctorEngName: report.doctorEngName || report.doctorArbName || "Unknown Doctor",
-      patFileNum: parseInt(localStorage.getItem('fileNum') || '47057', 10),
-      respCenterEngName: report.respCenterEngName || 'Laboratory',
+      patFileNum: patFileNum,
+      respCenterEngName: report.respCenterEngName || (report.respCenterType === 'L' ? 'Laboratory' : 'Radiology'),
       transDate: report.transDate || new Date().toISOString(),
-      report_spName: report.report_spName || 'sp_NTLabCustomForms',
-      rptId: report.rptId || 'LabFormsPrinting'
+      report_spName: report.report_spName || '',
+      rptId: report.rptId || ''
     };
 
     return this.http.post(environment.WHATSAPP_WEBHOOK, payload).pipe(

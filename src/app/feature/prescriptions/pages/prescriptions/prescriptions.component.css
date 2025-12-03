@@ -305,30 +305,6 @@ html[dir="ltr"] .header .patient-name.text-center,
   font-size: 15px;
 }
 
-.toast {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  padding: 14px 24px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  z-index: 9999;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-  animation: toast-fade 3s forwards;
-  text-align: center;
-}
-
-.toast-success { background: #4caf50; }
-.toast-warning { background: #ff9800; }
-
-@keyframes toast-fade {
-  0%, 100% { opacity: 0; transform: translate(-50%, -60%); }
-  15%, 85% { opacity: 1; transform: translate(-50%, -50%); }
-}
-
 @media (max-width: 768px) {
   .invoice-container {
     padding: 20px;

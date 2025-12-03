@@ -41,10 +41,13 @@ export class LoginModalComponent {
   }
 
   get step1Valid(): boolean {
-    const idValid = this.nationalId.trim().length >= 10 && this.nationalId.trim().length <= 14;
+    // national id: exactly 10 digits and must start with 1 or 2
+    const idClean = this.nationalId.replace(/[^0-9]/g, '');
+    const idValid = /^[12]\d{9}$/.test(idClean);
+    // phone: exactly 10 digits and must start with 05
     const phoneClean = this.phone.replace(/[^0-9]/g, '');
-    const phoneValid = /^0?5\d{8}$/.test(phoneClean); // 0500123456
-    return idValid && phoneValid && phoneClean.length >= 9;
+    const phoneValid = /^05\d{8}$/.test(phoneClean);
+    return idValid && phoneValid;
   }
 
 sendOtp() {
@@ -53,7 +56,7 @@ sendOtp() {
   this.loading = true;
   this.errorMsg = '';
 
-  const cleanId = this.nationalId.trim();
+  const cleanId = this.nationalId.replace(/[^0-9]/g, '').trim();
   const phoneForApi = this.formatPhoneForApi(this.phone);
 
   this.auth.requestOtp(cleanId, phoneForApi).subscribe({

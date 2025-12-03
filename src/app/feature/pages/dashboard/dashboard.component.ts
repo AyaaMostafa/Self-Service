@@ -7,7 +7,7 @@ import { TranslationService } from '../../../core/services/translation.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { CarouselComponent } from '../../../core/components/carousel/carousel.component';
 import { LoginModalComponent } from '../../auth/componets/login-modal/login-modal.component';
-import { SessionRenewModalComponent } from '../../auth/componets/session-renew-modal/session-renew-modal.component';
+// SessionRenewModalComponent is rendered globally in AppComponent; not imported here
 
 @Component({
   selector: 'app-dashboard',
@@ -16,8 +16,7 @@ import { SessionRenewModalComponent } from '../../auth/componets/session-renew-m
     CommonModule,
     TranslateModule,
     CarouselComponent,
-    LoginModalComponent,
-    SessionRenewModalComponent
+    LoginModalComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
@@ -49,7 +48,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     if (status) {
       const user = this.authService.getCurrentUser();
-      this.userName = user.name || 'المستخدم';
+      this.userName = this.currentLang === 'ar' ? (user.nameAR || user.name || 'المستخدم') : (user.nameEN || user.name || 'User');
       this.showLoginModal = false;
     } else {
       this.userName = 'الزائر';
@@ -59,7 +58,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.langSub) this.langSub.unsubscribe();
-    if (this.authSub) this.authSub.unsubscribe(); 
+    if (this.authSub) this.authSub.unsubscribe();
   }
 
   checkLoginStatus(): void {
@@ -67,11 +66,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   if (token) {
     this.isLoggedIn = true;
-    this.userName = localStorage.getItem('patientName') || 'المستخدم';
+    const nameAR = localStorage.getItem('userNameAR') || '';
+    const nameEN = localStorage.getItem('userNameEN') || '';
+    this.userName = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || 'المستخدم') : (nameEN || localStorage.getItem('patientName') || 'User');
   } else {
     this.isLoggedIn = false;
     this.userName = 'الزائر';
-    this.showLoginModal = false; 
+    this.showLoginModal = false;
   }
 }
 
