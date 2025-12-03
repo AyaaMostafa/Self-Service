@@ -6,8 +6,8 @@
 
     <div *ngIf="!showOtpInput" class="initial-state">
       <div class="info">
-        <p><strong>{{ 'SESSION_RENEW.ID_LABEL' | translate }}:</strong> {{ identityNo }}</p>
-        <p><strong>{{ 'SESSION_RENEW.PHONE_LABEL' | translate }}:</strong> {{ phone }}</p>
+        <p><strong>{{ 'SESSION_RENEW.ID_LABEL' | translate }}:</strong> {{ maskValue(identityNo) }}</p>
+        <p><strong>{{ 'SESSION_RENEW.PHONE_LABEL' | translate }}:</strong> {{ maskValue(phone) }}</p>
       </div>
       <div class="actions">
         <button class="login-btn logout" (click)="onLogout()">{{ 'SESSION_RENEW.LOGOUT' | translate }}</button>

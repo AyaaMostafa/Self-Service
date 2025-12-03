@@ -117,6 +117,14 @@ export class SessionRenewModalComponent implements OnInit, OnDestroy {
     // storage cleared
   }
 
+  // Utility: mask a sensitive string leaving a small prefix visible
+  maskValue(value: string | null | undefined, visibleChars: number = 1, maskChar: string = '*', maskCount: number = 6): string {
+    if (!value) return '';
+    const str = String(value);
+    const prefix = str.slice(0, visibleChars);
+    return prefix + maskChar.repeat(maskCount);
+  }
+
   private async performLogoutAndRedirect() {
     try {
       this.clearTimers();

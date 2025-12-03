@@ -74,8 +74,8 @@
             </td>
             <td>{{ currentLang === 'ar' ? r.doctorArbName : r.doctorEngName }}</td>
             <td>
-              <button class="btn-download" (click)="downloadReport(r)">
-                <i class="fas fa-download"></i>
+              <button class="submit-btn" (click)="downloadReport(r)" [disabled]="isLoading">
+                {{ 'REPORTS.DOWNLOAD' | translate }}
               </button>
             </td>
           </tr>
