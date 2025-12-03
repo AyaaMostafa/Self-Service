@@ -37,11 +37,11 @@
         <div class="form-row">
           <div class="form-field">
             <label>{{ 'REPORTS.FROM' | translate }}</label>
-            <input type="date" name="fromDate" class="form-control simple-date-input" [(ngModel)]="fromDate" (change)="onDateRangeChange()" />
+            <input type="date" name="fromDate" class="form-control simple-date-input" [(ngModel)]="fromDate" (change)="onDateRangeChange('from')" [max]="getTodayForInput()" />
           </div>
           <div class="form-field">
             <label>{{ 'REPORTS.TO' | translate }}</label>
-            <input type="date" name="toDate" class="form-control simple-date-input" [(ngModel)]="toDate" (change)="onDateRangeChange()" />
+            <input type="date" name="toDate" class="form-control simple-date-input" [(ngModel)]="toDate" (change)="onDateRangeChange('to')" [max]="getTodayForInput()" />
           </div>
           <div class="form-field">
             <button type="button" class="btn-today-small" (click)="loadToday()">{{ 'REPORTS.TODAY' | translate }}</button>

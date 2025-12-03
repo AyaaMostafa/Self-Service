@@ -32,6 +32,8 @@ export class RadiologyReportsComponent implements OnInit {
   showDebug = false;
   fromDate = '';
   toDate = '';
+  fromTouched = false;
+  toTouched = false;
   today = format(new Date(), 'yyyy-MM-dd');
   isLoading = false;
   private readonly reportType: 'R' = 'R';
@@ -93,13 +95,29 @@ export class RadiologyReportsComponent implements OnInit {
   loadToday() {
     this.fromDate = this.today;
     this.toDate = this.today;
+    this.fromTouched = true;
+    this.toTouched = true;
     this.fetchReports(this.today, this.today);
   }
 
-  onDateRangeChange() {
-    if (this.fromDate && this.toDate && this.fromDate <= this.toDate) {
-      this.fetchReports(this.fromDate, this.toDate);
+  onDateRangeChange(kind?: 'from' | 'to') {
+    if (kind === 'from') this.fromTouched = true;
+    if (kind === 'to') this.toTouched = true;
+
+    // Only proceed when both fields have been selected by the user
+    if (!this.fromTouched || !this.toTouched) return;
+
+    if (!this.fromDate || !this.toDate) return;
+    const today = this.getTodayForInput();
+    if (this.fromDate > this.toDate) {
+      this.showToast(this.currentLang === 'ar' ? 'تاريخ البداية يجب أن يكون أقل أو يساوي تاريخ النهاية' : 'From date must be less than or equal To date', 'warning');
+      return;
     }
+    if (this.fromDate > today || this.toDate > today) {
+      this.showToast(this.currentLang === 'ar' ? 'التواريخ لا يمكن أن تكون في المستقبل' : 'Dates cannot be in the future', 'warning');
+      return;
+    }
+    this.fetchReports(this.fromDate, this.toDate);
   }
 
   private normalizeDateForBackend(dateStr: string): string {
@@ -108,6 +126,14 @@ export class RadiologyReportsComponent implements OnInit {
     if (isoLike.test(dateStr)) return dateStr;
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return '';
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  getTodayForInput(): string {
+    const d = new Date();
     const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1).padStart(2, '0');
     const dd = String(d.getDate()).padStart(2, '0');
