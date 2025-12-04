@@ -5,7 +5,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ConfigService } from '../../../../core/services/config.service';
-import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-login-modal',
