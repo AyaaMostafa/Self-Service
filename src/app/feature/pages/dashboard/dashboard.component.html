@@ -2,7 +2,7 @@
   <app-carousel></app-carousel>
   <br><br>
   <h2 class="welcome-text">
-  {{ 'HOME.WELCOME' | translate:{ name: (userName || ('HOME.GUEST' | translate)) } }}
+    {{ 'HOME.WELCOME' | translate:{ name: (getCurrentUserName() || ('HOME.GUEST' | translate)) } }}
   </h2>
   <p class="sub-text">{{ 'HOME.CHOOSE_SERVICE' | translate }}</p>
 

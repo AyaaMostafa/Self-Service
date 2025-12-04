@@ -24,7 +24,8 @@ import { LoginModalComponent } from '../../auth/componets/login-modal/login-moda
 export class DashboardComponent implements OnInit, OnDestroy {
   currentLang = 'ar';
   showLoginModal = false;
-  userName = '';
+  userNameAR = '';
+  userNameEN = '';
   isLoggedIn = false;
   private langSub?: Subscription;
   private authSub?: Subscription;
@@ -44,16 +45,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.checkLoginStatus();
     this.authSub = this.authService.isLoggedIn$.subscribe(status => {
-    this.isLoggedIn = status;
-
-    if (status) {
-      const user = this.authService.getCurrentUser();
-      this.userName = this.currentLang === 'ar' ? (user.nameAR || user.name || '') : (user.nameEN || user.name || '');
-      this.showLoginModal = false;
-    } else {
-      this.userName = '';
-    }
-  });
+      this.isLoggedIn = status;
+      if (status) {
+        this.loadUserNames();
+        this.showLoginModal = false;
+      } else {
+        this.userNameAR = '';
+        this.userNameEN = '';
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -62,19 +62,29 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   checkLoginStatus(): void {
-  const token = localStorage.getItem('accessToken');
-
+    const token = localStorage.getItem('accessToken');
     if (token) {
-    this.isLoggedIn = true;
-    const nameAR = localStorage.getItem('userNameAR') || '';
-    const nameEN = localStorage.getItem('userNameEN') || '';
-    this.userName = this.currentLang === 'ar' ? (nameAR || localStorage.getItem('patientName') || '') : (nameEN || localStorage.getItem('patientName') || '');
-  } else {
-    this.isLoggedIn = false;
-    this.userName = '';
-    this.showLoginModal = false;
+      this.isLoggedIn = true;
+      this.loadUserNames();
+    } else {
+      this.isLoggedIn = false;
+      this.userNameAR = '';
+      this.userNameEN = '';
+      this.showLoginModal = false;
+    }
   }
-}
+
+  loadUserNames(): void {
+    this.userNameAR = localStorage.getItem('userNameAR') || localStorage.getItem('patientName') || '';
+    this.userNameEN = localStorage.getItem('userNameEN') || localStorage.getItem('patientName') || '';
+  }
+
+  getCurrentUserName(): string {
+    if (this.isLoggedIn) {
+      return this.currentLang === 'ar' ? this.userNameAR : this.userNameEN;
+    }
+    return '';
+  }
 
   formatPhone(phone: string): string {
     if (!phone) return '';
