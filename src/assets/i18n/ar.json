@@ -30,7 +30,9 @@
   "BACK_TO_ENTER_MOBILE": "العودة لإدخال البيانات",
   "OTP_SENT_TO": "تم إرسال الرمز إلى {{phone}}",
   "ENTER_OTP_LABEL": "أدخل رمز التحقق (6 أرقام)",
-  "VERIFY_OTP": "تحقق من الرمز"
+  "VERIFY_OTP": "تحقق من الرمز",
+  "LOADING_SENDING": "جاري الإرسال...",
+"LOADING_VERIFYING": "جاري التحقق..."
 },
   "SESSION_RENEW": {
     "TITLE": "تأكيد استمرار الجلسة",

@@ -1,14 +1,14 @@
-<div class="branch-specialities-page">
-  <div class="specialities-header">
-    <h2>{{ specialtyName }}</h2>
-  </div>
+<div class="doctors-page" [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+  <div class="container">
+    <div class="header">
+      <h2>{{ specialtyName }}</h2>
+      <p>{{ 'SPECIALTIES.DOCTORS_DESC' | translate }}</p>
+    </div>
 
-  <div class="specialities-container" *ngIf="doctors.length">
-    <div class="specialty-card" *ngFor="let doctor of doctors">
-      <div class="card-header">{{ specialtyName }}</div>
-
-      <!-- media area -->
-      <div class="card-media" *ngIf="doctor.imageURL; else noImg">
+    <div class="cards-grid" *ngIf="doctors.length">
+      <div class="doctor-card" *ngFor="let doctor of doctors">
+        <!-- media area -->
+        <div class="card-media" *ngIf="doctor.imageURL; else noImg">
         <img [src]="doctor.imageURL" [alt]="currentLanguage === 'ar' ? doctor.arbName : doctor.engName" />
       </div>
       <ng-template #noImg>
@@ -27,6 +27,6 @@
   </div>
 
   <div class="no-results" *ngIf="!doctors || doctors.length === 0">
-    No doctors found for this specialty.
+    {{ 'SPECIALTIES.NO_DOCTORS' | translate }}
   </div>
 </div>

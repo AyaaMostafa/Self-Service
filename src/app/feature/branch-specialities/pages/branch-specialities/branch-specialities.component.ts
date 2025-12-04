@@ -1,10 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import { ReactiveFormsModule } from "@angular/forms";
 import { TranslateModule } from "@ngx-translate/core";
 import { Subscription } from 'rxjs';
 import { TranslationService } from '../../../../core/services/translation.service';
-import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { Specialty } from "../../models/specialty";
 import { BranchSpecialitiesService } from "../../services/branch-specialities.service";
 
@@ -14,14 +14,12 @@ import { BranchSpecialitiesService } from "../../services/branch-specialities.se
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    TranslateModule,
-    // RouterModule is required for `routerLink` in the template
-    RouterModule
+    TranslateModule
   ],
   templateUrl: './branch-specialities.component.html',
   styleUrls: ['./branch-specialities.component.css']
 })
-export class BranchSpecialitiesComponent implements OnInit {
+export class BranchSpecialitiesComponent implements OnInit, OnDestroy {
 
   specialities: Specialty[] = [];
   loading = false;
@@ -30,7 +28,8 @@ export class BranchSpecialitiesComponent implements OnInit {
 
   constructor(
     private svc: BranchSpecialitiesService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -52,5 +51,9 @@ export class BranchSpecialitiesComponent implements OnInit {
       this.specialities = resp?.data || [];
     console.log('BranchSpecialitiesComponent.load specialities', this.specialities);
     });
+  }
+
+  goToSpecialty(id: number): void {
+    this.router.navigate(['/Specialties', id]);
   }
 }

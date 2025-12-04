@@ -14,11 +14,11 @@
         <label class="input-label">{{ 'LOGIN.MOBILE' | translate }}</label>
         <input type="text" class="input-field" [(ngModel)]="phone" (input)="onPhoneInput()" maxlength="10" required   />
       </div>
-
-      <button class="login-btn" (click)="sendOtp()" [disabled]="!step1Valid || loading">
-        <span *ngIf="loading">جاري الإرسال...</span>
+<button class="login-btn" (click)="sendOtp()" [disabled]="!step1Valid || loading">
+  <span *ngIf="loading">{{ 'LOGIN.LOADING_SENDING' | translate }}</span>
   <span *ngIf="!loading">{{ 'LOGIN.SEND_OTP' | translate }}</span>
-      </button>
+</button>
+
     </ng-container>
 
     <ng-container *ngIf="otpSent">
@@ -40,10 +40,11 @@
         />
       </div>
 
-      <button class="login-btn" (click)="verifyOtp()" [disabled]="otp.length < 5 || loading">
-        <span *ngIf="loading">جاري التحقق...</span>
-        <span *ngIf="!loading">{{ 'LOGIN.VERIFY_OTP' | translate }}</span>
-      </button>
+  <button class="login-btn" (click)="verifyOtp()" [disabled]="otp.length < 5 || loading">
+  <span *ngIf="loading">{{ 'LOGIN.LOADING_VERIFYING' | translate }}</span>
+  <span *ngIf="!loading">{{ 'LOGIN.VERIFY_OTP' | translate }}</span>
+</button>
+
 
       <button
   type="button"

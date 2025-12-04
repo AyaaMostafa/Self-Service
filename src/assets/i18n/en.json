@@ -32,7 +32,9 @@
   "BACK_TO_ENTER_MOBILE": "Back to enter your data",
   "OTP_SENT_TO": "Code sent to {{phone}}",
   "ENTER_OTP_LABEL": "Enter the OTP (6 digits)",
-  "VERIFY_OTP": "Verify OTP"
+  "VERIFY_OTP": "Verify OTP",
+  "LOADING_SENDING": "Sending...",
+"LOADING_VERIFYING": "Verifying..."
 },
 
   "SESSION_RENEW": {

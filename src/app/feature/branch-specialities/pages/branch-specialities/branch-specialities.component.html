@@ -1,36 +1,38 @@
-<div class="branch-specialities-page">
-  <!-- Header -->
-  <div class="specialities-header">
-    <h2 translate>Branch Specialities</h2>
-  </div>
+<div class="branch-specialities-page" [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+  <div class="container">
+    <div class="header">
+      <h2>{{ 'Branch Specialities' | translate }}</h2>
+      <p>{{ 'SPECIALTIES.DESCRIPTION' | translate }}</p>
+    </div>
 
-  <!-- Loading state -->
-  <div class="loading-text" *ngIf="loading">
-    Loading specialities...
-  </div>
+    <!-- Loading state -->
+    <div class="loading-text" *ngIf="loading">
+      {{ 'PRESCRIPTIONS_FORM.LOADING' | translate }}
+    </div>
 
-  <!-- Specialities grid -->
-  <div class="specialities-container" *ngIf="!loading && specialities.length">
-    <a class="card-link" *ngFor="let s of specialities" [routerLink]="['/Specialties', s.id]">
-      <div class="specialty-card">
+    <!-- Specialities grid -->
+    <div class="cards-grid" *ngIf="!loading && specialities.length">
+      <div class="specialty-card" *ngFor="let s of specialities" (click)="goToSpecialty(s.id)">
         <!-- Image area -->
         <div class="card-image" *ngIf="s.imageUrl; else noImage">
           <img [src]="s.imageUrl" [alt]="currentLanguage === 'ar' ? s.arbName : s.engName" />
         </div>
         <ng-template #noImage>
-          <div class="card-image placeholder"></div>
+          <div class="card-image placeholder">
+            <i class="bi bi-hospital icon-placeholder"></i>
+          </div>
         </ng-template>
 
         <!-- Title area -->
         <div class="card-body">
-          <h5 class="card-title">{{ currentLanguage === 'ar' ? s.arbName : s.engName }}</h5>
+          <h3 class="card-title">{{ currentLanguage === 'ar' ? s.arbName : s.engName }}</h3>
         </div>
       </div>
-    </a>
-  </div>
+    </div>
 
-  <!-- No results state -->
-  <div class="no-results" *ngIf="!loading && specialities.length === 0">
-    No specialities found.
+    <!-- No results state -->
+    <div class="no-results" *ngIf="!loading && specialities.length === 0">
+      {{ 'SPECIALTIES.NOT_FOUND' | translate }}
+    </div>
   </div>
 </div>
